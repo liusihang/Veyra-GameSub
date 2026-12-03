@@ -1,0 +1,182 @@
+"""Package the CI player with matching official runtimes and external libraries."""
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import subprocess
+import sys
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[2]
+WORK = Path('C:/streaming')
+BUILD = Path('C:/b')
+OUT = Path('C:/out')
+NAME = 'Veyra-2.2.3-RadioSub.2-NVIDIA-Windows-x64'
+STAGE = OUT / NAME
+APP = STAGE / 'versions/2.2.3'
+
+
+def sha(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def unpack(z, destination, prefix):
+    for info in z.infolist():
+        if info.is_dir() or not info.filename.startswith(prefix):
+            continue
+        name = info.filename[len(prefix):]
+        parts = PurePosixPath(name).parts
+        if not parts or any(p in ('.', '..') or ':' in p or '\\' in p for p in parts):
+            raise ValueError('Invalid package path: ' + name)
+        path = destination.joinpath(*parts)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with z.open(info) as src, path.open('wb') as dst:
+            shutil.copyfileobj(src, dst)
+
+
+def copy(src, dst):
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dst)
+
+
+def stage():
+    STAGE.mkdir(parents=True)
+    with zipfile.ZipFile(WORK / 'Veyra-2.2.3-NVIDIA-win64-portable.zip') as z:
+        unpack(z, STAGE, 'Veyra-2.2.3-NVIDIA-win64-portable/')
+    manifest = json.loads((APP / 'package-manifest.json').read_text('utf-8-sig'))
+    assert manifest['productSourceCommit'] == 'a5934c853bcd4235401e70f4af0a9e1bac09de5d'
+    preserved = {x['path']: x['sha256'].lower() for x in manifest['files']
+                 if x['path'].startswith(('runtime/', 'runtime_local/'))}
+    for name, expected in preserved.items():
+        assert sha(APP / name) == expected, name
+    # Reuse only the previously released Python runtime and the pinned RIFE assets.
+    with zipfile.ZipFile(WORK / 'Veyra-2.2.3-RadioSub-NVIDIA-Windows-x64.zip') as z:
+        prefix = 'Veyra-2.2.3-RadioSub-NVIDIA-Windows-x64/'
+        for rel in ('GameSub/runtime/', 'GameSub/libs/', 'versions/2.2.3/runtime/rife/'):
+            unpack(z, STAGE / rel, prefix + rel)
+    shutil.copytree(ROOT / 'scripts/gamesub/python', STAGE / 'GameSub/app',
+                    ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+    copy(ROOT / 'scripts/gamesub/engine.json', STAGE / 'GameSub/engine.json')
+    copy(BUILD / 'veyra_qml_ui.exe', APP / 'veyra_qml_ui.exe')
+    copy(BUILD / 'veyra_portable_launcher.exe', STAGE / 'Veyra.exe')
+    shutil.copytree(ROOT / 'qml/Veyra', APP / 'qml/Veyra', dirs_exist_ok=True)
+    copy(ROOT / 'i18n/catalog.json', APP / 'i18n/catalog.json')
+    for path in (STAGE / 'portable-update-trust.json', APP / 'package-manifest.json', APP / 'veyra_update_worker.exe'):
+        path.unlink(missing_ok=True)
+    shaders = [p for p in (APP / 'shaders').rglob('*') if p.is_file()]
+    assert len(shaders) >= 120
+    for path in shaders:
+        copy(BUILD / 'shaders' / path.relative_to(APP / 'shaders'), path)
+    # Match the libraries actually used to link this executable, rather than borrowing
+    # a different OpenSSL/FFmpeg ABI from a local installation.
+    for prefix in (Path('C:/v/installed/x64-windows'), Path('C:/dovi')):
+        for path in (prefix / 'bin').glob('*.dll'):
+            copy(path, APP / path.name)
+    for path in (Path(os.environ['VCToolsRedistDir']) / 'x64/Microsoft.VC143.CRT').glob('*.dll'):
+        copy(path, APP / path.name)
+    # Private data and game audio never enter the portable distribution.
+    assert not list(STAGE.rglob('*.sqlite'))
+    for name, expected in preserved.items():
+        assert sha(APP / name) == expected, 'Official GPU runtime changed: ' + name
+    (STAGE / 'START-HERE.txt').write_text(
+        'Veyra 2.2.3-RadioSub.2 | NVIDIA | Windows x64\n\n'
+        'PS5 Remote Play、Moonlight / Sunshine、Xbox 家庭串流已编入。\n'
+        '完整解压到新目录，运行 Veyra.exe。字幕数据库单独放到 GameSub 目录。\n'
+        '支持 Radio_library_CHS.sqlite、Radio_library_CHT.sqlite、library.sqlite。\n'
+        'Shift+F7 开关电台/播客字幕。更新数据库不需要更新程序。\n'
+        '保留官方 2.2.3 NVIDIA 组件，包含 RIFE。官方应用自动更新关闭。\n'
+        'CI 使用本地模拟主机与合成音频验证；真实主机连接和端到端同步仍需实测。\n', encoding='utf-8-sig')
+    for path in (Path('C:/v/installed/x64-windows-static/share')).glob('*/copyright'):
+        copy(path, APP / 'licenses/streaming' / path.parent.name / 'copyright')
+    for name in ('THIRD_PARTY_NOTICES.md', 'LICENSE'):
+        copy(ROOT / name, APP / name)
+    info = {'version': '2.2.3-RadioSub.2', 'commit': os.environ['GITHUB_SHA'],
+            'ci_run': os.environ['GITHUB_RUN_ID'],
+            'features': json.loads((BUILD / 'streaming-features.json').read_text()),
+            'native_tests': json.loads((BUILD / 'streaming-tests.json').read_text()),
+            'preserved_official_gpu_runtime_files': len(preserved),
+            'rebuilt_shaders': len(shaders), 'subtitle_database_bundled': False,
+            'hardware_streaming_tested': False, 'application_sha256': sha(APP / 'veyra_qml_ui.exe')}
+    (STAGE / 'BUILD-INFO.json').write_text(json.dumps(info, indent=2) + '\n')
+
+
+def smoke():
+    # Exercise the shipped executable, resampler and shipped Python worker together.
+    sys.path.insert(0, str(ROOT / 'scripts/gamesub/python'))
+    import numpy as np
+    import soundfile as sf
+    from scipy.signal import chirp, resample_poly
+    from gamesub.config import Config
+    from gamesub.fingerprint import Library
+    cfg = Config.load(STAGE / 'GameSub/engine.json')
+    rate = cfg.rate
+    rng = np.random.default_rng(29381)
+    samples = np.zeros(12 * rate, dtype='float32')
+    for at in np.arange(0, 11.6, .13):
+        t = np.arange(round(.29 * rate)) / rate
+        part = .22 * np.hanning(len(t)) * chirp(t, rng.uniform(200, 1800), .29, rng.uniform(700, 3700))
+        start = round(at * rate)
+        samples[start:start + len(t)] += part
+    fixture = WORK / 'synthetic.wav'
+    sf.write(fixture, samples, rate)
+    db = STAGE / 'GameSub/library.sqlite'
+    lib = Library(db, cfg)
+    lib.add(fixture, 'streaming-ci-fixture', 'Synthetic test', {'kind': 'podcast'})
+    lib.db.execute('INSERT INTO cue VALUES(1,0,12,?,?,NULL)', ('Synthetic radio fixture.', '串流字幕测试。'))
+    lib.db.commit()
+    lib.db.close()
+    stereo = np.repeat(resample_poly(samples, 640, 147)[:, None], 2, axis=1)
+    sf.write(WORK / 'input-48k.wav', stereo, 48000, subtype='PCM_16')
+    result = OUT / 'caption-smoke.json'
+    try:
+        subprocess.run([str(APP / 'veyra_qml_ui.exe'), '--gamesub-self-test', str(WORK / 'input-48k.wav'), str(result)],
+                       check=True, timeout=90, cwd=APP)
+        data = json.loads(result.read_text())
+        assert data['pass'] and data['pause_clears_and_detaches'] and data['audio_id'] == 'streaming-ci-fixture', data
+    finally:
+        db.unlink(missing_ok=True)
+        for suffix in ('-wal', '-shm', '-journal'):
+            db.with_name(db.name + suffix).unlink(missing_ok=True)
+
+
+def package():
+    assert json.loads((OUT / 'caption-smoke.json').read_text())['pass']
+    for path in STAGE.rglob('*'):
+        if path.is_file() and path.suffix.lower() in ('.sqlite', '.rpf', '.srt', '.vtt'):
+            raise ValueError('Unexpected user data in package: ' + str(path))
+    archive = OUT / (NAME + '.zip')
+    with zipfile.ZipFile(archive, 'x', zipfile.ZIP_DEFLATED, compresslevel=2) as z:
+        for path in sorted(STAGE.rglob('*')):
+            if path.is_file() and '__pycache__' not in path.parts and path.suffix != '.pyc':
+                z.write(path, path.relative_to(OUT).as_posix())
+    with zipfile.ZipFile(archive) as z:
+        assert z.testzip() is None
+    source = OUT / 'Veyra-2.2.3-RadioSub.2-source.zip'
+    subprocess.run(['git', 'archive', '--format=zip', '--prefix=Veyra-RadioSub-source/', '-o', str(source), 'HEAD'], check=True)
+    for name in ('FFmpeg-9.0.2-Veyra-patched-source.zip', 'Veyra-2.2.1-remoteplay-dovi-source.zip'):
+        copy(WORK / name, OUT / name)
+    # Exact reviewed third-party source with its recursive submodules; patches
+    # and build instructions are in the accompanying application source archive.
+    with zipfile.ZipFile(OUT / 'Veyra-RadioSub.2-streaming-dependencies-source.zip', 'x', zipfile.ZIP_DEFLATED) as z:
+        for name in ('chiaki-clean', 'moonlight'):
+            tree = WORK / name
+            tracked = subprocess.check_output(['git', '-C', str(tree), 'ls-files', '--recurse-submodules', '-z']).decode().split('\0')
+            for rel in tracked:
+                if rel and (tree / rel).is_file():
+                    z.write(tree / rel, name + '/' + rel)
+        for path in Path('C:/v/ports').rglob('*'):
+            if path.is_file() and path.parent.name in ('libdatachannel', 'libjuice', 'usrsctp', 'libsrtp', 'plog', 'nlohmann-json'):
+                z.write(path, 'vcpkg-ports/' + path.relative_to('C:/v/ports').as_posix())
+        for dep in ('libdatachannel', 'libjuice', 'usrsctp', 'libsrtp', 'plog', 'nlohmann-json'):
+            for tree in (Path('C:/v/buildtrees') / dep / 'src').glob('*.clean'):
+                for path in tree.rglob('*'):
+                    if path.is_file() and '.git' not in path.parts:
+                        z.write(path, 'dependencies/' + dep + '/' + path.relative_to(tree).as_posix())
+    (OUT / 'SHA256SUMS.txt').write_text(''.join(sha(p) + '  ' + p.name + '\n' for p in sorted(OUT.glob('*.zip'))), encoding='ascii')
+
+
+if __name__ == '__main__':
+    {'stage': stage, 'smoke': smoke, 'package': package}[sys.argv[1]]()

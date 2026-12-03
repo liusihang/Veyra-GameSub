@@ -1,0 +1,49 @@
+"""Fetch exact release donors and the same RIFE SDK headers as Veyra 2.2.3."""
+import hashlib
+from pathlib import Path
+import subprocess
+import urllib.request
+import zipfile
+
+WORK = Path('C:/streaming')
+RELEASES = [
+    ('Likely7/Veyra-NRVideo', 'v2.2.3', 'Veyra-2.2.3-NVIDIA-win64-portable.zip',
+     'b002e3d9379bad47551c904dc43b86facf6b4a1759aacff577c7f3fd634c93e2'),
+    ('liusihang/Veyra-RadioSub', 'v2.2.3-RadioSub', 'Veyra-2.2.3-RadioSub-NVIDIA-Windows-x64.zip',
+     '9207c75f4c900eabcebb08176627654c67d64d1838cbda7e9c0b33bd6fd74a8f'),
+    ('Likely7/Veyra-NRVideo', 'v2.2.3-sources', 'FFmpeg-9.0.2-Veyra-patched-source.zip',
+     'e5d28cdf201a287964e146cf68a36ce1576ba3fa68bfd506ee633fa00305c268'),
+    ('Likely7/Veyra-NRVideo', 'v2.2.3-sources', 'Veyra-2.2.1-remoteplay-dovi-source.zip',
+     'badadf44952d13b316a03d7ca20e2a8d200a4449346bf06b0e11802a48ca80d4'),
+]
+
+
+def sha(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def main():
+    WORK.mkdir(parents=True, exist_ok=True)
+    for repo, tag, name, expected in RELEASES:
+        print('Download verified donor:', name, flush=True)
+        subprocess.run(['gh', 'release', 'download', tag, '-R', repo, '-p', name, '-D', str(WORK)],
+                       check=True, timeout=600)
+        assert sha(WORK / name) == expected, name
+    for key, package, version, expected in [
+        ('ort', 'microsoft.ml.onnxruntime.directml', '1.24.4',
+         '57e9f11b73437bef7a309496135d4c1f96b1a8e9ddba60013fa27bfc1d788681'),
+        ('dml', 'microsoft.ai.directml', '1.15.4',
+         '4e7cb7ddce8cf837a7a75dc029209b520ca0101470fcdf275c1f49736a3615b9'),
+    ]:
+        path = WORK / (key + '.nupkg')
+        urllib.request.urlretrieve(f'https://api.nuget.org/v3-flatcontainer/{package}/{version}/{package}.{version}.nupkg', path)
+        assert sha(path) == expected, path
+        with zipfile.ZipFile(path) as z:
+            for member in z.namelist():
+                if (key == 'ort' and member.startswith('build/native/include/')) or (key == 'dml' and member.startswith('include/')):
+                    z.extract(member, WORK / 'ort-sdk' / key)
+
+
+if __name__ == '__main__':
+    main()
