@@ -92,7 +92,8 @@ def stage():
     for path in (STAGE / 'portable-update-trust.json', APP / 'package-manifest.json', APP / 'veyra_update_worker.exe'):
         path.unlink(missing_ok=True)
     shaders = [p for p in (APP / 'shaders').rglob('*') if p.is_file()]
-    assert len(shaders) >= 120
+    expected_shaders = {item['path'] for item in manifest['files'] if item['path'].startswith('shaders/')}
+    assert expected_shaders and {p.relative_to(APP).as_posix() for p in shaders} == expected_shaders
     for path in shaders:
         copy(BUILD / 'shaders' / path.relative_to(APP / 'shaders'), path)
     # Match the libraries actually used to link this executable, rather than borrowing

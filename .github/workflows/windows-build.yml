@@ -242,6 +242,6 @@ jobs:
           if ($env:NATIVE_RUN) { $notes += "`n原生编译与测试：https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$env:NATIVE_RUN`n" }
           $notes | Set-Content -Encoding utf8 C:/out/RELEASE.md
           $assets = @(Get-ChildItem C:/out/*.zip | ForEach-Object FullName) + @('C:/out/SHA256SUMS.txt')
-          gh release create $tag --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA `
+          gh release create $tag --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --latest=false `
             --title 'Veyra 2.2.2 RadioSub.3 AMD — PS5 / PC / Xbox 串流完整版' `
             --notes-file C:/out/RELEASE.md @assets
