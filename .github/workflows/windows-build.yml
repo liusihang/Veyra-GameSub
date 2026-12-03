@@ -146,7 +146,7 @@ jobs:
         run: |
           python scripts/ci/fetch-streaming.py C:/streaming
           python scripts/ci/streaming-inputs.py
-          python -m pip install 'protobuf==5.29.5' -r scripts/gamesub/requirements.txt
+          python -m pip install 'protobuf==6.33.4' -r scripts/gamesub/requirements.txt
 
       - name: Build streaming dependencies using the matching static MSVC runtime
         env:
@@ -158,7 +158,7 @@ jobs:
             'openssl:x64-windows-static' 'opus:x64-windows-static' 'json-c:x64-windows-static' `
             'libevent:x64-windows-static' 'miniupnpc:x64-windows-static' 'sdl3:x64-windows-static' `
             'libdatachannel[srtp]:x64-windows-static' 'nlohmann-json:x64-windows-static' `
-            'pkgconf:x64-windows' 'protobuf:x64-windows'
+            'pkgconf:x64-windows'
           C:\v\vcpkg.exe list --classic | Set-Content -Encoding utf8 C:\vcpkg-streaming-list.txt
 
       - name: Save vcpkg binary cache

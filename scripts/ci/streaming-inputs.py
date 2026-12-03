@@ -7,6 +7,8 @@ import zipfile
 
 WORK = Path('C:/streaming')
 RELEASES = [
+    ('protocolbuffers/protobuf', 'v33.4', 'protoc-33.4-win64.zip',
+     '0b31be019b9fe45a388e93bf1f16d70afdf9ce5caf958ea47892fbc868b5a1b3'),
     ('Likely7/Veyra-NRVideo', 'v2.2.3', 'Veyra-2.2.3-NVIDIA-win64-portable.zip',
      'b002e3d9379bad47551c904dc43b86facf6b4a1759aacff577c7f3fd634c93e2'),
     ('liusihang/Veyra-RadioSub', 'v2.2.3-RadioSub', 'Veyra-2.2.3-RadioSub-NVIDIA-Windows-x64.zip',
@@ -30,6 +32,8 @@ def main():
         subprocess.run(['gh', 'release', 'download', tag, '-R', repo, '-p', name, '-D', str(WORK)],
                        check=True, timeout=600)
         assert sha(WORK / name) == expected, name
+    with zipfile.ZipFile(WORK / 'protoc-33.4-win64.zip') as z:
+        z.extractall(WORK / 'protoc')
     for key, package, version, expected in [
         ('ort', 'microsoft.ml.onnxruntime.directml', '1.24.4',
          '57e9f11b73437bef7a309496135d4c1f96b1a8e9ddba60013fa27bfc1d788681'),

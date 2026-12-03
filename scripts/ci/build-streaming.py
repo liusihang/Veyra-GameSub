@@ -42,8 +42,8 @@ def configure():
             '-DOPENSSL_USE_STATIC_LIBS=TRUE',
             '-DPKG_CONFIG_ARGN=--static',
             '-DPKG_CONFIG_EXECUTABLE=C:/v/installed/x64-windows/tools/pkgconf/pkgconf.exe',
-            '-DPROTOC=C:/v/installed/x64-windows/tools/protobuf/protoc.exe',
-            '-DPROTOBUF_PROTOC_EXECUTABLE=C:/v/installed/x64-windows/tools/protobuf/protoc.exe']
+            '-DPROTOC=C:/streaming/protoc/bin/protoc.exe',
+            '-DPROTOBUF_PROTOC_EXECUTABLE=C:/streaming/protoc/bin/protoc.exe']
     run(*args)
     commands = subprocess.check_output(['ninja', '-C', str(BUILD), '-t', 'commands', 'veyra_qml_ui'], text=True)
     required = ['VEYRA_ENABLE_REMOTEPLAY', 'VEYRA_ENABLE_MOONLIGHT', 'VEYRA_ENABLE_XBOX',
