@@ -1,5 +1,6 @@
 """Fetch exact release donors and the same RIFE SDK headers as Veyra 2.2.3."""
 import hashlib
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -28,7 +29,14 @@ def sha(path):
 
 def main():
     WORK.mkdir(parents=True, exist_ok=True)
-    for repo, tag, name, expected in RELEASES:
+    releases = RELEASES
+    if os.environ.get('GPU_PACKAGE') == 'AMD':
+        releases = [
+            ('Likely7/Veyra-NRVideo', 'v2.2.3', 'Veyra-2.2.3-AMD-win64-portable.zip',
+             '5b8e80c5f19fbb062b40a4bb8b602c9f726218b663e2533b4df4a1e3085e545f'),
+            RELEASES[2],  # Shared Python worker and pinned DirectML RIFE assets.
+        ]
+    for repo, tag, name, expected in releases:
         print('Download verified donor:', name, flush=True)
         subprocess.run(['gh', 'release', 'download', tag, '-R', repo, '-p', name, '-D', str(WORK)],
                        check=True, timeout=600)

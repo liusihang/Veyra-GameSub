@@ -1,6 +1,7 @@
 """Package the CI player with matching official runtimes and external libraries."""
 import hashlib
 import io
+import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -16,7 +17,10 @@ ROOT = Path(__file__).resolve().parents[2]
 WORK = Path('C:/streaming')
 BUILD = Path('C:/b')
 OUT = Path('C:/out')
-NAME = 'Veyra-2.2.3-RadioSub.2-NVIDIA-Windows-x64'
+GPU = os.environ.get('GPU_PACKAGE', 'NVIDIA')
+if GPU not in ('NVIDIA', 'AMD'):
+    raise ValueError('Unknown GPU package: ' + GPU)
+NAME = f'Veyra-2.2.3-RadioSub.2-{GPU}-Windows-x64'
 STAGE = OUT / NAME
 APP = STAGE / 'versions/2.2.3'
 
@@ -47,10 +51,11 @@ def copy(src, dst):
 
 def stage():
     STAGE.mkdir(parents=True)
-    with zipfile.ZipFile(WORK / 'Veyra-2.2.3-NVIDIA-win64-portable.zip') as z:
-        unpack(z, STAGE, 'Veyra-2.2.3-NVIDIA-win64-portable/')
+    with zipfile.ZipFile(WORK / f'Veyra-2.2.3-{GPU}-win64-portable.zip') as z:
+        unpack(z, STAGE, f'Veyra-2.2.3-{GPU}-win64-portable/')
     manifest = json.loads((APP / 'package-manifest.json').read_text('utf-8-sig'))
     assert manifest['productSourceCommit'] == 'a5934c853bcd4235401e70f4af0a9e1bac09de5d'
+    assert manifest['gpuPackage'] == GPU
     preserved = {x['path']: x['sha256'].lower() for x in manifest['files']
                  if x['path'].startswith(('runtime/', 'runtime_local/'))}
     for name, expected in preserved.items():
@@ -85,18 +90,30 @@ def stage():
     for name, expected in preserved.items():
         assert sha(APP / name) == expected, 'Official GPU runtime changed: ' + name
     (STAGE / 'START-HERE.txt').write_text(
-        'Veyra 2.2.3-RadioSub.2 | NVIDIA | Windows x64\n\n'
+        f'Veyra 2.2.3-RadioSub.2 | {GPU} | Windows x64\n\n'
         'PS5 Remote Play、Moonlight / Sunshine、Xbox 家庭串流已编入。\n'
         '完整解压到新目录，运行 Veyra.exe。字幕数据库单独放到 GameSub 目录。\n'
         '支持 Radio_library_CHS.sqlite、Radio_library_CHT.sqlite、library.sqlite。\n'
         'Shift+F7 开关电台/播客字幕。更新数据库不需要更新程序。\n'
-        '保留官方 2.2.3 NVIDIA 组件，包含 RIFE。官方应用自动更新关闭。\n'
+        f'保留官方 2.2.3 {GPU} 组件，包含 RIFE。官方应用自动更新关闭。\n'
         'CI 使用本地模拟主机与合成音频验证；真实主机连接和端到端同步仍需实测。\n', encoding='utf-8-sig')
     for path in (Path('C:/v/installed/x64-windows-static/share')).glob('*/copyright'):
         copy(path, APP / 'licenses/streaming' / path.parent.name / 'copyright')
     for name in ('THIRD_PARTY_NOTICES.md', 'LICENSE'):
         copy(ROOT / name, APP / name)
-    info = {'version': '2.2.3-RadioSub.2', 'commit': os.environ['GITHUB_SHA'],
+    # Apply the upstream per-vendor VFG contract to the finished layout. AMD
+    # must carry its own DirectML/ORT/model set and all five rebuilt shaders.
+    spec = importlib.util.spec_from_file_location('portable_audit', ROOT / 'scripts/package-portable-update.py')
+    audit = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(audit)
+    audit.check_vendor_vfg_paths(GPU, '2.2.3',
+        [p.relative_to(APP).as_posix() for p in APP.rglob('*') if p.is_file()])
+    if GPU == 'AMD':
+        binary = (APP / 'veyra_qml_ui.exe').read_bytes()
+        assert b'DirectML/ORT runtime loaded dml=' in binary
+        assert b'FGXEMA32 model setup failed' in binary
+        assert b'AMD VFG DirectML unavailable: configure' not in binary
+    info = {'version': '2.2.3-RadioSub.2', 'gpu_package': GPU, 'commit': os.environ['GITHUB_SHA'],
             'ci_run': os.environ['GITHUB_RUN_ID'],
             'native_source_commit': os.environ.get('NATIVE_SOURCE_SHA', os.environ['GITHUB_SHA']),
             'native_ci_run': os.environ.get('NATIVE_RUN', os.environ['GITHUB_RUN_ID']),
@@ -160,8 +177,15 @@ def package():
                 z.write(path, path.relative_to(OUT).as_posix())
     with zipfile.ZipFile(archive) as z:
         assert z.testzip() is None
-    source = OUT / 'Veyra-2.2.3-RadioSub.2-source.zip'
+    source = OUT / ('Veyra-2.2.3-RadioSub.2-AMD-source.zip' if GPU == 'AMD'
+                    else 'Veyra-2.2.3-RadioSub.2-source.zip')
     subprocess.run(['git', 'archive', '--format=zip', '--prefix=Veyra-RadioSub-source/', '-o', str(source), 'HEAD'], check=True)
+    if GPU == 'AMD':
+        # The unchanged streaming/FFmpeg dependency sources are already attached
+        # to this release; add the AMD-specific packaging source and hashes.
+        (OUT / 'SHA256SUMS-AMD.txt').write_text(
+            ''.join(sha(p) + '  ' + p.name + '\n' for p in (archive, source)), encoding='ascii')
+        return
     for name in ('FFmpeg-9.0.2-Veyra-patched-source.zip', 'Veyra-2.2.1-remoteplay-dovi-source.zip'):
         copy(WORK / name, OUT / name)
     # Exact reviewed third-party source with its recursive submodules; patches

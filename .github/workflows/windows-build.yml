@@ -17,6 +17,11 @@ on:
         type: string
         required: false
         default: ''
+      gpu_package:
+        description: 'GPU runtime package (AMD uses native_run)'
+        type: choice
+        options: [NVIDIA, AMD]
+        default: NVIDIA
   push:
     # Branch pushes run only when the CI files change; version tags always run
     # (GitHub does not apply path filters to tag pushes).
@@ -47,7 +52,7 @@ env:
 
 jobs:
   build:
-    if: inputs.native_run == ''
+    if: inputs.native_run == '' && inputs.gpu_package != 'AMD'
     runs-on: windows-2022
     timeout-minutes: 300
     permissions:
@@ -258,7 +263,7 @@ jobs:
             --notes-file C:/out/RELEASE.md @assets
 
   repackage:
-    if: inputs.native_run != ''
+    if: inputs.native_run != '' && inputs.gpu_package != 'AMD'
     runs-on: windows-2022
     timeout-minutes: 30
     permissions:
@@ -336,3 +341,62 @@ jobs:
           gh release create $tag --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA `
             --title 'Veyra 2.2.3 RadioSub.2 — PS5 / PC / Xbox 串流完整版' `
             --notes-file C:/out/RELEASE.md @assets
+
+  amd:
+    if: inputs.gpu_package == 'AMD'
+    runs-on: windows-2022
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GPU_PACKAGE: AMD
+      NATIVE_RUN: ${{ inputs.native_run }}
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        shell: pwsh -NoProfile -Command "$ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true; . '{0}'"
+    steps:
+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756
+        with:
+          arch: x64
+      - name: Verify application source and passing native tests are unchanged
+        run: python scripts/ci/verify-native-inputs.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: veyra-radiosub-native-inputs
+          path: C:/
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.native_run }}
+      - name: Fetch hash-pinned official AMD runtimes and shared caption worker
+        run: |
+          python scripts/ci/streaming-inputs.py --no-sdk
+          python -m pip install -r scripts/gamesub/requirements.txt
+      - name: Verify AMD VFG implementation, shaders and all original AMD runtime hashes
+        run: python scripts/ci/package-streaming.py stage
+      - name: Exercise the AMD portable executable and its bundled caption worker
+        env:
+          GAMESUB_OBS_PORT: '0'
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python scripts/ci/package-streaming.py smoke
+      - name: Create verified AMD portable, source archive and checksums
+        run: python scripts/ci/package-streaming.py package
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: veyra-radiosub-amd-streaming
+          compression-level: 0
+          path: |
+            C:/out/*AMD*.zip
+            C:/out/SHA256SUMS-AMD.txt
+            C:/out/caption-smoke.json
+            C:/out/*AMD*/BUILD-INFO.json
+      - name: Add AMD edition and verify existing release assets remain unchanged
+        run: python scripts/ci/publish-amd.py

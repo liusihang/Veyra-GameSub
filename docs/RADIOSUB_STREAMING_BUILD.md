@@ -18,3 +18,9 @@
 如果仅打包失败，可以在手动运行 workflow 时传入 `native_run`，复用该次保存的原生成品。流程要求原生编译、协议测试、后端测试及包内自检均已成功，并逐项检查当前提交与编译提交的应用源码、依赖与编译参数没有变化；`BUILD-INFO.json` 分别记录原生提交和打包提交。重新打包仍需再次通过音频到字幕自检。
 
 Chiaki 含供其他平台使用的目录符号链接，源码归档直接读取 Git 对象并保留链接，避免 Windows 文件访问权限影响对应源码交付。
+
+## AMD 发行包
+
+手动运行时选择 `gpu_package=AMD`，并传入同版已验证的 `native_run`。AMD 与 NVIDIA 使用相同的跨显卡主程序；发行流程以官方 2.2.3 AMD 便携包为供体，保留其 AMD NR、AMD VFG DirectML/ORT 与模型、FSR、XeSS 组件，额外提供通用的 RIFE 和 GameSub 运行时。不会从 NVIDIA 供体复制 CUDA VFG 运行库。
+
+AMD 打包核对主程序实际包含 DirectML VFG 实现，复用上游的 AMD VFG 文件与五个着色器检查，并再次运行包内音频到字幕自检。成功后将 AMD 便携包、对应源码和独立的 `SHA256SUMS-AMD.txt` 加到同一 Release，所有此前的 NVIDIA 与源码附件保持原哈希。
