@@ -64,7 +64,7 @@ int runGameSubSelfTest(int argc, char** argv) {
         std::fputs("Usage: veyra_qml_ui.exe --gamesub-self-test <48 kHz stereo PCM16 WAV> <result.json>\n", stderr);
         return 2;
     }
-    QJsonObject result{{"edition", "Veyra GameSub Edition"}, {"version", VEYRA_GAMESUB_SELFTEST_VERSION},
+    QJsonObject result{{"version", VEYRA_GAMESUB_SELFTEST_VERSION},
                        {"executable", QCoreApplication::applicationFilePath()}, {"pass", false}};
     const auto fixture = readFixture(args[2]);
     if (fixture.isEmpty()) {
@@ -89,7 +89,10 @@ int runGameSubSelfTest(int argc, char** argv) {
         result.insert("status", sub.statusText());
         result.insert("sent_frames_48k", sent);
         result.insert("elapsed_ms", elapsed.elapsed());
-        if (!reason.isEmpty()) result.insert("error", reason);
+        if (!reason.isEmpty()) {
+            result.insert("error", reason);
+            result.insert("enabled_after_failure", sub.enabled());
+        }
         sub.setEnabled(false);
         code = writeResult(args[3], result, pass ? 0 : 1);
         app.quit();

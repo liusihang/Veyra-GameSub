@@ -1,4 +1,4 @@
-import argparse,json,os
+import argparse,json
 from pathlib import Path
 from dataclasses import asdict
 from .config import Config
@@ -6,11 +6,7 @@ from .config import Config
 def main(argv=None):
     p=argparse.ArgumentParser(prog='GameSub')
     p.add_argument('--db',default='library.sqlite'); p.add_argument('--config')
-    cli_only=os.environ.get('GAMESUB_CLI_ONLY')=='1'
     sub=p.add_subparsers(dest='cmd',required=True)
-    if not cli_only:
-        gui=sub.add_parser('gui')
-        gui.add_argument('--host',default='127.0.0.1'); gui.add_argument('--port',type=int,default=8765)
     sub.add_parser('devices'); sub.add_parser('list')
     sub.add_parser('veyra-worker', help='从 Veyra 管道读取 PCM 并输出字幕状态')
     listen=sub.add_parser('listen', help='从音频输入实时识别并显示字幕')
@@ -35,9 +31,6 @@ def main(argv=None):
         from .veyra_worker import run
         return run(a.db,a.config)
     c=Config.load(a.config)
-    if a.cmd=='gui':
-        from .gui import run
-        return run(a.db,c,getattr(a,'host','127.0.0.1'),getattr(a,'port',8765))
     if a.cmd in ('listen','replay'):
         if not 0<=a.port<=65535: p.error('--port 应为 0–65535')
         from .headless import run
