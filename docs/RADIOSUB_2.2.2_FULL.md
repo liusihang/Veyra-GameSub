@@ -7,9 +7,9 @@
 - NVIDIA 版保留官方 2.2.2 的 DLSS / NR、VFG、VFX 超分、HDR 运行组件与模型。复用已通过原生测试的同一份跨显卡程序及着色器，CI 比较源码与依赖后再次运行 NVIDIA 成品字幕自检；AMD 与对应依赖源码资产保持不变。
 - RIFE 运行库、两套模型和许可与已有 2.2.2 打包脚本的固定版本一致。
 - 保留粉红色电台/播客前缀、三种字幕位置、三档字号、短暂失锁时的当前句保留及 Shift+F7。
-- 支持外部 `Radio_library_CHS.sqlite`、`Radio_library_CHT.sqlite` 和旧名 `library.sqlite`；程序包不带数据库或游戏音频。
+- 支持外部 `Radio_library_CHS.sqlite`、`Radio_library_CHT.sqlite` 和旧名 `library.sqlite`。基础程序包不带数据库；`WithSubtitles` 包已内置 2026-12-03-r3 简体与繁体两库，各含 5,056 条识别音轨、33,397 条字幕。所有包均不带游戏音频。
 - 不将 2.2.3 新增的 AMD VFG 移入本版本。AMD FRC 沿用系统 AMD 驱动提供的 AMF 接口。
 
 GitHub CI 核对实际编译宏、运行原生协议/模拟主机/字幕测试和 Python 后端测试，并使用发行包内的程序与 Python 环境再次完成合成音频到字幕自检。对应应用、FFmpeg、Chiaki 与网络依赖源码随发行提供。软件自检不等同于真实主机和显卡验收。
 
-解压后，将已有 SQLite 字幕库放到根目录 `GameSub` 中，再运行 `Veyra.exe`。官方应用自动更新关闭，数据库更新独立于软件。
+含字幕库版完整解压后可直接运行 `Veyra.exe`，按界面语言选择简体或繁体库；基础程序包需先将 SQLite 字幕库放到根目录 `GameSub` 中。官方应用自动更新关闭，数据库更新独立于软件。
