@@ -7,11 +7,6 @@ name: Windows build (reproducible)
 on:
   workflow_dispatch:
     inputs:
-      bundle_subtitles:
-        description: 'Add both published r3 subtitle libraries to the tested AMD and NVIDIA packages'
-        type: boolean
-        required: false
-        default: false
       nvidia_native_run:
         description: 'Passing 2.2.2 native build to package with official NVIDIA runtimes'
         type: string
@@ -48,7 +43,7 @@ env:
 
 jobs:
   build:
-    if: inputs.nvidia_native_run == '' && !inputs.bundle_subtitles
+    if: inputs.nvidia_native_run == ''
     runs-on: windows-2022
     timeout-minutes: 300
     permissions:
@@ -259,7 +254,7 @@ jobs:
             --notes-file C:/out/RELEASE.md @assets
 
   nvidia:
-    if: inputs.nvidia_native_run != '' && !inputs.bundle_subtitles
+    if: inputs.nvidia_native_run != ''
     runs-on: windows-2022
     timeout-minutes: 30
     permissions:
@@ -322,38 +317,3 @@ jobs:
             C:/out/*NVIDIA*/BUILD-INFO.json
       - name: Publish NVIDIA edition and preserve all existing AMD assets
         run: python scripts/ci/publish-nvidia-222.py
-
-  with-subtitles:
-    if: inputs.bundle_subtitles
-    runs-on: windows-2022
-    timeout-minutes: 30
-    permissions:
-      contents: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      OPENBLAS_NUM_THREADS: '1'
-      OMP_NUM_THREADS: '1'
-    defaults:
-      run:
-        shell: pwsh -NoProfile -Command "$ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true; . '{0}'"
-    steps:
-      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
-        with:
-          python-version: '3.12'
-      - name: Fetch hash-pinned tested players and published CHS and CHT libraries
-        run: python scripts/ci/bundle-subtitles-222.py fetch
-      - name: Verify both libraries with each bundled worker and preserve every player component
-        run: python scripts/ci/bundle-subtitles-222.py package
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: veyra-radiosub-222-with-subtitles
-          compression-level: 0
-          path: |
-            C:/out/*WithSubtitles*.zip
-            C:/out/SHA256SUMS-WithSubtitles.txt
-            C:/out/subtitle-bundle-validation.json
-      - name: Publish complete subtitle bundles and preserve existing release assets
-        run: python scripts/ci/bundle-subtitles-222.py publish
