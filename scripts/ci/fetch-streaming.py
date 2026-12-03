@@ -30,8 +30,8 @@ def main():
                       GIT_CONFIG_VALUE_0='false', GIT_CONFIG_KEY_1='core.eol', GIT_CONFIG_VALUE_1='lf')
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=True)
-    rp = json.loads((ROOT / 'scripts/remoteplay/dependency-lock.json').read_text())
-    ml = json.loads((ROOT / 'scripts/moonlight/dependency-lock.json').read_text())['moonlight_common_c']
+    rp = json.loads((ROOT / 'scripts/remoteplay/dependency-lock.json').read_text(encoding='utf-8'))
+    ml = json.loads((ROOT / 'scripts/moonlight/dependency-lock.json').read_text(encoding='utf-8'))['moonlight_common_c']
     clean, stage, moon = (work / n for n in ('chiaki-clean', 'chiaki-stage', 'moonlight'))
     checkout(rp['chiaki_repository'], rp['chiaki_commit'], clean)
     run('git', '-C', str(clean), 'worktree', 'add', '--detach', str(stage), rp['chiaki_commit'])

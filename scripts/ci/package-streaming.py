@@ -96,8 +96,8 @@ def stage():
         copy(ROOT / name, APP / name)
     info = {'version': '2.2.3-RadioSub.2', 'commit': os.environ['GITHUB_SHA'],
             'ci_run': os.environ['GITHUB_RUN_ID'],
-            'features': json.loads((BUILD / 'streaming-features.json').read_text()),
-            'native_tests': json.loads((BUILD / 'streaming-tests.json').read_text()),
+            'features': json.loads((BUILD / 'streaming-features.json').read_text(encoding='utf-8')),
+            'native_tests': json.loads((BUILD / 'streaming-tests.json').read_text(encoding='utf-8')),
             'preserved_official_gpu_runtime_files': len(preserved),
             'rebuilt_shaders': len(shaders), 'subtitle_database_bundled': False,
             'hardware_streaming_tested': False, 'application_sha256': sha(APP / 'veyra_qml_ui.exe')}
@@ -135,8 +135,9 @@ def smoke():
     try:
         subprocess.run([str(APP / 'veyra_qml_ui.exe'), '--gamesub-self-test', str(WORK / 'input-48k.wav'), str(result)],
                        check=True, timeout=90, cwd=APP)
-        data = json.loads(result.read_text())
+        data = json.loads(result.read_text(encoding='utf-8'))
         assert data['pass'] and data['pause_clears_and_detaches'] and data['audio_id'] == 'streaming-ci-fixture', data
+        print(json.dumps(data, ensure_ascii=True), flush=True)
     finally:
         db.unlink(missing_ok=True)
         for suffix in ('-wal', '-shm', '-journal'):
@@ -144,7 +145,7 @@ def smoke():
 
 
 def package():
-    assert json.loads((OUT / 'caption-smoke.json').read_text())['pass']
+    assert json.loads((OUT / 'caption-smoke.json').read_text(encoding='utf-8'))['pass']
     for path in STAGE.rglob('*'):
         if path.is_file() and path.suffix.lower() in ('.sqlite', '.rpf', '.srt', '.vtt'):
             raise ValueError('Unexpected user data in package: ' + str(path))
@@ -174,8 +175,8 @@ def package():
             port = ROOT / 'scripts/xbox/vcpkg-overlay' / dep
             if not port.is_dir():
                 port = Path('C:/v/ports') / dep
-            text = (port / 'portfile.cmake').read_text()
-            metadata = json.loads((port / 'vcpkg.json').read_text())
+            text = (port / 'portfile.cmake').read_text(encoding='utf-8')
+            metadata = json.loads((port / 'vcpkg.json').read_text(encoding='utf-8'))
             version = metadata.get('version', metadata.get('version-semver', metadata.get('version-string')))
             repository = re.search(r'\bREPO\s+([^\s)]+)', text).group(1)
             ref = re.search(r'\bREF\s+([^\s)]+)', text).group(1).strip('"')

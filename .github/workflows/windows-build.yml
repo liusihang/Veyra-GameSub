@@ -33,6 +33,7 @@ concurrency:
 
 env:
   VCPKG_COMMIT: 30ef65cad98f08e7197c9a1656fbd871bcb72f2d   # = vcpkg.json builtin-baseline
+  PYTHONUTF8: '1'
   QT_VERSION: '6.8.3'
   VCPKG_MAX_CONCURRENCY: '2'
   CMAKE_BUILD_PARALLEL_LEVEL: '2'
@@ -189,6 +190,20 @@ jobs:
           OPENBLAS_NUM_THREADS: '1'
           OMP_NUM_THREADS: '1'
         run: python -m unittest discover -s scripts/gamesub/tests -v
+
+      - name: Preserve compiled inputs before packaging
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: veyra-radiosub-native-inputs
+          compression-level: 1
+          path: |
+            C:/b/veyra_qml_ui.exe
+            C:/b/veyra_portable_launcher.exe
+            C:/b/shaders/**
+            C:/b/streaming-tests.json
+            C:/b/streaming-features.json
+            C:/v/installed/x64-windows/bin/*.dll
+            C:/dovi/bin/*.dll
 
       - name: Stage official 2.2.3 NVIDIA runtimes with the new player
         run: python scripts/ci/package-streaming.py stage
