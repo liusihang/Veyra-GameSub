@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]
 BUILD = Path('C:/b')
 PREFIX = Path('C:/v/installed/x64-windows-static')
 VERSION = '2.2.3-RadioSub.2'
+# Nanopb invokes protoc again from Python, independently of CMake's PROTOC
+# cache entry. Keep the pinned executable discoverable by that child too.
+os.environ['PATH'] = 'C:/streaming/protoc/bin;' + os.environ['PATH']
 TESTS = ['veyra_gamesub_host_tests', 'veyra_subtitle_overlay_tests',
          'veyra_update_checker_tests', 'veyra_remoteplay_feedback_wire_tests',
          'veyra_remoteplay_udp_buffer_tests', 'veyra_remoteplay_boundary_tests',
@@ -56,6 +59,7 @@ def configure():
 
 
 def build():
+    run('protoc', '--version', timeout=30)
     # Each bounded invocation builds a dependency layer, always with two jobs.
     for target in ('veyra_base', 'veyra_gfx', 'veyra_pipeline', 'veyra_media',
                    'veyra_sources', 'veyra_engine', 'veyra_qml_bridge', 'veyra_qml_ui',
