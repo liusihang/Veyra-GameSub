@@ -2,6 +2,7 @@
 import hashlib
 from pathlib import Path
 import subprocess
+import sys
 import urllib.request
 import zipfile
 
@@ -32,6 +33,8 @@ def main():
         subprocess.run(['gh', 'release', 'download', tag, '-R', repo, '-p', name, '-D', str(WORK)],
                        check=True, timeout=600)
         assert sha(WORK / name) == expected, name
+    if '--no-sdk' in sys.argv:
+        return
     with zipfile.ZipFile(WORK / 'protoc-33.4-win64.zip') as z:
         z.extractall(WORK / 'protoc')
     for key, package, version, expected in [

@@ -14,3 +14,7 @@
 发行同时提供应用源码、固定的 Chiaki/Moonlight 源码（含递归子模块）、Xbox 库原始源码归档和打包配方，以及已有的 FFmpeg 和 Remote Play 依赖源码附件。`BUILD-INFO.json` 记录提交、CI run、已编译功能和验证范围。
 
 真实 PS5 / PC / Xbox 连接、重连、显卡增强效果及端到端字幕同步需要实机验收。CI 成功不代表这些硬件验证已经完成。字幕识别读取串流解码后的共用 PCM 路径，继续支持外部 `Radio_library_CHS.sqlite`、`Radio_library_CHT.sqlite` 和 `library.sqlite`。
+
+如果仅打包失败，可以在手动运行 workflow 时传入 `native_run`，复用该次保存的原生成品。流程要求原生编译、协议测试、后端测试及包内自检均已成功，并逐项检查当前提交与编译提交的应用源码、依赖与编译参数没有变化；`BUILD-INFO.json` 分别记录原生提交和打包提交。重新打包仍需再次通过音频到字幕自检。
+
+Chiaki 含供其他平台使用的目录符号链接，源码归档直接读取 Git 对象并保留链接，避免 Windows 文件访问权限影响对应源码交付。

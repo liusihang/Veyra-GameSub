@@ -1,5 +1,6 @@
 """Package the CI player with matching official runtimes and external libraries."""
 import hashlib
+import io
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -7,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import urllib.request
 import zipfile
 
@@ -96,6 +98,8 @@ def stage():
         copy(ROOT / name, APP / name)
     info = {'version': '2.2.3-RadioSub.2', 'commit': os.environ['GITHUB_SHA'],
             'ci_run': os.environ['GITHUB_RUN_ID'],
+            'native_source_commit': os.environ.get('NATIVE_SOURCE_SHA', os.environ['GITHUB_SHA']),
+            'native_ci_run': os.environ.get('NATIVE_RUN', os.environ['GITHUB_RUN_ID']),
             'features': json.loads((BUILD / 'streaming-features.json').read_text(encoding='utf-8')),
             'native_tests': json.loads((BUILD / 'streaming-tests.json').read_text(encoding='utf-8')),
             'preserved_official_gpu_runtime_files': len(preserved),
@@ -165,10 +169,24 @@ def package():
     with zipfile.ZipFile(OUT / 'Veyra-RadioSub.2-streaming-dependencies-source.zip', 'x', zipfile.ZIP_DEFLATED) as z:
         for name in ('chiaki-clean', 'moonlight'):
             tree = WORK / name
-            tracked = subprocess.check_output(['git', '-C', str(tree), 'ls-files', '--recurse-submodules', '-z']).decode().split('\0')
-            for rel in tracked:
-                if rel and (tree / rel).is_file():
-                    z.write(tree / rel, name + '/' + rel)
+            modules = subprocess.check_output(['git', '-C', str(tree), 'submodule', 'status', '--recursive'], text=True)
+            repos = [(tree, name)]
+            repos += [(tree / line.split()[1], name + '/' + line.split()[1])
+                      for line in modules.splitlines() if line.strip()]
+            for repo, prefix in repos:
+                # Read Git objects, not Windows filesystem links. Chiaki has
+                # Switch-only directory symlinks which Windows cannot stat.
+                data = subprocess.check_output(['git', '-C', str(repo), 'archive', '--format=tar', 'HEAD'])
+                with tarfile.open(fileobj=io.BytesIO(data)) as source:
+                    for member in source:
+                        target = prefix + '/' + member.name
+                        if member.isfile():
+                            z.writestr(target, source.extractfile(member).read())
+                        elif member.issym():
+                            entry = zipfile.ZipInfo(target)
+                            entry.create_system = 3
+                            entry.external_attr = (0o120777 << 16)
+                            z.writestr(entry, member.linkname.encode('utf-8'))
         # Binary-cache hits do not leave a buildtrees/src directory. Include the
         # exact archive and complete recipe even when a library was cached.
         for dep in ('libdatachannel', 'libjuice', 'usrsctp', 'libsrtp', 'plog', 'nlohmann-json'):

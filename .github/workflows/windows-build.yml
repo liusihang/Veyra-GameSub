@@ -11,6 +11,12 @@ name: Windows build (reproducible)
 
 on:
   workflow_dispatch:
+    inputs:
+      native_run:
+        description: 'Optional passing native-input run for a packaging-only retry'
+        type: string
+        required: false
+        default: ''
   push:
     # Branch pushes run only when the CI files change; version tags always run
     # (GitHub does not apply path filters to tag pushes).
@@ -41,6 +47,7 @@ env:
 
 jobs:
   build:
+    if: inputs.native_run == ''
     runs-on: windows-2022
     timeout-minutes: 300
     permissions:
@@ -243,6 +250,87 @@ jobs:
           CI 已验证三项串流编译开关、原生协议/模拟主机测试及打包后的音频到字幕链路；真实主机、HDMI 与显卡效果需实机验证。
           '@
           $notes += "`n`n构建及测试：https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID`n"
+          if ($env:NATIVE_RUN) { $notes += "`n原生编译与测试：https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$env:NATIVE_RUN`n" }
+          $notes | Set-Content -Encoding utf8 C:/out/RELEASE.md
+          $assets = @(Get-ChildItem C:/out/*.zip | ForEach-Object FullName) + @('C:/out/SHA256SUMS.txt')
+          gh release create $tag --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA `
+            --title 'Veyra 2.2.3 RadioSub.2 — PS5 / PC / Xbox 串流完整版' `
+            --notes-file C:/out/RELEASE.md @assets
+
+  repackage:
+    if: inputs.native_run != ''
+    runs-on: windows-2022
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    env:
+      NATIVE_RUN: ${{ inputs.native_run }}
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        shell: pwsh -NoProfile -Command "$ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true; . '{0}'"
+    steps:
+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756
+        with:
+          arch: x64
+      - name: Verify reused binaries match unchanged application source and passing tests
+        run: python scripts/ci/verify-native-inputs.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: veyra-radiosub-native-inputs
+          path: C:/
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.native_run }}
+      - name: Restore source-only dependency recipes and verified release donors
+        run: |
+          python scripts/ci/fetch-streaming.py C:/streaming
+          python scripts/ci/streaming-inputs.py --no-sdk
+          git init -q C:/v
+          git -C C:/v remote add origin https://github.com/microsoft/vcpkg.git
+          git -C C:/v fetch -q --depth 1 origin $env:VCPKG_COMMIT
+          git -C C:/v -c core.autocrlf=false checkout -q FETCH_HEAD
+          python -m pip install -r scripts/gamesub/requirements.txt
+      - name: Stage unchanged native binaries and verify official GPU files
+        run: python scripts/ci/package-streaming.py stage
+      - name: Verify packaged caption worker again
+        env:
+          GAMESUB_OBS_PORT: '0'
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python scripts/ci/package-streaming.py smoke
+      - name: Package application and exact source archives
+        run: python scripts/ci/package-streaming.py package
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: veyra-radiosub-complete-streaming
+          compression-level: 0
+          path: |
+            C:/out/*.zip
+            C:/out/SHA256SUMS.txt
+            C:/out/caption-smoke.json
+            C:/out/*/BUILD-INFO.json
+      - name: Publish verified streaming edition
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = 'v2.2.3-RadioSub.2'
+          $notes = @'
+          基于官方 Veyra 2.2.3，补齐 PS5 Remote Play、Moonlight / Sunshine PC 串流及 Xbox 家庭串流。
+          保留电台/播客字幕、三种数据库文件名、快捷键、字幕样式和官方 NVIDIA 2.2.3 运行组件，并附 RIFE。
+          程序包不带字幕库；把原数据库放到 GameSub 目录即可。解压到新目录后运行 Veyra.exe。
+          CI 已验证三项串流编译开关、原生协议/模拟主机测试及打包后的音频到字幕链路；真实主机、HDMI 与显卡效果需实机验证。
+          '@
+          $notes += "`n`n构建及测试：https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID`n"
+          if ($env:NATIVE_RUN) { $notes += "`n原生编译与测试：https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$env:NATIVE_RUN`n" }
           $notes | Set-Content -Encoding utf8 C:/out/RELEASE.md
           $assets = @(Get-ChildItem C:/out/*.zip | ForEach-Object FullName) + @('C:/out/SHA256SUMS.txt')
           gh release create $tag --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA `
