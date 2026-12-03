@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -167,14 +168,27 @@ def package():
             for rel in tracked:
                 if rel and (tree / rel).is_file():
                     z.write(tree / rel, name + '/' + rel)
-        for path in Path('C:/v/ports').rglob('*'):
-            if path.is_file() and path.parent.name in ('libdatachannel', 'libjuice', 'usrsctp', 'libsrtp', 'plog', 'nlohmann-json'):
-                z.write(path, 'vcpkg-ports/' + path.relative_to('C:/v/ports').as_posix())
+        # Binary-cache hits do not leave a buildtrees/src directory. Include the
+        # exact archive and complete recipe even when a library was cached.
         for dep in ('libdatachannel', 'libjuice', 'usrsctp', 'libsrtp', 'plog', 'nlohmann-json'):
-            for tree in (Path('C:/v/buildtrees') / dep / 'src').glob('*.clean'):
-                for path in tree.rglob('*'):
-                    if path.is_file() and '.git' not in path.parts:
-                        z.write(path, 'dependencies/' + dep + '/' + path.relative_to(tree).as_posix())
+            port = ROOT / 'scripts/xbox/vcpkg-overlay' / dep
+            if not port.is_dir():
+                port = Path('C:/v/ports') / dep
+            text = (port / 'portfile.cmake').read_text()
+            metadata = json.loads((port / 'vcpkg.json').read_text())
+            version = metadata.get('version', metadata.get('version-semver', metadata.get('version-string')))
+            repository = re.search(r'\bREPO\s+([^\s)]+)', text).group(1)
+            ref = re.search(r'\bREF\s+([^\s)]+)', text).group(1).strip('"')
+            ref = ref.replace('${VERSION}', version).replace('${PORT_VERSION}', version)
+            expected = re.search(r'\bSHA512\s+([a-fA-F0-9]{128})', text).group(1).lower()
+            path = WORK / (dep + '-source.tar.gz')
+            urllib.request.urlretrieve(f'https://github.com/{repository}/archive/{ref}.tar.gz', path)
+            with path.open('rb') as f:
+                assert hashlib.file_digest(f, 'sha512').hexdigest() == expected, dep
+            z.write(path, 'dependencies/' + path.name)
+            for path in port.rglob('*'):
+                if path.is_file():
+                    z.write(path, 'vcpkg-ports/' + dep + '/' + path.relative_to(port).as_posix())
     (OUT / 'SHA256SUMS.txt').write_text(''.join(sha(p) + '  ' + p.name + '\n' for p in sorted(OUT.glob('*.zip'))), encoding='ascii')
 
 

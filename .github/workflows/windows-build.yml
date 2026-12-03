@@ -34,6 +34,8 @@ concurrency:
 env:
   VCPKG_COMMIT: 30ef65cad98f08e7197c9a1656fbd871bcb72f2d   # = vcpkg.json builtin-baseline
   QT_VERSION: '6.8.3'
+  VCPKG_MAX_CONCURRENCY: '2'
+  CMAKE_BUILD_PARALLEL_LEVEL: '2'
   CARGO_C_VERSION: '0.10.26'
 
 jobs:
@@ -121,6 +123,7 @@ jobs:
           key: vcpkg-streaming-${{ env.VCPKG_COMMIT }}-${{ env.OVERLAY_HASH }}-v1
           restore-keys: |
             vcpkg-${{ env.VCPKG_COMMIT }}-${{ env.OVERLAY_HASH }}-v1
+            gamesub-vcpkg-${{ env.VCPKG_COMMIT }}-${{ env.OVERLAY_HASH }}-v1
 
       - name: Build FFmpeg 9.0.2 (slices256, deinterlace, D3D12VA reference pool), dav1d, zlib and libass
         env:
