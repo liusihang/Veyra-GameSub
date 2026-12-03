@@ -1,4 +1,4 @@
-"""Fetch exact release donors and the same RIFE SDK headers as Veyra 2.2.3."""
+"""Fetch exact Veyra 2.2.2 donors and the shared, version-pinned RIFE assets."""
 import hashlib
 import os
 from pathlib import Path
@@ -31,7 +31,20 @@ def sha(path):
 
 def main():
     WORK.mkdir(parents=True, exist_ok=True)
-    for repo, tag, name, expected in RELEASES:
+    releases = list(RELEASES)
+    if os.environ.get('GPU_PACKAGE') == 'NVIDIA':
+        releases[1] = (
+            'Likely7/Veyra-NRVideo', 'v2.2.2', 'Veyra-2.2.2-NVIDIA-win64-portable.zip',
+            'f0cc58393401c72718a12c830f6dd60d1d924b937b0463eee1b2a9da3819c037')
+        if os.environ.get('NATIVE_RUN'):
+            releases = releases[1:3]
+            # Carry the notices of the exact libraries linked in that native
+            # build; no AMD executable, model or GPU runtime is reused here.
+            releases.append((
+                'liusihang/Veyra-RadioSub', 'v2.2.2-RadioSub.3',
+                'Veyra-2.2.2-RadioSub.3-AMD-Windows-x64.zip',
+                '56a9f535725b2886f21cceb9ff3d254f9b069527a97cbab0f483cd5731af7c5e'))
+    for repo, tag, name, expected in releases:
         print('Download verified donor:', name, flush=True)
         subprocess.run(['gh', 'release', 'download', tag, '-R', repo, '-p', name, '-D', str(WORK)],
                        check=True, timeout=600)

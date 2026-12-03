@@ -6,6 +6,12 @@ name: Windows build (reproducible)
 
 on:
   workflow_dispatch:
+    inputs:
+      nvidia_native_run:
+        description: 'Passing 2.2.2 native build to package with official NVIDIA runtimes'
+        type: string
+        required: false
+        default: ''
   push:
     # Branch pushes run only when the CI files change; version tags always run
     # (GitHub does not apply path filters to tag pushes).
@@ -37,6 +43,7 @@ env:
 
 jobs:
   build:
+    if: inputs.nvidia_native_run == ''
     runs-on: windows-2022
     timeout-minutes: 300
     permissions:
@@ -245,3 +252,68 @@ jobs:
           gh release create $tag --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --latest=false `
             --title 'Veyra 2.2.2 RadioSub.3 AMD — PS5 / PC / Xbox 串流完整版' `
             --notes-file C:/out/RELEASE.md @assets
+
+  nvidia:
+    if: inputs.nvidia_native_run != ''
+    runs-on: windows-2022
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GPU_PACKAGE: NVIDIA
+      NATIVE_RUN: ${{ inputs.nvidia_native_run }}
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        shell: pwsh -NoProfile -Command "$ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true; . '{0}'"
+    steps:
+      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756
+        with:
+          arch: x64
+      - name: Verify unchanged native source, dependency pins and passing tests
+        run: python scripts/ci/verify-native-inputs.py
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: veyra-radiosub-native-inputs
+          path: C:/
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.nvidia_native_run }}
+      - name: Fetch hash-pinned official 2.2.2 NVIDIA and shared worker runtimes
+        run: |
+          python scripts/ci/streaming-inputs.py --no-sdk
+          python -m pip install -r scripts/gamesub/requirements.txt
+      - name: Verify NVIDIA implementation and preserve matching official runtimes
+        run: python scripts/ci/package-streaming.py stage
+      - name: Exercise offline fingerprint backend
+        env:
+          PYTHONPATH: scripts/gamesub/python
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python -m unittest discover -s scripts/gamesub/tests -v
+      - name: Exercise the NVIDIA portable player and bundled caption worker
+        env:
+          GAMESUB_OBS_PORT: '0'
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python scripts/ci/package-streaming.py smoke
+      - name: Create NVIDIA portable, corresponding source and checksums
+        run: python scripts/ci/package-streaming.py package
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: veyra-radiosub-nvidia-streaming
+          compression-level: 0
+          path: |
+            C:/out/*NVIDIA*.zip
+            C:/out/SHA256SUMS-NVIDIA.txt
+            C:/out/caption-smoke.json
+            C:/out/*NVIDIA*/BUILD-INFO.json
+      - name: Publish NVIDIA edition and preserve all existing AMD assets
+        run: python scripts/ci/publish-nvidia-222.py

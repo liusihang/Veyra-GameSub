@@ -50,6 +50,11 @@ def copy(src, dst):
 
 def stage():
     STAGE.mkdir(parents=True)
+    if GPU == 'NVIDIA' and os.environ.get('NATIVE_RUN'):
+        features = json.loads((BUILD / 'streaming-features.json').read_text(encoding='utf-8'))
+        assert {'VEYRA_HAS_NGX_CORE_CACHE', 'VEYRA_HAVE_CUDA_DRIVER_HEADERS'} <= set(features)
+        binary = (BUILD / 'veyra_qml_ui.exe').read_bytes()
+        assert b'NvVFX_CreateEffect' in binary and b'nvngx_dlssnr' in binary
     with zipfile.ZipFile(WORK / f'Veyra-2.2.2-{GPU}-win64-portable.zip') as z:
         unpack(z, STAGE, f'Veyra-2.2.2-{GPU}-win64-portable/')
     manifest = json.loads((APP / 'package-manifest.json').read_text('utf-8-sig'))
@@ -117,6 +122,11 @@ def stage():
         'CI 使用本地模拟主机与合成音频验证；真实主机连接和端到端同步仍需实测。\n', encoding='utf-8-sig')
     for path in (Path('C:/v/installed/x64-windows-static/share')).glob('*/copyright'):
         copy(path, APP / 'licenses/streaming' / path.parent.name / 'copyright')
+    if GPU == 'NVIDIA' and os.environ.get('NATIVE_RUN'):
+        with zipfile.ZipFile(WORK / 'Veyra-2.2.2-RadioSub.3-AMD-Windows-x64.zip') as z:
+            unpack(z, APP / 'licenses/streaming',
+                   'Veyra-2.2.2-RadioSub.3-AMD-Windows-x64/versions/2.2.2/licenses/streaming/')
+        assert len(list((APP / 'licenses/streaming').glob('*/copyright'))) == 20
     for name in ('THIRD_PARTY_NOTICES.md', 'LICENSE'):
         copy(ROOT / name, APP / name)
     info = {'version': '2.2.2-RadioSub.3', 'gpu_package': GPU, 'commit': os.environ['GITHUB_SHA'],
@@ -184,8 +194,16 @@ def package():
                 z.write(path, path.relative_to(OUT).as_posix())
     with zipfile.ZipFile(archive) as z:
         assert z.testzip() is None
-    source = OUT / 'Veyra-2.2.2-RadioSub.3-source.zip'
+    nvidia_repackage = GPU == 'NVIDIA' and bool(os.environ.get('NATIVE_RUN'))
+    source = OUT / ('Veyra-2.2.2-RadioSub.3-NVIDIA-source.zip' if nvidia_repackage
+                    else 'Veyra-2.2.2-RadioSub.3-source.zip')
     subprocess.run(['git', 'archive', '--format=zip', '--prefix=Veyra-RadioSub-source/', '-o', str(source), 'HEAD'], check=True)
+    if nvidia_repackage:
+        # The unchanged FFmpeg and streaming dependency sources are already
+        # attached to this release; preserve those and the existing AMD assets.
+        (OUT / 'SHA256SUMS-NVIDIA.txt').write_text(
+            ''.join(sha(p) + '  ' + p.name + '\n' for p in (archive, source)), encoding='ascii')
+        return
     for name in ('FFmpeg-9.0.2-Veyra-patched-source.zip', 'Veyra-2.2.1-remoteplay-dovi-source.zip',
                  'Veyra-2.2.2-rdna3-network-source.zip'):
         copy(WORK / name, OUT / name)
