@@ -5,6 +5,7 @@ the SQLite matcher too. Counts and offsets make this decision O(1), without
 reading cap+1 rows first. Eligible (track, frame) pairs retain SQLite order.
 """
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import sqlite3
@@ -23,9 +24,17 @@ class CompactPostings:
         root = Path(directory)
         self.meta = json.loads((root/'index.json').read_text())
         stat = Path(library).stat()
-        if (self.meta['signature'] != cfg.signature() or self.meta['cap'] != cfg.max_postings
-                or self.meta['source_bytes'] != stat.st_size
-                or self.meta['source_mtime_ns'] != stat.st_mtime_ns):
+        if self.meta['signature'] != cfg.signature() or self.meta['cap'] != cfg.max_postings:
+            raise ValueError('Compact postings differ from the library/configuration')
+        if self.meta.get('binding') == 'metadata_sha256':
+            if not self.meta.get('full_postings') or stat.st_size != self.meta['metadata_bytes']:
+                raise ValueError('Compact metadata binding differs')
+            with Path(library).open('rb') as stream:
+                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+            if digest != self.meta['metadata_sha256']:
+                raise ValueError('Compact metadata checksum differs')
+        elif (self.meta['source_bytes'] != stat.st_size
+              or self.meta['source_mtime_ns'] != stat.st_mtime_ns):
             raise ValueError('Compact postings differ from the library/configuration')
         self.counts = np.load(root/'counts.npy', mmap_mode='r')
         self.offsets = np.load(root/'offsets.npy', mmap_mode='r')
@@ -46,20 +55,50 @@ class CompactPostings:
         p = self.packed[int(self.offsets[h]):int(self.offsets[h+1])]
         return np.column_stack((p >> self.frame_bits, p & self.frame_mask))
 
+    def reference_rows(self, n, first, last):
+        """Recover exact (frame, hash) rows, including hashes above the query cap.
+
+        The rare continuation rescue scans the packed file in bounded blocks.
+        This avoids retaining a second per-track index or the original SQLite.
+        Global positions retain SQL's hash/track/frame order.
+        """
+        if not self.meta.get('full_postings'):
+            raise ValueError('Reference recovery requires all source postings')
+        parts = []
+        for begin in range(0, len(self.packed), 1000000):
+            block = self.packed[begin:begin+1000000]
+            times = block & self.frame_mask
+            selected = np.flatnonzero(((block >> self.frame_bits) == n)
+                                     & (times >= first) & (times <= last))
+            if len(selected):
+                hashes = np.searchsorted(self.offsets, selected + begin, side='right') - 1
+                parts.append(np.column_stack((times[selected], hashes)).astype(np.int32))
+        return np.concatenate(parts) if parts else np.empty((0, 2), np.int32)
+
 
 class CompactLibrary(Library):
     """Unchanged baseline matching, with compact lookup and equivalent hot loops."""
     def __init__(self, path, cfg, index):
         super().__init__(path, cfg, readonly=True)
         self.index = index
-        self.an = fast_analyzer(cfg.density)
-        self.overlap_an = fast_analyzer(cfg.overlap_density) if self.overlap_an else None
+        if index.meta.get('query_analyzer', 'fast') == 'fast':
+            self.an = fast_analyzer(cfg.density)
+            self.overlap_an = fast_analyzer(cfg.overlap_density) if self.overlap_an else None
 
     def _postings(self, h):
         return self.index.lookup(h).tolist()
 
     def _votes(self, query):
         return grouped_votes(query, self.index)
+
+    def _verify_position(self, n, y, center):
+        if not self.index.meta.get('full_postings'):
+            return super()._verify_position(n, y, center)
+        from .overlap import verify_rows
+        if len(y) < 512 or not np.any(y):
+            return None
+        frames = 1 + len(y)//256
+        return verify_rows(self.index.reference_rows(n, center+1, center+frames-3), y, center)
 
 
 class _VoteGroups:

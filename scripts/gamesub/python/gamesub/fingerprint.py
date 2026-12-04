@@ -145,6 +145,9 @@ class Library:
     def match(self,y,end):
         return self.evidence(y,end).discovery
 
+    def _verify_position(self,n,y,center):
+        return verify_position(self.db,n,y,center)
+
     def evidence(self,y,end,expected=None,elapsed=None):
         primary=self._probe(y,end,expected,elapsed,self.hashes)
         if primary.discovery or primary.continuation or primary.ambiguous:
@@ -154,7 +157,7 @@ class Library:
             n=self.by_id[id]
             dur=len(y)/self.cfg.rate
             frame=HOP/self.cfg.rate
-            verified=verify_position(self.db,n,y,round((pos-dur)/frame))
+            verified=self._verify_position(n,y,round((pos-dur)/frame))
             if verified:
                 origin,count,last=verified
                 age=max(0.,dur-last*frame)
