@@ -290,6 +290,7 @@ Window {
                 caption: veyra.gameSubCaption,
                 music: veyra.gameSubMusic,
                 policeStatus: veyra.gameSubPolice.status || null,
+                policeDisplayMode: Number(veyra.preferences.gameSubPoliceDisplayMode ?? 1),
                 timeSeconds: veyra.gameSubPolice.timeSeconds || 0,
                 musicEnabled: Number(veyra.preferences.gameSubLyricsEnabled ?? 1) !== 0,
                 musicPosition: ["right","left","top","bottom"][Number(veyra.preferences.gameSubLyricsPosition ?? 0)] || "right",

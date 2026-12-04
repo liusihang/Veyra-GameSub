@@ -670,7 +670,7 @@ Item {
         && suspectsObj.state === "identified" && appearanceItems.length > 0
     readonly property bool showSuspectsChip: suspectsObj !== null && !identityInAppearanceHeader
     readonly property bool threatConfirmed: threatObj !== null && threatObj.certainty === "confirmed"
-    readonly property var majorEventObj: status && status.majorEvent && status.majorEvent.label
+    readonly property var majorEventObj: showStatus && status && status.majorEvent && status.majorEvent.label
         && isFreshEnough(status.majorEvent.updatedAt, majorEventDurationSec) ? status.majorEvent : null
     readonly property bool hasAnyStatus: showStatus && hasVideoArea && (
         visualObj !== null || searchObj !== null || locationObj !== null
@@ -816,7 +816,7 @@ Item {
                     objectName: "policeStatusCard"
                     width: statusCard.width
                     height: root.hasAnyStatus ? statusCard.height : 0
-                    visible: opacity > 0.01
+                    visible: root.showStatus && opacity > 0.01
                     opacity: root.hasAnyStatus ? 1 : 0
                     Behavior on opacity { NumberAnimation { duration: root.dur(root.hasAnyStatus ? root.animEnterMs : root.animExitMs); easing.type: Easing.OutQuad } }
 
@@ -1790,7 +1790,7 @@ Item {
                     objectName: "policeMajorEvent"
                     width: majorEventCard.width
                     height: root.majorEventObj !== null ? majorEventCard.height : 0
-                    visible: opacity > 0.01
+                    visible: root.showStatus && opacity > 0.01
                     opacity: root.majorEventObj !== null ? 1 : 0
                     Behavior on opacity { NumberAnimation { duration: root.dur(root.majorEventObj !== null ? root.animEnterMs : root.animExitMs); easing.type: Easing.OutQuad } }
 
