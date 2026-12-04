@@ -6,6 +6,7 @@ and native-rate interpretation as the verified police WAV extraction.
 import ctypes
 import ctypes.util
 import importlib.util
+import sys
 from functools import lru_cache
 from math import gcd
 from pathlib import Path
@@ -49,7 +50,8 @@ def preparation_mono(pcm, source_rate, target_rate):
 
 class OpusDecoder:
     def __init__(self):
-        name = ctypes.util.find_library('opus')
+        bundled = Path(sys.executable).with_name('opus.dll')
+        name = str(bundled) if sys.platform == 'win32' and bundled.is_file() else ctypes.util.find_library('opus')
         if not name and Path('/opt/homebrew/lib/libopus.dylib').exists():
             name = '/opt/homebrew/lib/libopus.dylib'
         if not name:

@@ -46,3 +46,36 @@ An optional `police_metadata` path binds the schema-3 audio metadata database re
 ## Police caption reading lifetime
 
 Confirmed police captions have a reading deadline independent of acoustic tracking expiry. The existing embedded policy uses `clamp(2.5 + text_length/4, 4, 60)` seconds from first presentation, or the original cue end if later. Repeated observations do not renew the same cue; new confirmed speech/replays preempt it. RESET/GAP/format or offset changes clear it. A newly confirmed police cue finishing just beyond acoustic expiry may be selected at capture time only within the existing 500 ms audio-age limit. Explicit `police_target` source identity also covers legacy assets without category metadata. The root test backend is now synchronized for police reading behavior. Actual normal-video PCM tests observed about7.25 seconds of reading followed by expiry in both backends; this does not constitute Windows host/capture acceptance. See GTA6Sub/reports/police-caption-reading-hold-2026-12-04.md.
+
+
+## Unified police resources (r4 source, 2026-12-05)
+
+The r4 police backend now includes short-source overlap confirmation, bounded pending candidates (750 ms), stronger verification of newly arrived PCM, and resource-revision-bound compact indexes. Police configuration comes from each resource's engine.json: 2.35 s window, 250 ms cadence, two timestamp confirmations. Original and enhanced views remain independent per channel. MusicTracker, song transition queries and lyric presentation retain r4 behavior.
+
+The three resource IDs are police_dispatch (1,066,525 tracks), police_officers (44,215), and police_radio_supplement (1,453). All 1,453 supplementary English/Simplified Chinese cues are now supplied, with 14 review flags retained. The private data source is the updated NAS folder `警情音频-统一匹配库-2026-12-04`; local r4's `../police-resources.json` outside the source root resolves these actual files. Source resources.example.json describes the eventual GameSub/police/ relative layout. Merge those police entries into the existing runtime manifest while retaining radio, NPC and music entries.
+
+The private data deployment consists of dispatch/, officers/, supplement/, reference-assets/ and police-metadata.sqlite under GameSub/police/. Keep the Python backend from this r4 source: the unified data package's generic Python snapshot does not contain r4's MusicTracker/lyric behavior. Audio and subtitle databases stay outside source control. This source merge does not compile, stage, install or publish a Windows package; source.zip remains the earlier upload, and the current source directory plus source-snapshot.json are authoritative.
+
+
+## Lyrics and NPC subtitle inputs updated (2026-12-05)
+
+Music now binds the completed text-audit-v1 Simplified/Traditional subtitle DBs (798 recordings: 758 lyric recordings plus 40 instrumental ranges, 32,172 total cues). NPC now binds natural-v1 (75,736 canonical cues and 92,317 group mappings), replacing the previous 32,960 whole-clip cues. Audio fingerprints and conversation identities retain their upstream audio versions. Both precision and completion obtain cue segments through the existing Library.cues path; this data change does not replace the recognition implementation.
+
+The three exact completed DB files are frozen outside source under r4/data-inputs/. resources.current.json resolves actual local inputs; resources.portable.json and this source's resources.example.json carry the new revisions and deployment paths while retaining the other four resources. These inputs supersede using the old NPC/music subtitle files from the r3 archive. No new matching, playback or unit tests were run; no player was compiled, packaged or installed.
+
+
+## Windows r4 audio runtime assembly
+
+The private r4 build includes Numba0.68.1 and llvmlite0.50.0 for the police backend, keeping donor NumPy2.5.5. Opus1.6.1 is built from the exact SHA512-pinned source already identified by the retained Veyra Opus license record, with DRED/OSCE disabled and static CRT. opus.dll is installed beside embedded Python and resolved by absolute path; system libopus remains available for development. These are audio-recognition dependencies. The only enhancement runtime remains the five original NVIDIA VFG DLLs. This build does not run additional matching/playback tests.
+
+
+## Shared 2.2.2 and 2.2.3 source features (2026-12-05)
+
+Both maintained branches now use the same GameSub Python matcher/presentation modules, the same HUD sources, and the six-resource example (radio, NPC, music, dispatch, officers, supplementary police radio). The 2.2.2 player and its NVIDIA packaging helpers remain 2.2.2; the 2.2.3 player and its separated AMD/NVIDIA VFG paths remain 2.2.3. Settings groups follow each host version. See docs/GAMESUB_FEATURE_PARITY.md.
+
+The r4 deployment and Windows-runtime paragraphs above are dated records of that private r4 assembly, not evidence that a 2.2.2 binary, data install or Windows runtime has been rebuilt by this source synchronization. Existing user resources.json and databases are not replaced. Deploy the matching code/UI/runtime with each future host build, retaining the installed resource paths and data revisions.
+
+
+## Shared runtime staging
+
+The common stage_runtime.py now declares the existing r4 Numba0.68.1/llvmlite0.50.0 pins as Windows wheel dependencies for both player versions. When staging police resources, pass --opus-dll and --opus-license together; the script copies the DLL beside GameSub/runtime/python.exe and retains its source license under GameSub/licenses/. The binary and license must come from the same retained Opus build; neither is embedded in this source repository. Omit both for a radio/NPC-only runtime. Existing GameSub directories are still refused, and no installed runtime is altered by this source update.

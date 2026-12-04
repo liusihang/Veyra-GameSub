@@ -81,6 +81,18 @@ Item {
             y: root.position === "top" ? 2 : Math.max(0,parent.height-height-2)
             spacing: 3
             Text {
+                objectName: "gameSubPrimaryLine"
+                width: parent.width
+                textFormat: Text.StyledText
+                text: (root.prefix ? '<font color="'+(root.caption.source === "npc" ? '#C4C4C8' : '#F38DBD')+'">'+root.escaped(root.prefix)+'</font>' : '') + root.escaped(root.primary)
+                color: "#FAFAFA"
+                font.family: root.uiFont; font.pixelSize: root.fontPx
+                font.weight: Font.Normal
+                style: Text.Outline; styleColor: "#141418"
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.Wrap; maximumLineCount: root.primaryLines; elide: Text.ElideRight
+            }
+            Text {
                 objectName: "gameSubOriginalLine"
                 width: parent.width
                 visible: root.showSecondary
@@ -92,18 +104,6 @@ Item {
                 style: Text.Outline; styleColor: "#141418"
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.Wrap; maximumLineCount: 1; elide: Text.ElideRight
-            }
-            Text {
-                objectName: "gameSubPrimaryLine"
-                width: parent.width
-                textFormat: Text.StyledText
-                text: (root.prefix ? '<font color="'+(root.caption.source === "npc" ? '#C4C4C8' : '#F38DBD')+'">'+root.escaped(root.prefix)+'</font>' : '') + root.escaped(root.primary)
-                color: "#FAFAFA"
-                font.family: root.uiFont; font.pixelSize: root.fontPx
-                font.weight: Font.Normal
-                style: Text.Outline; styleColor: "#141418"
-                horizontalAlignment: Text.AlignHCenter
-                wrapMode: Text.Wrap; maximumLineCount: root.primaryLines; elide: Text.ElideRight
             }
         }
     }

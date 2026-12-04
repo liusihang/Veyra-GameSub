@@ -2692,3 +2692,19 @@ PoliceChannelOverlay按身份/正文分层：跨身份60+140ms，同身份60+120
 按用户反馈，去除字幕字体上下留白，改为可见字形整体在底板内居中；说话人框对齐正文整体中心，适用于单行、双行和双语。页码/暂定标记放在框下，不参与框本身的中心计算。标签跟随底板高度平滑居中，同身份不增加进出动效。只做六张针对性实际Qt渲染并更新12秒演示，无QML警告；中心误差不超过0.5设计像素，未重跑整套检查。产物GTA6Sub/local/police-caption-centering-20261205/；未编译或安装Windows播放器。
 
 用户后续指定显示名：“中央调度”→“调度中心”，“航空调度”→“空中支援”；警员保持原名。仅修改显示标签及测宽、对应预期和预览，原始speakerRole/metadata分类不变。
+
+
+## 2026-12-05 警频“简洁播报 / 详细信息”设置
+
+设置→播放新增“警用电台显示”，用现有setPreference保存gameSubPoliceDisplayMode（0简洁播报、1详细信息，缺省1）；Main经hudState.policeDisplayMode传入独立显示包，接口版本仍为1。简洁模式保留字幕/身份/动效，隐藏情报卡、支援和临时警情提示；详细模式恢复原始警方状态和各自时间。showStatus同时约束重大警情及其videoCover，避免无字幕时留空的HUD窗口。
+
+命令：uv run --offline --with PySide6-Essentials python3 tests/qml/test_police_display_modes.py --out-dir /Users/liusihang/Documents/ChatGPT/GTA6Sub/local/police-display-modes-20261205/final。实际设置行的指针切换、默认值、隐藏全部状态/警情、恢复原时间、无字幕无残留通过，无QML警告；未执行Windows偏好持久化路径或重编译播放器。首次预览夹具误用parent.currentCaption导致没有字幕，改为Window明确id后通过，保留失败目录。显示示例为合成状态，不作为原声字幕证据。设置入口及偏好键待后续宿主构建生效，本轮无编译/安装/发布。
+
+
+## 2026-12-05 2.2.2与另一维护版本对齐全部GameSub自有功能
+
+按用户要求并行维护codex/bundle-subtitles-222与codex/veyra-2.2.3-gamesub-r4。当前音频入口/原始多声道、NPC双模式、短警频识别和警情metadata/面板已相同；2.2.2补齐r4已有的音乐连续时间轴、歌词独立字号/层级/邻句柔化/音量动画、歌曲与播报共存、主语言在上、full-postings索引和完整六资源示例。两边共41个GameSub实现文件内容相同，宿主只补对应字段，不改各自播放器和GPU/VFG基础。保留2.2.2打包辅助脚本、2.2.3的AMD/NVIDIA后端隔离与各自设置分组。
+
+共同stage_runtime声明现有r4的Numba0.68.1/llvmlite0.50.0依赖，增加成对的--opus-dll/--opus-license入口，放在嵌入Python旁并保留许可；没有下载、重编译、分发或安装这些Windows二进制。原有GameSub目录继续拒绝覆盖，实际用户资源/数据库不变。docs/GAMESUB_FEATURE_PARITY.md保存功能和版本边界。
+
+针对差异运行音乐/标点/索引17项、Qt歌词层级117项及两个宿主的模式切换，均通过；使用专用非可执行夹具验证平铺/版本目录组装、依赖与许可证位置和拒绝覆盖。证据GTA6Sub/local/gamesub-dual-version-20261205/。共用代码相同后不重复整套声学或硬件验证。只同步源码，提交使用[skip ci]；未编译播放器、替换安装包或发布Release。

@@ -2,7 +2,7 @@ import collections, json, threading, time, math
 import numpy as np
 from .fingerprint import Evidence,Library,audio_view,audio_views,resample_audio
 from .tracker import Timeline,Tracker
-from .music import song_metadata, song_snapshot
+from .music import MusicTracker, lyric_text, song_metadata, song_snapshot
 from .police_metadata import PoliceState
 
 from .audio import AudioInput, devices
@@ -79,6 +79,8 @@ class Display:
             t=pos+self.offset
             cue=next((cue for cue in reversed(self.cues) if cue[0]<=t<cue[1]),None) if active else None
             cue_start,cue_end,src,zh,sp=cue if cue else (None,None,'','','')
+            if self.music or self.source_kind == 'music':
+                src,zh=lyric_text(src),lyric_text(zh)
             return dict(state='LOST' if l.state=='LOCKED' and not active else l.state,
                 audio_id=l.audio_id if active else None,title=self.title if active else '',offset_seconds=round(pos,3) if active else None,
                 capture_timestamp=l.match.capture_timestamp if active else None,
@@ -93,10 +95,13 @@ class Display:
                 match_ms=round(self.work_ms,1),diagnostic=self.error,running=self.running)
 
 class Engine:
-    def __init__(self,lib,display):
+    def __init__(self,lib,display,*,song_channel=False):
         self.lib=lib
         self.d=display
-        self.tracker=Tracker(lib.cfg,pending_ttl=getattr(lib,'candidate_ttl',0.))
+        self.song_channel=song_channel
+        self.tracker_type=MusicTracker if song_channel else Tracker
+        self.tracker=(self.tracker_type(lib.cfg) if song_channel else
+                      Tracker(lib.cfg,pending_ttl=getattr(lib,'candidate_ttl',0.)))
         self.loaded=None
         self.police=PoliceState()
         self.police_origin=None
@@ -105,7 +110,8 @@ class Engine:
         self.last_evidence=Evidence()
         self.query_pcm=None
     def reset(self):
-        self.tracker=Tracker(self.lib.cfg,pending_ttl=getattr(self.lib,'candidate_ttl',0.))
+        self.tracker=(self.tracker_type(self.lib.cfg) if self.song_channel else
+                      Tracker(self.lib.cfg,pending_ttl=getattr(self.lib,'candidate_ttl',0.)))
         self.last_step=None
         self.last_evidence=Evidence()
         self.query_pcm=None
@@ -129,13 +135,20 @@ class Engine:
         self.last_step=end
         evidence=Evidence()
         if not silent:
+            # Lead with a radio-length query so a song transition need not wait
+            # for the entire six-second window to contain the new recording.
+            # Retain the full window for weak/masked inputs with the same vote
+            # floors, freshness and switch-confirmation rules.
+            count=min(len(y),round(c.rate*2.35)) if self.song_channel else len(y)
             expected=self.tracker.expected(end)
-            pending=self.tracker.pending(end) if expected is None else None
+            pending=self.tracker.pending(end) if not self.song_channel and expected is None else None
             verify=getattr(self.lib,'verify_candidate',None)
             if pending is not None and verify is not None:
                 evidence=verify(y,end,pending,self.tracker.candidate_view)
             if evidence.discovery is None:
-                evidence=self.lib.evidence(y,end,expected,elapsed)
+                evidence=self.lib.evidence(y[-count:],end,expected,elapsed)
+                if count<len(y) and not (evidence.discovery or evidence.continuation):
+                    evidence=self.lib.evidence(y,end,expected,elapsed)
         if evidence.query_view is not None and (evidence.discovery or evidence.continuation):
             self.query_pcm=audio_view(y,evidence.query_view,mask)
             level=level_db(self.query_pcm)

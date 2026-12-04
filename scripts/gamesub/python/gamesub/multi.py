@@ -130,7 +130,7 @@ class Channel:
                     else:
                         from .conversation import ConversationEngine
                     return ConversationEngine(lib, display)
-                return Engine(lib, display)
+                return Engine(lib, display, song_channel=self.resource.id == 'music')
             with self.cv:
                 engine_mode = self.npc_mode
             engine = create_engine(engine_mode)

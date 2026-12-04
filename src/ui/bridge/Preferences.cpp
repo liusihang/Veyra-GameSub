@@ -321,7 +321,7 @@ bool QmlPlayerBridge::setPreference(const QString& key, const QVariant& value) {
         {"gameSubSize", {0, 2}}, {"gameSubPosition", {0, 2}},
         {"gameSubNpcMode", {0, 1}},
         {"gameSubPoliceDisplayMode", {0, 1}},
-        {"gameSubLyricsEnabled", {0, 1}}, {"gameSubLyricsPosition", {0, 3}},
+        {"gameSubLyricsSize", {0, 2}}, {"gameSubLyricsEnabled", {0, 1}}, {"gameSubLyricsPosition", {0, 3}},
         {"liveSubtitlePosition", {0, 1}}, {"liveSubtitleX", {0, 100}}, {"liveSubtitleY", {0, 100}},
         {"liveSubtitleSize", {0, 56}}, {"liveSubtitleShadow", {-1, 8}}, {"liveSubtitleLines", {0, 3}},
         // 列表模式 parameter panel width (ProPage splitter); QML clamps it to the window.

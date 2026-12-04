@@ -714,6 +714,16 @@ VPage {
                             }
                         }
                         VRow {
+                            label: qsTr("歌词字号")
+                            hint: qsTr("独立调整滚动歌词的大小，中号比上一版小 2 号。")
+                            VSeg {
+                                objectName: "set-gamesub-lyrics-size"
+                                options: [{id:"0",label:qsTr("小")},{id:"1",label:qsTr("中")},{id:"2",label:qsTr("大")}]
+                                current: String(veyra.preferences.gameSubLyricsSize ?? 1)
+                                onPicked: id => veyra.setPreference("gameSubLyricsSize", Number(id))
+                            }
+                        }
+                        VRow {
                             label: qsTr("歌词位置")
                             VSeg {
                                 objectName: "set-gamesub-lyrics-position"

@@ -292,6 +292,7 @@ Window {
                 policeStatus: veyra.gameSubPolice.status || null,
                 policeDisplayMode: Number(veyra.preferences.gameSubPoliceDisplayMode ?? 1),
                 timeSeconds: veyra.gameSubPolice.timeSeconds || 0,
+                musicSize: Number(veyra.preferences.gameSubLyricsSize ?? 1),
                 musicEnabled: Number(veyra.preferences.gameSubLyricsEnabled ?? 1) !== 0,
                 musicPosition: ["right","left","top","bottom"][Number(veyra.preferences.gameSubLyricsPosition ?? 0)] || "right",
                 layout: videoOverlayWindow.layoutData,

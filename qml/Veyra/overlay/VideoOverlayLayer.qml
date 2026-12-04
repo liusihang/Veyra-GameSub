@@ -12,6 +12,7 @@ Item {
     property var gameSubMusic: null
     property bool musicEnabled: true
     property string musicPosition: "right"
+    property int musicSize: 1
     property int gameSubDisplayMode: 0
     property int gameSubSize: 1
     property string gameSubPosition: "belowOfficial"
@@ -32,7 +33,8 @@ Item {
         return gameSubCaption.channels && gameSubCaption.channels.length > 0
             ? gameSubCaption.channels : [gameSubCaption]
     }
-    // Songs and radio programmes are separate, mutually exclusive sources.
+    // Radio speech may play over a song. Preserve both timelines; only the
+    // display position decides whether the radio temporarily covers lyrics.
     // NPC is hidden while either is active; police remains independent.
     readonly property bool hasSong: !!gameSubMusic && gameSubMusic.visible !== false
         && String(gameSubMusic.audioId || "").length > 0
@@ -55,7 +57,10 @@ Item {
     readonly property string policePrimary: !policeChannel ? "" : gameSubDisplayMode === 1
         ? String(policeChannel.original || "") : String(policeChannel.translation || "").trim()
         ? String(policeChannel.translation) : String(policeChannel.original || "")
-    readonly property bool hasContent: radio.captionVisible || music.hasContent || police.captionVisible || police.hasAnyStatus
+    readonly property bool radioSharesLyricsPosition: radio.captionVisible
+        && ((musicPosition === "bottom" && gameSubPosition === "belowOfficial")
+            || (musicPosition === "top" && gameSubPosition === "top"))
+    readonly property bool hasContent: radio.captionVisible || (!radioSharesLyricsPosition && music.hasContent) || police.captionVisible || police.hasAnyStatus
         || police.majorEventObj !== null || hudHost.children.length > 0
     focus: false
     activeFocusOnTab: false
@@ -77,12 +82,11 @@ Item {
         id: music
         anchors.fill: parent
         videoRect: root.videoRect
-        music: root.musicEnabled && !(radio.captionVisible &&
-            ((root.musicPosition === "bottom" && root.gameSubPosition === "belowOfficial")
-             || (root.musicPosition === "top" && root.gameSubPosition === "top"))) ? root.gameSubMusic : null
+        visible: !root.radioSharesLyricsPosition
+        music: root.musicEnabled ? root.gameSubMusic : null
         position: root.musicPosition
         displayMode: root.gameSubDisplayMode
-        sizePreset: root.gameSubSize
+        sizePreset: root.musicSize
         bottomInset: root.bottomInset
         topObstacle: police.statusBounds
         reducedMotion: root.reducedMotion

@@ -56,8 +56,10 @@ def main():
     work = args.work.resolve()
     work.mkdir()
     db = stage / 'GameSub/library.sqlite'
-    if db.exists():
-        raise FileExistsError(f'Refusing to overwrite an existing library: {db}')
+    for name in ('Radio_library_CHS.sqlite', 'Radio_library_CHT.sqlite', 'library.sqlite'):
+        candidate = db.parent / name
+        if candidate.exists() or any(db.parent.glob(name+'-*')):
+            raise FileExistsError(f'Refusing to test against an existing library: {candidate}')
     result = work / 'gamesub-smoke.json'
     try:
         cfg = Config.load(stage / 'GameSub/engine.json')
@@ -76,6 +78,15 @@ def main():
                 or report.get('pause_clears_and_detaches') is not True
                 or not report.get('original_chars') or not report.get('translation_chars')):
             raise SystemExit(f'Windows host smoke test failed (exit {process.returncode})')
+        # Only our generated library is removed. A standard Veyra installation
+        # without an index must return the caption slot and detach the audio tap.
+        db.unlink()
+        missing = work / 'gamesub-missing-library.json'
+        process = subprocess.run([*cmd[:-1], missing], timeout=20, cwd=stage, env=environ)
+        failure = json.loads(missing.read_text('utf-8'))
+        if (process.returncode != 1 or failure.get('pass') is not False
+                or failure.get('enabled_after_failure') is not False or failure.get('tap_started')):
+            raise SystemExit(f'Missing-library fallback failed: {failure}')
     finally:
         db.unlink(missing_ok=True)
 

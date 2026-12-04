@@ -59,12 +59,14 @@ Window { width:1920; height:1080; visible:true; color:"transparent"
     def check(name,ok):
         if not ok: raise AssertionError(name)
         checks.append(name)
-    def state(position='right',music=None,active=True,size=(1920,1080),rect=None,**extra):
+    def state(lyric_position='right',music=None,active=True,size=(1920,1080),rect=None,**extra):
         w,h=size
-        return dict(active=active,reducedMotion=True,displayMode=2,size=1,music=music,musicPosition=position,
-                    layout=dict(videoRect=rect or QRectF(0,0,w,h),captionRect=QRectF(w*.1,h*.872,w*.8,h*.078),fontPx=27*w/1920),**extra)
-    def show(position='right',music=None,**extra):
-        host.setProperty('hudState',state(position,music,**extra));settle()
+        result=dict(active=active,reducedMotion=True,displayMode=2,size=1,music=music,musicPosition=lyric_position,
+                    layout=dict(videoRect=rect or QRectF(0,0,w,h),captionRect=QRectF(w*.1,h*.872,w*.8,h*.078),fontPx=27*w/1920))
+        result.update(extra)
+        return result
+    def show(lyric_position='right',music=None,**extra):
+        host.setProperty('hudState',state(lyric_position,music,**extra));settle()
     def shot(name):
         image=window.grabWindow();check(name+' renders',not image.isNull())
         check(name+' saves',image.save(str(args.out_dir/name)));frames.append(name)
@@ -77,6 +79,7 @@ Window { width:1920; height:1080; visible:true; color:"transparent"
         show(position,song())
         check(position+' draws actual current lyrics',value(overlay,'hasLyrics') and value(overlay,'currentText')=='第3句，沿着海岸向前开')
         check(position+' metadata rule',value(overlay,'metadataVisible')==(position in ('right','left')))
+        if position in ('right','left'):check(position+' short bilingual neighbors fit fully',value(overlay,'rowHeight')*3<=value(overlay,'lyricsRect').height())
         check(position+' surface is visible',value(host,'hasContent'))
         rect=value(overlay,'lyricsBounds')
         check(position+' stays inside video',QRectF(0,0,1920,1080).contains(rect))
@@ -96,7 +99,7 @@ Window { width:1920; height:1080; visible:true; color:"transparent"
             item=next(x for x in descendants(window.contentItem()) if x.objectName()==name)
             check(f'{position} {w}x{h} has a current text item',item is not None)
             check(f'{position} {w}x{h} keeps line count',value(item,'lineCount')==1)
-            check(f'{position} {w}x{h} keeps selected regular weight',value(item,'font').weight()==QFont.Normal)
+            check(f'{position} {w}x{h} uses medium weight for the current lyric',value(item,'font').weight()==QFont.Medium)
     window.resize(1920,1080)
     show('right',song(-1));check('intro preserves side metadata',value(overlay,'metadataVisible') and not value(overlay,'hasLyrics'))
     show('top',song(-1));check('top intro releases surface',not value(host,'hasContent'))
@@ -119,6 +122,77 @@ Window { width:1920; height:1080; visible:true; color:"transparent"
     check('bottom lyrics retain priority over NPC captions',not value(radio,'captionVisible') and value(overlay,'hasLyrics'))
     show('left',song(),rect=QRectF(160,90,1600,900))
     check('letterbox geometry uses the video content',QRectF(160,90,1600,900).contains(value(overlay,'lyricsBounds')))
+    # Radio speech can be mixed with music. Only shared positions arbitrate.
+    speech=dict(visible=True,source='radio',original='The host speaks over this song.',translation='主持人正在这首歌上说话。',audioId='radio-host')
+    for mode in (0,1,2):
+        for caption_position in ('belowOfficial','top','aboveOfficial'):
+            for lyric_position in ('right','left','top','bottom'):
+                show(lyric_position,song(3),caption=dict(visible=True,channels=[music_caption,speech,npc]),
+                     displayMode=mode,position=caption_position,layout=None)
+                conflict=(caption_position,lyric_position) in (('belowOfficial','bottom'),('top','top'))
+                label=f'mode {mode} radio {caption_position} lyrics {lyric_position}'
+                check(label+' preserves radio speech',value(radio,'captionVisible') and value(radio,'prefix')=='电台：')
+                check(label+' displays lyrics exactly when positions differ',overlay.isVisible()!=conflict)
+                check(label+' preserves the song while temporarily hidden',value(overlay,'hasTrack'))
+                # Let the current line advance behind the radio, then end speech.
+                show(lyric_position,song(4),caption=dict(visible=True,channels=[speech]),
+                     displayMode=mode,position=caption_position,layout=None)
+                check(label+' follows the current lyric while hidden',value(overlay,'currentCueIndex')==4)
+                show(lyric_position,song(5),caption=None,displayMode=mode,position=caption_position,layout=None)
+                check(label+' resumes current lyrics when speech ends',overlay.isVisible() and value(overlay,'currentCueIndex')==5)
+    # Empty/non-renderable speech must never reserve the lyric position.
+    for speech_variant in (dict(speech,visible=False),dict(speech,original='',translation='')):
+        show('bottom',song(),caption=dict(visible=True,channels=[speech_variant]),position='belowOfficial')
+        check('inactive radio does not hide bottom lyrics',overlay.isVisible())
+    show('bottom',song(),caption=dict(visible=True,channels=[dict(speech,original='')]),displayMode=1,position='belowOfficial')
+    check('unrenderable original-only radio does not hide lyrics',overlay.isVisible())
+    show('right',song(),caption=dict(visible=True,channels=[speech]),layout=None)
+    shot('radio-bottom-lyrics-right.png')
+    show('bottom',song(),caption=dict(visible=True,channels=[speech]),position='belowOfficial',layout=None)
+    shot('radio-bottom-priority.png')
+    # Independent lyric presets must leave dialogue settings unchanged.
+    for preset,px in enumerate((26,30,34)):
+        show('right',song(),musicSize=preset)
+        check(f'lyric preset {preset} uses {px}px',value(overlay,'mainFontPx')==px)
+        check(f'lyric preset {preset} does not change dialogue size',value(radio,'sizePreset')==1)
+    show('right',song(),musicSize=1)
+    check('medium is two pixels smaller than the previous 32px',value(overlay,'mainFontPx')==30)
+    long_song=song()
+    for cue in long_song['cues']:
+        cue['original']='The coastline keeps calling through the city lights. '*6
+        cue['translation']='我们沿着海岸线一路向前开，城市的灯火仍在远处闪耀。'*6
+    for preset in range(3):
+        show('right',long_song,musicSize=preset)
+        row=next(item for item in descendants(window.contentItem()) if item.objectName()=='verticalLyric3')
+        check(f'long bilingual lyric preset {preset} cannot overlap adjacent rows',value(row,'textHeight')<=value(row,'height'))
+    # Inspect intermediate geometry; a final screenshot cannot prove scrolling.
+    for position in ('right','left','top','bottom'):
+        show(position,song(3),reducedMotion=False)
+        settle(410)
+        def row(number):
+            name=('horizontalLyric' if position=='bottom' else 'verticalLyric')+str(number)
+            return next(item for item in descendants(window.contentItem()) if item.objectName()==name)
+        item=row(3)
+        axis='x' if position=='bottom' else 'y'
+        before=value(item,axis)
+        host.setProperty('hudState',state(position,song(4),reducedMotion=False))
+        settle(115)
+        middle=value(item,axis)
+        mid_index=value(overlay,'scrollIndex')
+        check(position+' moves through an intermediate scroll position',3<mid_index<4)
+        check(position+' preserves existing delegates during scroll',row(3)==item)
+        shot(position+'-scroll-mid.png')
+        settle(360)
+        after=value(item,axis)
+        check(position+' scroll position progresses smoothly',after<middle<before)
+        check(position+' completes at the next cue',abs(value(overlay,'scrollIndex')-4)<.001)
+        for index in range(5,16):
+            host.setProperty('hudState',state(position,song(index),reducedMotion=False));settle(410)
+            check(f'{position} cue {index} keeps scrolling after cache pruning',value(overlay,'animateMoves'))
+        show(position,song(16),reducedMotion=True)
+        check(position+' reduced motion jumps directly to the selected cue',value(overlay,'scrollIndex')==16)
+        show(position,song(2),reducedMotion=False)
+        check(position+' seek resets without scrolling through old lyrics',value(overlay,'scrollIndex')==2 and not value(overlay,'animateMoves'))
     show('right',None);check('lost match removes stale song information',not value(host,'hasContent'))
     check('no QML warnings',not warnings)
     receipt=dict(qt=qVersion(),checks=checks,passed=len(checks),warnings=warnings,frames=frames,

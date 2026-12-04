@@ -22,7 +22,7 @@ int main(int argc, char** argv) {
         const auto newPlayer = portable / "versions" / "2.2.3-012345abcdef";
         fs::create_directories(oldPlayer);
         fs::create_directories(newPlayer);
-        std::ofstream(portable / "portable-package.txt") << "VEYRA_PORTABLE_V1\nNVIDIA\n";
+        std::ofstream(portable / "portable-package.txt", std::ios::binary) << "VEYRA_PORTABLE_V1\nNVIDIA\n";
         if (!check(veyra::ui::gameSubRoot(oldPlayer) == portable / "GameSub")) return false;
         if (!check(veyra::ui::gameSubRoot(newPlayer) == portable / "GameSub")) return false;
         const auto ui = portable / "GameSub" / "ui";

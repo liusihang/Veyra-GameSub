@@ -171,7 +171,7 @@ def grouped_votes(query, index):
     return _VoteGroups(keys, values), _Scores(unique_centers, upper, first_centers)
 
 
-def build(source, destination, cfg, source_sha256):
+def build(source, destination, cfg, source_sha256, *, full_postings=False):
     source, destination = Path(source).resolve(), Path(destination).resolve()
     if destination.exists():
         raise ValueError('Refusing to overwrite a derived index')
@@ -185,12 +185,14 @@ def build(source, destination, cfg, source_sha256):
         a = np.asarray(rows, dtype=np.int64)
         assert np.all((a[:, 0] >= 0) & (a[:, 0] < HASHES))
         counts[a[:, 0]] = a[:, 1]
-    eligible = np.where(counts <= cfg.max_postings, counts, 0)
+    eligible = counts if full_postings else np.where(counts <= cfg.max_postings, counts, 0)
     offsets = np.empty(HASHES+1, np.uint64)
     offsets[0] = 0
     np.cumsum(eligible, dtype=np.uint64, out=offsets[1:])
-    np.save(destination/'counts.npy', counts)
-    np.save(destination/'offsets.npy', offsets)
+    count_dtype = np.uint16 if full_postings and counts.max(initial=0) <= 65535 else np.uint32
+    offset_dtype = np.uint32 if full_postings and int(offsets[-1]) <= np.iinfo(np.uint32).max else np.uint64
+    np.save(destination/'counts.npy', counts.astype(count_dtype))
+    np.save(destination/'offsets.npy', offsets.astype(offset_dtype))
     pairs = np.lib.format.open_memmap(destination/'pairs.npy', mode='w+', dtype=np.uint32,
                                      shape=(int(offsets[-1]), 2))
     print(json.dumps(dict(stage='counts', source_rows=int(counts.sum(dtype=np.uint64)),
@@ -201,7 +203,7 @@ def build(source, destination, cfg, source_sha256):
     while rows := cursor.fetchmany(250000):
         a = np.asarray(rows, dtype=np.int64)
         assert np.all((a[:, 1:] >= 0) & (a[:, 1:] <= np.iinfo(np.uint32).max))
-        keep = a[counts[a[:, 0]] <= cfg.max_postings, 1:]
+        keep = a[:, 1:] if full_postings else a[counts[a[:, 0]] <= cfg.max_postings, 1:]
         pairs[position:position+len(keep)] = keep
         position += len(keep)
         scanned += len(rows)
@@ -216,8 +218,9 @@ def build(source, destination, cfg, source_sha256):
         choices = np.flatnonzero(mask)
         check.update(rng.choice(choices, min(100, len(choices)), replace=False).tolist())
     for h in sorted(check):
-        raw = db.execute('SELECT n,t FROM fp WHERE h=? LIMIT ?', (h, cfg.max_postings+1)).fetchall()
-        expected = [] if len(raw) > cfg.max_postings else [list(r) for r in raw]
+        raw = db.execute('SELECT n,t FROM fp WHERE h=?' + ('' if full_postings else ' LIMIT ?'),
+                         (h,) if full_postings else (h, cfg.max_postings+1)).fetchall()
+        expected = [list(r) for r in raw] if full_postings or len(raw) <= cfg.max_postings else []
         observed = pairs[int(offsets[h]):int(offsets[h+1])].tolist()
         assert observed == expected, h
     stat = source.stat()
@@ -225,6 +228,7 @@ def build(source, destination, cfg, source_sha256):
         source_bytes=stat.st_size, source_mtime_ns=stat.st_mtime_ns,
         signature=cfg.signature(), cap=cfg.max_postings,
         source_rows=scanned, stored_rows=position,
+        full_postings=full_postings, query_analyzer='stock' if full_postings else 'fast',
         skipped_hot_hashes=int(np.count_nonzero(counts > cfg.max_postings)),
         lookup_equivalence_checks=len(check), lookup_differences=0,
         index_bytes=sum((destination/f).stat().st_size for f in ('counts.npy', 'offsets.npy', 'pairs.npy')),

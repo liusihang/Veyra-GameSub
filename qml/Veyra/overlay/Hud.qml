@@ -22,6 +22,7 @@ Item {
         gameSubMusic: root.state.active === false ? null : root.state.music || null
         musicEnabled: root.state.musicEnabled !== false
         musicPosition: root.state.musicPosition || "right"
+        musicSize: Number(root.state.musicSize === undefined ? 1 : root.state.musicSize)
         gameSubDisplayMode: Number(root.state.displayMode || 0)
         gameSubSize: Number(root.state.size === undefined ? 1 : root.state.size)
         gameSubPosition: root.state.position || "belowOfficial"

@@ -101,6 +101,7 @@ Window { width:1920; height:1080; visible:true; color:"transparent"
     shot('01_npc_bilingual.png')
     show([radio])
     check('radio keeps its existing source label', value(caption, 'prefix') == '电台：')
+    check('radio English appears below Chinese', lines('gameSubOriginalLine')[0].y() > lines('gameSubPrimaryLine')[0].y())
     shot('02_radio_bilingual.png')
     show([npc], mode=1)
     check('original mode has no translation line', value(caption, 'primary') == npc['original']
