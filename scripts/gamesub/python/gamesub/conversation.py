@@ -80,12 +80,12 @@ class Scene:
     voices: dict
 
 
-from .conversation_completion import ConversationEngine as CompletionEngine, ConversationState
+from .conversation_completion import ConversationEngine as CompletionEngine, ConversationState, ScopedMatcher as CompletionMatcher
 
 
-class ScopedMatcher:
+class ScopedMatcher(CompletionMatcher):
     def __init__(self, catalog):
-        self.catalog = catalog
+        super().__init__(catalog)
         self._key = self._query = None
 
     def query(self, y, end):
@@ -132,7 +132,7 @@ class ScopedMatcher:
                 hits.update((h,t) for t in fresh if abs(rt-t-center)<=1)
         return self.quality(query,hits,duration)
 
-    def match(self, y, end, ids):
+    def _match_mono(self, y, end, ids):
         if not ids:
             return None
         lib, cfg = self.catalog.lib, self.catalog.lib.cfg

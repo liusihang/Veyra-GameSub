@@ -138,8 +138,10 @@ class AudioCaptureTest(unittest.TestCase):
             session._capture(engine, 'loopback:7')
         engine.step.assert_called_once()
         signal, end = engine.step.call_args.args
-        self.assertEqual(signal.ndim, 1)
-        self.assertAlmostEqual(float(np.median(signal)), .375, places=4)
+        self.assertEqual(signal.ndim, 2)
+        self.assertEqual(signal.shape[1], 2)
+        self.assertAlmostEqual(float(np.median(signal[:,0])), .5, places=4)
+        self.assertAlmostEqual(float(np.median(signal[:,1])), .25, places=4)
         self.assertGreater(end, 0)
         self.sd.InputStream.assert_not_called()
 

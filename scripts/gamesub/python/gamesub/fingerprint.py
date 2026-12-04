@@ -1,5 +1,5 @@
 """audfprint landmarks; persistent full-length (hash, track, frame) postings."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from collections import defaultdict, Counter
 from math import gcd
 import sqlite3, json
@@ -22,10 +22,32 @@ def mono(y, rate, target, channel_mask=0):
                               for s in speakers],dtype='float32')
             y=y@weights
         else:y=y.mean(axis=1)
+    return resample_audio(y,rate,target)
+
+def resample_audio(y,rate,target):
+    """Resample along time while preserving the original audio channels."""
+    y=np.asarray(y,dtype='float32')
     if rate != target:
         g=gcd(rate,target)
-        y=resample_poly(y,target//g,rate//g)
+        y=resample_poly(y,target//g,rate//g,axis=0)
     return y
+
+def audio_view(y,name='mid',channel_mask=0):
+    if name=='mid': return mono(y,1,1,channel_mask)
+    return y[:,int(name[2:])]
+
+def audio_views(y,channel_mask=0):
+    """Independent mid and source channels; identical PCM is queried only once."""
+    y=np.asarray(y,dtype='float32')
+    if y.ndim==1: return [('mid',y)]
+    if y.ndim!=2 or not 1<=y.shape[1]<=8:
+        raise ValueError('Expected frames or frames by audio channels')
+    views=[('mid',audio_view(y,channel_mask=channel_mask))]
+    for c in range(y.shape[1]):
+        samples=y[:,c]
+        if not any(np.array_equal(samples,previous) for _,previous in views):
+            views.append((f'ch{c}',samples))
+    return views
 
 @dataclass(frozen=True)
 class Match:
@@ -44,8 +66,13 @@ class Evidence:
     can_switch: bool = False
     can_confirm_switch: bool = False  # weaker fresh support for an existing candidate
     ambiguous: bool = False  # plausible competing offsets in this pass
+    can_lock: bool = True  # short candidates need enough independent PCM coverage
+    query_view: str | None = 'mid'  # None means conflicting independent channels
+    candidate_verified: bool = False  # stronger current-PCM check may bridge a pending gap
 
 class Library:
+    accepts_multichannel = True
+
     def __init__(self,path,cfg,readonly=False):
         self.cfg=cfg
         p=Path(path).resolve()
@@ -149,6 +176,27 @@ class Library:
         return verify_position(self.db,n,y,center)
 
     def evidence(self,y,end,expected=None,elapsed=None):
+        views=audio_views(y,getattr(self,'audio_channel_mask',0))
+        if len(views)==1:
+            return self._baseline_evidence(views[0][1],end,expected,elapsed)
+        results=[replace(self._baseline_evidence(samples,end,expected,elapsed),query_view=name)
+                 for name,samples in views]
+        found=[ev for ev in results if ev.discovery is not None]
+        if found:
+            first=found[0].discovery
+            if any(ev.discovery.audio_id!=first.audio_id
+                   or abs(ev.discovery.offset_seconds-first.offset_seconds)>self.cfg.track_error
+                   for ev in found[1:]):
+                # Do not let channels manufacture identity, time confirmation,
+                # or a switch by pooling their otherwise independent evidence.
+                return Evidence(ambiguous=True,can_lock=False,query_view=None)
+        supported=found or [ev for ev in results if ev.continuation is not None]
+        if supported:
+            return max(supported,key=lambda ev: ((ev.discovery or ev.continuation).confidence,
+                                                 (ev.discovery or ev.continuation).matched_hash_count))
+        return next((ev for ev in results if ev.ambiguous),results[0])
+
+    def _baseline_evidence(self,y,end,expected=None,elapsed=None):
         primary=self._probe(y,end,expected,elapsed,self.hashes)
         if primary.discovery or primary.continuation or primary.ambiguous:
             return primary

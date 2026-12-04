@@ -1,5 +1,7 @@
 """Shared capture windows, independent latest-only workers, and timed captions."""
 from concurrent.futures import Future
+from copy import copy
+from dataclasses import replace
 import hashlib
 import threading
 import time
@@ -73,6 +75,7 @@ class Channel:
         self.published = Display()
         self.presentation = None
         self.presentation_token = None
+        self.npc_caption = None
         self.error = ''
         self.ready = threading.Event()
         self.last_submitted = None
@@ -87,6 +90,7 @@ class Channel:
             self.published = Display()
             self.presentation = None
             self.presentation_token = None
+            self.npc_caption = None
             self.cv.notify_all()
 
     def set_npc_mode(self, mode, force=False):
@@ -178,10 +182,37 @@ class Channel:
 
     def caption(self, now, offset):
         with self.cv:
+            offset_ms = round(offset*1000)
+            held = getattr(self, 'npc_caption', None)
+            if held and held[0] == offset_ms and now*1e6 < held[1]['valid_until_us']:
+                return held[1]
+            self.npc_caption = None
             conversation = getattr(self.published, 'conversation', None)
             speech_until = conversation.get('speech_valid_until') if conversation is not None else None
             precise = conversation is not None and conversation.get('npc_mode', 'precision') == 'precision'
-            if precise and (speech_until is None or now >= speech_until):
+            display = self.published
+            line = display.line
+            confirmed = (conversation is not None and conversation.get('mode') in ('matched', 'context'))
+            if conversation is None:
+                confirmed = self.resource.id == 'npc' or getattr(display, 'source_kind', '') == 'npc'
+            cue_hold = False
+            if confirmed and line.state == 'LOCKED' and line.match is not None:
+                match = line.match
+                cue = next((cue for cue in reversed(display.cues)
+                            if cue[0] <= match.offset_seconds+offset < cue[1]), None)
+                if cue is not None:
+                    end = match.capture_timestamp+cue[1]-match.offset_seconds-offset
+                    if end > now:
+                        # Hold only the natural segment containing the actual
+                        # match. Recognition expiry cannot truncate it or admit
+                        # the following segment without its own match.
+                        display = copy(display)
+                        display.line = replace(line, pos=match.offset_seconds,
+                            stamp=match.capture_timestamp, expires=end)
+                        display.cues = [cue]
+                        display.source_kind = 'npc'
+                        cue_hold = True
+            if precise and not cue_hold and (speech_until is None or now >= speech_until):
                 return None
             token = getattr(self.published, 'presentation_token', None)
             if token != self.presentation_token:
@@ -190,21 +221,24 @@ class Channel:
             if self.presentation is None:
                 self.presentation = channel_presentation(self.resource.config)
             presenter = self.presentation
-            if presenter.offset_ms != round(offset*1000):
+            if presenter.offset_ms != offset_ms:
                 presenter = self.presentation = channel_presentation(self.resource.config)
-            presenter.offset_ms = round(offset*1000)
-            presenter.publish(self.published, round(now*1e6))
+            presenter.offset_ms = offset_ms
+            presenter.publish(display, round(now*1e6))
             s = presenter.caption
             if not s or not s.get('valid_until_us') or s['valid_until_us'] <= round(now*1e6):
                 return None
-            if speech_until is not None:
-                # Cue-end hold must never outlive fresh NPC acoustic evidence,
-                # including when capture stops and no new worker result arrives.
+            if speech_until is not None and not cue_hold:
                 s = dict(s,valid_until_us=min(s['valid_until_us'],round(speech_until*1e6)))
+                if s['valid_until_us'] <= round(now*1e6):
+                    return None
             details = {'conversation': conversation} if conversation is not None else {}
-            return dict(s, channel=self.resource.id, priority=self.resource.priority,
-                        capture_timestamp=s['playout_us']/1e6,
-                        source_text=s['source'], translated_text=s['translation'], **details)
+            caption = dict(s, channel=self.resource.id, priority=self.resource.priority,
+                           capture_timestamp=s['playout_us']/1e6,
+                           source_text=s['source'], translated_text=s['translation'], **details)
+            if cue_hold:
+                self.npc_caption = offset_ms, caption
+            return caption
 
     def music(self, now, offset):
         with self.cv:
@@ -217,6 +251,7 @@ class Channel:
             self.pending = None
             self.published = Display()
             self.presentation = None
+            self.npc_caption = None
             self.cv.notify_all()
         if wait:
             self.thread.join(timeout=2)

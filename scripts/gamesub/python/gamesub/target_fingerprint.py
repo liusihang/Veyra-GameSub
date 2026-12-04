@@ -8,6 +8,7 @@ keeps its original fingerprint signature.
 from collections import OrderedDict, defaultdict
 from dataclasses import dataclass, replace
 import json
+import hashlib
 from math import log1p
 from pathlib import Path
 import time
@@ -37,6 +38,7 @@ class TargetOptions:
     tolerance: float = .075
     cache_keys: int = 16384
     cache_rows: int = 2000000
+    pending_seconds: float = .75
 
     def __post_init__(self):
         if self.extraction not in ('raw', 'weighted', 'stratified', 'whitened', 'adaptive', 'combined'):
@@ -44,7 +46,8 @@ class TargetOptions:
         if not (self.candidate_votes >= 3 and self.candidate_limit >= 1 and self.offset_limit >= 1
                 and 0 < self.correlation < 1 and self.decoy_ratio > 1
                 and self.minimum_overlap > 0 and self.tolerance > 0
-                and self.cache_keys > 0 and self.cache_rows > 0):
+                and self.cache_keys > 0 and self.cache_rows > 0
+                and 0 <= self.pending_seconds <= 1.5):
             raise ValueError('Invalid target query options')
 
 
@@ -176,7 +179,13 @@ class WaveformVerifier:
         origin = round(position*sr)-len(query)
         first = max(0, -origin)+radius
         last = min(len(query), len(reference)-origin)-radius
-        if last-first < round(opt.minimum_overlap*sr):
+        seconds = len(reference)/sr
+        short = len(reference) < round((opt.minimum_overlap+2*opt.tolerance)*sr)
+        # Short references cannot satisfy a fixed 1.25 s overlap. A partial
+        # view may nominate them, but confirmation needs >=75% PCM coverage,
+        # stronger correlation, stronger temporal decoys and ordinary votes.
+        minimum = min(opt.minimum_overlap, max(.3, .55*seconds)) if short else opt.minimum_overlap
+        if last-first < round(minimum*sr):
             return None
         q, x = self._filter(query), self._filter(reference)
         ref = x[origin+first:origin+last]
@@ -193,10 +202,15 @@ class WaveformVerifier:
         decoys = [abs(float(np.dot(aligned, np.roll(ref, round(s*sr)))))/norm
                   for s in (.23, .41, .67, .89)]
         floor = max(.015, float(np.median(decoys)))
-        if corr < opt.correlation or corr < opt.decoy_ratio*floor:
+        correlation = max(opt.correlation, .55) if short else opt.correlation
+        ratio = max(opt.decoy_ratio, 4.) if short else opt.decoy_ratio
+        if corr < correlation or corr < ratio*floor:
             return None
+        coverage = (last-first)/len(reference)
         return dict(correlation=corr, decoy_floor=floor, overlap=(last-first)/sr,
-                    position=position-lag/sr, correction=lag/sr)
+                    position=position-lag/sr, correction=lag/sr,
+                    short_reference=short, reference_coverage=coverage,
+                    can_confirm=not short or coverage >= .75)
 
 
 class TargetLibrary(Library):
@@ -217,12 +231,77 @@ class TargetLibrary(Library):
         self.raw = TargetExtractor(cfg.rate, cfg.density, 'raw')
         self.target = TargetExtractor(cfg.rate, cfg.density, self.options.extraction)
         self.verifier = WaveformVerifier(cfg.rate, self.options)
+        self.candidate_verifier = WaveformVerifier(cfg.rate, replace(self.options,
+            correlation=max(.55, self.options.correlation), decoy_ratio=max(4., self.options.decoy_ratio)))
         self.postings = OrderedDict()
         self.posting_rows = 0
         self.last_diagnostics = {}
         self.track_slots = max(self.tracks, default=0)+1
+        self.view_hint = None
 
     accepts_multichannel = True
+    source_kind = 'police'
+
+    @property
+    def candidate_ttl(self):
+        return self.options.pending_seconds
+
+    def verify_candidate(self, y, end, candidate, view='mid'):
+        """Reverify a retrieved ID on current PCM, including its newly arrived tail."""
+        from .fingerprint import audio_views
+        started = time.perf_counter()
+        age = end-candidate.capture_timestamp
+        if not 0 < age <= self.candidate_ttl or self.references is None:
+            return Evidence()
+        reference = self.references(candidate.audio_id)
+        if reference is None:
+            return Evidence()
+        sr = self.cfg.rate
+        position = candidate.offset_seconds+age
+        length = self.tracks[self.by_id[candidate.audio_id]][2]
+        if not 0 <= position <= length+min(.35, self.cfg.fresh):
+            return Evidence()
+        self.last_diagnostics = dict(stage='candidate_pcm', sqlite_reads=0, cache_hits=0,
+            candidates=[], ambiguous=False, seed_id=candidate.audio_id,
+            seed_hash_count=candidate.matched_hash_count, views=[])
+        views = audio_views(y, getattr(self, 'audio_channel_mask', 0))
+        views.sort(key=lambda pair: pair[0] != view)
+        filtered_ref = None
+        for name, samples in views:
+            v = self.candidate_verifier(samples, reference, position)
+            if v is None or not 0 <= v['position'] <= length+min(.35, self.cfg.fresh):
+                continue
+            if filtered_ref is None:filtered_ref = self.candidate_verifier._filter(reference)
+            filtered = self.candidate_verifier._filter(samples)
+            origin = round(v['position']*sr)-len(samples)
+            first = max(0, -origin, len(samples)-round(min(age, .35)*sr))
+            last = min(len(samples), len(reference)-origin)
+            if last-first < round(.03*sr):
+                continue
+            a, b = filtered[first:last], filtered_ref[origin+first:origin+last]
+            norm = np.sqrt(max(1e-20, np.dot(a,a)*np.dot(b,b)))
+            fresh_correlation = abs(float(np.dot(a,b)))/norm
+            # Very short new tails need stronger agreement. Old overlapping
+            # PCM alone must never supply the second confirmation.
+            minimum_correlation = .55 if last-first < round(.08*sr) else .35
+            if fresh_correlation < minimum_correlation:
+                continue
+            active = np.flatnonzero(abs(b) >= .02*max(1e-12, float(abs(filtered_ref).max())))
+            if not len(active):
+                continue
+            evidence_age = max(0., (len(samples)-first-int(active[-1])-1)/sr)
+            if evidence_age > self.cfg.fresh:
+                continue
+            v = dict(v, directed=True, fresh_correlation=fresh_correlation,
+                     fresh_overlap=(last-first)/sr)
+            self.last_diagnostics.update(verification=v, selected_view=name,
+                work_ms=(time.perf_counter()-started)*1000)
+            # This pass did not extract hashes; do not recycle the seed count.
+            match = Match(candidate.audio_id, v['position'], end,
+                round(min(1., 2*v['correlation']), 4), 0, 0, evidence_age)
+            self.view_hint = (name, match)
+            return Evidence(match, can_lock=v['can_confirm'], query_view=name, candidate_verified=True)
+        return Evidence()
 
     def _rows(self, h):
         if h in self.postings:
@@ -259,7 +338,16 @@ class TargetLibrary(Library):
 
     def _add(self, query, y, extractor, shifts):
         for shift in shifts:
-            for t, h in extractor(y[shift:]):
+            samples = y[shift:]
+            cache = getattr(self, 'query_cache', None)
+            if cache is not None and isinstance(extractor, TargetExtractor):
+                key = ('target-extraction', type(extractor).__qualname__, extractor.rate,
+                       extractor.an.density, extractor.mode,
+                       hashlib.blake2b(samples.tobytes(), digest_size=16).digest())
+                rows = cache.once(key, lambda: extractor(samples))
+            else:
+                rows = extractor(samples)
+            for t, h in rows:
                 query[int(h)].add(int(t))
 
     def _candidates(self, query, duration):
@@ -333,7 +421,7 @@ class TargetLibrary(Library):
             if reference is None:
                 continue
             v = self.verifier(y, reference, row['position'])
-            if v:
+            if v and (not v['short_reference'] or row['count'] >= self.cfg.min_votes):
                 verified.append((row, v))
         if not verified:
             return None
@@ -358,6 +446,31 @@ class TargetLibrary(Library):
         views = [('mid', mono(y, self.cfg.rate, self.cfg.rate, getattr(self, 'audio_channel_mask', 0)))]
         views.extend((f'ch{c}', y[:, c]) for c in range(y.shape[1]))
         checked, seen = [], []
+        def finish(name, result, diag, ambiguous=False):
+            self.last_diagnostics = dict(diag, selected_view=None if ambiguous else name,
+                views=[dict(view=n, **d) for n, _, d in checked],
+                work_ms=(time.perf_counter()-started)*1000,
+                ambiguous=ambiguous or result.ambiguous)
+            if result.discovery is not None:
+                self.view_hint = (name, result.discovery)
+            return replace(result, query_view=None if ambiguous else name)
+        hint = self.view_hint
+        self.view_hint = None
+        if hint and hint[0] != 'mid' and 0 < end-hint[1].capture_timestamp <= 1.6*self.cfg.interval:
+            previous = hint[1]
+            samples = next((samples for name, samples in views if name == hint[0]), None)
+            if samples is not None:
+                result = self._mono_evidence(samples, end, expected, elapsed)
+                checked.append((hint[0], result, self.last_diagnostics))
+                seen.append(samples)
+                current = result.discovery
+                if (current is not None and current.audio_id == previous.audio_id
+                        and current.matched_hash_count >= self.cfg.min_votes
+                        and abs(current.offset_seconds-previous.offset_seconds
+                                -(end-previous.capture_timestamp)) <= self.cfg.track_error):
+                    # Reverify the actual new PCM; the hint is only a query
+                    # preference, never carried evidence or an extra vote.
+                    return finish(hint[0], result, self.last_diagnostics)
         for name, samples in views:
             if any(np.array_equal(samples, previous) for previous in seen):
                 continue
@@ -378,7 +491,7 @@ class TargetLibrary(Library):
                             for _, ev, _ in found[1:])
         if ambiguous:
             # Conflicting independently verified views cannot elect a new ID.
-            name, ev, diag = checked[0]
+            name, ev, diag = next((row for row in checked if row[0] == 'mid'), checked[0])
             result = Evidence(continuation=ev.continuation, ambiguous=True)
         else:
             supported = found or [(name, ev, diag) for name, ev, diag in checked if ev.continuation]
@@ -387,14 +500,10 @@ class TargetLibrary(Library):
                     (row[1].discovery or row[1].continuation).confidence,
                     (row[1].discovery or row[1].continuation).matched_hash_count))
             else:
-                name, result, diag = checked[0]
-        self.last_diagnostics = dict(diag, selected_view=None if ambiguous else name,
-            views=[dict(view=n, **d) for n, _, d in checked],
-            work_ms=(time.perf_counter()-started)*1000,
-            ambiguous=ambiguous or result.ambiguous)
+                name, result, diag = next((row for row in checked if row[0] == 'mid'), checked[0])
         # One Evidence leaves this method per timestamp. Hash counts are never
         # summed across views, nor are views passed to Tracker individually.
-        return result
+        return finish(name, result, diag, ambiguous)
 
     def _mono_evidence(self, y, end, expected=None, elapsed=None):
         started = time.perf_counter()
@@ -420,19 +529,21 @@ class TargetLibrary(Library):
             found = self._verify(self._candidates(query, duration), y, end)
         self.last_diagnostics['query_hashes'] = len(query)
         self.last_diagnostics['work_ms'] = (time.perf_counter()-started)*1000
+        can_lock = self.last_diagnostics.get('verification', {}).get('can_confirm', True)
         if expected is None:
-            return Evidence(found, ambiguous=self.last_diagnostics['ambiguous'])
+            return Evidence(found, ambiguous=self.last_diagnostics['ambiguous'], can_lock=can_lock)
         aid, position = expected
         # Preserve the original switch safeguards: extra target hashes may
         # discover a track, but cannot bypass fresh/distinct switch evidence.
         original = super().evidence(y, end, expected, elapsed)
         if found and found.audio_id == aid and abs(found.offset_seconds-position) < self.cfg.jump:
-            return Evidence(found, found)
+            return Evidence(found, found, can_lock=can_lock)
         if found:
             consistent = (original.discovery is not None
                 and original.discovery.audio_id == found.audio_id
                 and abs(original.discovery.offset_seconds-found.offset_seconds) < self.cfg.track_error)
             return Evidence(found, original.continuation,
-                            consistent and original.can_switch,
-                            consistent and original.can_confirm_switch)
+                            consistent and original.can_switch and can_lock,
+                            consistent and original.can_confirm_switch and can_lock,
+                            can_lock=can_lock)
         return replace(original, discovery=None, can_switch=False, can_confirm_switch=False)

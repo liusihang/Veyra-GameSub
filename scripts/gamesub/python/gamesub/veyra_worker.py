@@ -12,7 +12,7 @@ import time
 import numpy as np
 
 from .config import Config
-from .fingerprint import Library, mono
+from .fingerprint import Library, resample_audio
 from .live import Display, Engine
 from .web import Server
 
@@ -424,7 +424,11 @@ class _Stream:
                 and getattr(display, 'source_kind', '') == 'police'
                 and line.state == 'LOCKED' and line.match is not None
                 and 0 <= now-line.match.capture_timestamp <= MAX_AUDIO_AGE_US/1e6):
-            snapshot = display.snapshot(line.match.capture_timestamp)
+            # A short source may first lock at its final sample. Select its
+            # last cue for reading without changing the actual match/PTS.
+            cue_time = min(line.match.capture_timestamp,
+                           line.stamp + display.duration-line.pos-1e-6)
+            snapshot = display.snapshot(cue_time)
         cue = ((line.revision, line.audio_id, snapshot['cue_start_seconds'], snapshot['cue_end_seconds'])
                if snapshot['source_text'] or snapshot['translated_text'] else None)
         old_cue, old_end = self.presented_cue or (None, 0)
@@ -501,7 +505,8 @@ def _serve_stream(lib, fd, obs):
                 stream.cv.wait(timeout=.025)
                 continue
         parts, end_us, consumed = window
-        y = mono(np.concatenate(parts[::-1]), rate, cfg.rate, channel_mask)
+        lib.audio_channel_mask = channel_mask
+        y = resample_audio(np.concatenate(parts[::-1]), rate, cfg.rate)
         engine.step(y, end_us/1_000_000)
         with stream.cv:
             if not stream.closed and generation == stream.generation:

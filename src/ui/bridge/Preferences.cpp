@@ -3,6 +3,7 @@
 #include "../LoginStartup.h"
 #include "../GameSubController.h"
 #include "../GameSubSubtitlePolicy.h"
+#include "../LiveTranslation.h"
 #include <QColor>
 #include <QWindow>
 #include "veyra/ngx/AnrProvider.h"
@@ -340,7 +341,7 @@ bool QmlPlayerBridge::setPreference(const QString& key, const QVariant& value) {
         {"fullscreenFrameStatsCorner", {0, 3}},
         // Instant replay (#103): seconds the buffer keeps.
         {"replaySeconds", {15, 600}}};
-    static const QStringList flags{"recordHevc", "recordCfr", "recordAudio", "recordMic", "recordMicTrack", "replayEnabled", "subtitleEnabled", "subtitleBackground", "subtitleFit",
+    static const QStringList flags{"gameSubEnabled", "recordHevc", "recordCfr", "recordAudio", "recordMic", "recordMicTrack", "replayEnabled", "subtitleEnabled", "subtitleBackground", "subtitleFit",
                                    "subtitleSecondLanguage", "audioForceStereo", "captureAudioMonitor", "captureHdmiPassthrough", "holdCompare",
                                    "magewellLowLatency", "blackmagicNativeCapture", "captureShowAllFrameRates", "cinePillHidden", "exportStopsPlayback", "obsGameCapture", "autoResume", "startFullscreen", "fullscreenMemoryProtection", "prewarmEnhancement", "hdrFgCompatibility", "computeOnMonitorGpu", "deinterlace", "networkAutoReconnect",
                                    // 设置 → 外观 → 启动动画 / 启动音乐 / 剔除遮罩（2.1.9）
@@ -470,6 +471,16 @@ bool QmlPlayerBridge::setPreference(const QString& key, const QVariant& value) {
     return true;
 }
 void QmlPlayerBridge::applyPreference(const QString& key) {
+    if (key == QLatin1String("gameSubEnabled")) {
+        const bool enabled = impl_->prefBool("gameSubEnabled", false);
+        if (enabled == gameSubEnabled()) return;
+        const auto s = impl_->engine.snapshot();
+        if (enabled) liveTranslation_->setPlayback(s.sessionId, false, true);
+        gameSub_->setEnabled(enabled);
+        gameSub_->setPlaybackActive(enabled && gameSubPlaybackAllowed(s.running, s.image, s.failed,
+            impl_->openingSource, s.transport == engine::TransportState::Playing), s.sessionId);
+        return;
+    }
     if (key == QLatin1String("gameSubNpcMode")) {
         gameSub_->setNpcMode(gameSubNpcMode());
         return;

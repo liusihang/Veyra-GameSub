@@ -33,6 +33,17 @@ class CompactPostings:
                 digest = hashlib.file_digest(stream, 'sha256').hexdigest()
             if digest != self.meta['metadata_sha256']:
                 raise ValueError('Compact metadata checksum differs')
+        elif self.meta.get('binding') == 'resource_revision':
+            db = sqlite3.connect(Path(library).resolve().as_uri()+'?mode=ro', uri=True)
+            try:
+                observed = dict(db.execute('SELECT key,value FROM meta'))
+            finally:
+                db.close()
+            keys = ('resource_id', 'audio_revision', 'postings_revision')
+            if (stat.st_size != self.meta['source_bytes']
+                    or observed.get('fingerprint') != self.meta['signature']
+                    or any(observed.get(key) != self.meta.get(key) for key in keys)):
+                raise ValueError('Compact resource revision differs')
         elif (self.meta['source_bytes'] != stat.st_size
               or self.meta['source_mtime_ns'] != stat.st_mtime_ns):
             raise ValueError('Compact postings differ from the library/configuration')

@@ -159,7 +159,7 @@ Window {
     check('police text uses display mode',value(police,'captionDisplayPlain')=='你好，罪恶都市。')
     check('police bilingual source',value(police,'captionShowEnglish'))
     caption(source='police',speakerRole='dispatcher')
-    check('explicit central dispatcher role reaches police caption',value(police,'captionSpeakerLabel')=='中央调度')
+    check('explicit central dispatcher role reaches police caption',value(police,'captionSpeakerLabel')=='调度中心')
     caption(source='police',speakerRole='officer')
     check('explicit officer role reaches police caption',value(police,'captionSpeakerLabel')=='警员')
     caption(source='police',speakerRole='unclassified')
@@ -222,13 +222,13 @@ Window {
     people_state([updated_a,b]);rows=person_rows()
     check('one person changes without overwriting the other',[row_text(r,'policeAppearanceDescription') for r in rows]==['深灰色上衣 · 未戴帽','红色外套 · 深色长裤'])
     check('updated person alone gets fresh age',[row_text(r,'policeAppearanceAge') for r in rows]==['刚刚','20秒前'])
-    check('marking stays with the reported person',[row_text(r,'policeAppearanceMarking') for r in rows]==['衣物有染料标记',''])
+    check('surface markings stay out of compact clothing view', all(not next(x for x in descendants(r) if x.objectName()=='policeAppearanceMarking').isVisible() for r in rows))
     layer.setProperty('policeCaption',dict(visible=True,provisional=True,text='候选录音：露西娅可能穿白色上衣'))
     wait()
     check('candidate subtitle cannot change either outfit',[row_text(r,'policeAppearanceDescription') for r in person_rows()]==['深灰色上衣 · 未戴帽','红色外套 · 深色长裤'])
     layer.setProperty('policeCaption',None)
     people_state([b,updated_a]);rows=person_rows()
-    check('reordered people retain identity and garment association',[row_text(r,'policeAppearanceSubject') for r in rows]==['露西娅','杰森'] and value(rows[0],'updatedAt')==4.)
+    check('reordered people retain identity and garment association',[row_text(r,'policeAppearanceSubject') for r in rows]==['杰森','露西娅'] and value(rows[1],'updatedAt')==4.)
     people_state([b]);rows=person_rows()
     check('only one reported person creates no second placeholder',len(rows)==1 and row_text(rows[0],'policeAppearanceSubject')=='露西娅')
     people_state([dict(subjectId='suspect_b',description='红色外套',updatedAt=4)])
@@ -268,13 +268,35 @@ Window {
         people_state([],visual=dict(state='lost',updatedAt=8),location=dict(place='滨海车道北段',source=source,updatedAt=19))
         check(source+' new location stays salient without restoring sight',value(police,'freshSensorLocation')
               and value(police,'locationAccent')==value(police,'cTracker') and value(police,'visualState')=='lost')
+    long_place = "繁缕街上的Powell's Construction and Lumber用品供应"
+    people_state([], visual=dict(state='lost',updatedAt=8),
+                 location=dict(place=long_place, direction='向东北', source='tracker', updatedAt=19))
+    location_text = police.findChild(QObject, 'policeLocationValue')
+    check('tracker location label is last position', value(police.findChild(QObject, 'policeLocationLabel'),'text') == '最后位置')
+    check('tracker source badge is hidden', not police.findChild(QObject, 'policeLocationSourceLabel').isVisible())
+    check('position renders only the place, without direction or arrow', value(location_text,'text') == long_place)
+    check('long native location stays on one elided line', value(location_text,'lineCount') == 1
+          and value(location_text,'truncated') and value(location_text,'paintedWidth') <= location_text.width()+.75
+          and value(location_text,'paintedHeight') <= location_text.height()+.75)
+    people_state([], visual=dict(state='lost',updatedAt=8),
+                 location=dict(place='',direction='向北',heading='N',source='officer',updatedAt=19))
+    check('direction-only report does not create an empty position row', value(police,'locationObj') is None
+          and not location_text.isVisible())
+    check('direction remains in source metadata', value(police,'status')['location']['direction'] == '向北')
     for w,h in [(1920,1080),(960,640),(640,400)]:
         win.setWidth(w);win.setHeight(h);layer.setProperty('videoRect',QRectF(0,0,w,h));wait()
-        for role,source,short in [('departure_location','tracker','离开'),('destination','cctv','前往'),
-                                 ('passed','officer','经过'),('reported_location','cctv','监控')]:
+        for role,source in [('departure_location','tracker'),('destination','cctv'),
+                            ('passed','officer'),('reported_location','cctv'),('incident','witness')]:
             people_state([],location=dict(place='测试路口',role=role,source=source,updatedAt=19))
             name='policeLocationLabel'
-            check(f'{w} {role}/{source} preserves location meaning',short in value(police.findChild(QObject,name),'text'))
+            check(f'{w} {role}/{source} uses last position label',value(police.findChild(QObject,name),'text') == '最后位置')
+    people_state([],visual=dict(state='lost',updatedAt=0),location=dict(place='测试地点',source='officer',updatedAt=0))
+    for elapsed,label in [(0,'刚刚'),(59,'59秒前'),(60,'1分钟前'),(119,'1分钟前'),(120,'2分钟前'),(3600,'60分钟前')]:
+        layer.setProperty('currentTimeSec',elapsed);wait()
+        check(str(elapsed)+' time formats only seconds/minutes',
+              value(police.findChild(QObject,'policeLocationAge'),'text') == label)
+    check('minute formatting does not change fact timestamp',value(police,'locationObj')['updatedAt'] == 0)
+    layer.setProperty('currentTimeSec',20.)
     win.setWidth(1920);win.setHeight(1080);layer.setProperty('videoRect',QRectF(0,0,1920,1080));wait()
     people_state([a,dict(b,identityConfirmed=False)],suspects=dict(state='identified',label='警方已确认身份',updatedAt=12))
     badge=police.findChild(QObject,'policeIdentityBadge')
@@ -287,11 +309,17 @@ Window {
     people_state([],threat=dict(label='可能持械',certainty='possible',updatedAt=19))
     check('confirmed and possible threats have different emphasis',confirmedBorder!=engine.newQObject(threat).property('border').property('color').toVariant())
     people_state([],deployments=[dict(unit='空中单位',stage='on_scene',updatedAt=0)])
-    layer.setProperty('currentTimeSec',60.);wait()
+    layer.setProperty('currentTimeSec',19.);wait()
     dep=next(x for x in descendants(police) if x.objectName()=='policeDeploymentChip')
     border=engine.newQObject(dep).property('border').property('color').toVariant()
-    check('old on-scene unit keeps stage and muted red',value(dep,'urgent') and not value(dep,'fresh')
+    check('support status retains its reported stage during display time',value(dep,'urgent')
           and border.redF()>border.greenF() and '已到场' in value(next(x for x in descendants(dep) if x.objectName()=='policeDeploymentLabel'),'text'))
+    layer.setProperty('currentTimeSec',21.);wait()
+    check('support status hides after twenty seconds',not value(police,'deploymentItems'))
+    check('expiry does not fabricate withdrawal',value(police,'status')['deployments'][0]['stage']=='on_scene')
+    layer.setProperty('currentTimeSec',10.)
+    people_state([],deployments=[dict(unit=unit,stage='requested',updatedAt=0) for unit in ['特警','急救','路障']])
+    check('simultaneous support units are not silently cut to two',len(value(police,'deploymentItems'))==3)
     # Both native-projection and demo paths must avoid the actual status card.
     layer.setProperty('currentTimeSec',20.)
     people_state([a,b],visual=dict(state='lost',updatedAt=8),search=dict(state='active',updatedAt=8))

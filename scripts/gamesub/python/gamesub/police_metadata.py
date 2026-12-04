@@ -6,14 +6,51 @@ never verbatim subtitles. Numeric dispatch IDs and speech-context IDs stay separ
 from copy import deepcopy
 from functools import lru_cache
 import json
+import re
 from math import isfinite
 from pathlib import Path
 import sqlite3
+
+from .police_clothing import clothing_update, merge_clothing
+from .police_support import support_update
 
 
 VERIFIED = {'verified_event', 'verified_speech_context', 'verified_grammar_no_event_id'}
 ROLES = {'dispatch_central': 'dispatcher', 'dispatch_heli': 'air_dispatch',
          'police_radio': 'officer'}
+
+# These native descriptors do not identify a single paint hue.
+COLOR_DESCRIPTORS = {'branded', 'wrapped', 'multi-colored', 'brightly colored',
+                     'dark colored', 'light colored'}
+
+
+def _vehicle_name(text):
+    """Remove the grammar's article/measure word, retaining the actual name."""
+    text = text.strip()
+    inside = text.startswith('在一')
+    text = re.sub(r'^(?:驾驶|在)?一[辆架艘台]', '', text)
+    if inside:
+        text = text.removesuffix('内')
+    return re.sub(r'^(?:(?:driving|in) )?(?:an? )?', '', text, flags=re.I)
+
+
+def _mobility_description(fact):
+    name = fact.get('model') or fact.get('vehicleClass') or {
+        'foot': '徒步', 'motorcycle': '摩托车', 'bicycle': '自行车',
+        'aircraft': '航空器', 'boat': '船只'}.get(fact.get('mode'), '未知车辆')
+    qualifiers = [fact.get('modifier', '')]
+    if fact.get('colorKey') in COLOR_DESCRIPTORS:
+        qualifiers.append(fact.get('colorLabel', ''))
+    if fact.get('model'):
+        qualifiers.append(fact.get('era', ''))
+    return ' · '.join(v for v in (*qualifiers, name) if v)
+
+
+def _important_alert(report):
+    """Short, explicit alerts; ordinary reports remain in the normal captions."""
+    if 'dispatch: officer down' in report.get('rule_names', []):
+        return dict(kind='officer_down', label='警员倒地')
+    return None
 
 
 def project(document):
@@ -53,6 +90,10 @@ def _project_rule(document):
         return next((p[n].get('value_zh') or p[n].get('value_en', '') for n in names if n in p), '')
 
     result = {}
+    alert = _important_alert(dict(rule_names=rules, speech_context_name=context,
+                                  action_phase=document.get('semantic_annotation', {}).get('action_phase')))
+    if alert:
+        result['majorEvent'] = alert
     lost = any(r in ('commentary: lost eyes on suspect', 'dispatch: copy unit lost visual')
                or r.startswith('commentary: lost visual ') for r in rules)
     lost |= context.startswith(('dispatch_lost_visual', 'dispatch_lost_suspect', 'dispatch_lost_subject'))
@@ -91,21 +132,48 @@ def _project_rule(document):
         if direction:
             result['location']['direction'] = direction
     vehicle_rules = any(r.startswith(('dispatch: suspect automobile description',
-                                     'commentary: update - found suspect in a new vehicle')) for r in rules)
-    vehicle = value('a automobile class', 'a road vehicle class', 'driving a road vehicle class',
-                    'in a road vehicle class', 'automobile class', 'road vehicle class')
-    if vehicle_rules and vehicle:
-        color = value('a color', 'color', 'a vehicle adjective')
-        result['mobility'] = dict(mode='car', description=color + vehicle)
+                                     'commentary: update - found suspect in a new vehicle'))
+                        or r in ('dispatch: heat reminder suspect last seen driving',
+                                 'dispatch: suspect driving a special vehicle',
+                                 'dispatch: suspect in a special vehicle',
+                                 'commentary: suspect heading in a vehicle',
+                                 'commentary: suspect heading in a road vehicle') for r in rules)
+    vehicle_mode = 'car' if vehicle_rules else None
+    for fragment, mode in [('on foot', 'foot'), ('on motorcycle', 'motorcycle'),
+                           ('on bicycle', 'bicycle'), ('in aircraft', 'aircraft'), ('in boat', 'boat')]:
+        if any(r in ('dispatch: suspect ' + fragment, 'commentary: suspect ' + fragment) for r in rules):
+            vehicle_mode = mode
+    if 'commentary: suspect abandoned vehicle' in rules:
+        vehicle_mode = 'foot' if 'on foot' in c.get('utterance_en', '').lower() else 'unknown'
+    if vehicle_mode:
+        mobility = dict(mode=vehicle_mode)
+        if vehicle_mode != 'foot':
+            for field, slots in [('model', ('automobile model', 'a automobile model')),
+                                 ('vehicleClass', ('automobile class', 'a automobile class', 'road vehicle class',
+                                  'a road vehicle class', 'driving a road vehicle class', 'in a road vehicle class',
+                                  'motorcycle class', 'a motorcycle class', 'bicycle class', 'a bicycle class',
+                                  'aircraft class', 'a aircraft class', 'boat class', 'a boat class', 'a special vehicle'))]:
+                entry = next((p[n] for n in slots if n in p), None)
+                if entry:
+                    mobility[field] = _vehicle_name(entry.get('value_zh') or entry.get('value_en', ''))
+                    mobility[field + 'Key'] = _vehicle_name(entry.get('value_en', '')).lower()
+            for slot in ('a color', 'color'):
+                if slot in p:
+                    mobility['colorKey'] = re.sub(r'^an? ', '', p[slot].get('value_en', '').lower())
+                    mobility['colorLabel'] = value(slot)
+                    break
+            if value('a vehicle adjective'):
+                mobility['modifier'] = _vehicle_name(value('a vehicle adjective'))
+            if value('vehicle era'):
+                mobility['era'] = value('vehicle era')
+            if 'commentary: update - found suspect in a new vehicle' in rules:
+                mobility['newVehicle'] = True
+        mobility['description'] = _mobility_description(mobility)
+        result['mobility'] = mobility
         if direction:
             result['mobility']['direction'] = direction
             if 'location' not in result:
                 result['location'] = dict(place='', direction=direction, source='officer', role='reported')
-    for fragment, mode in [('on foot', 'foot'), ('on motorcycle', 'motorcycle'),
-                           ('on bicycle', 'bicycle'), ('in aircraft', 'aircraft')]:
-        if any(r in ('dispatch: suspect ' + fragment, 'commentary: suspect ' + fragment) for r in rules):
-            result['mobility'] = dict(mode=mode, description={'foot': '徒步', 'motorcycle': '摩托车',
-                                                            'bicycle': '自行车', 'aircraft': '航空器'}[mode])
 
     if 'dispatch: lost tracker ping' in rules:
         result['tracker'] = dict(active=False, state='lost', hasNewLocation=False, label='追踪器信号中断')
@@ -125,24 +193,16 @@ def _project_rule(document):
     for rule in rules & known.keys():
         _, name = known[rule]
         result['suspects'] = dict(state='identified', label=name, identified=True)
-    clothing = [value(n) for n in ('a ethnicity presenting gender', 'suspect age', 'suspect build',
-                                  'suspect height', 'a clothing full body colors', 'clothing full body type',
-                                  'a clothing colors', 'clothing top type', 'clothing bottom type', 'a headgear', 'hair color')]
+    clothing = [value(n) for n in ('a ethnicity presenting gender', 'presenting gender', 'ethnicity presenting gender',
+                                  'suspect age', 'suspect build', 'suspect height', 'hair color')]
+    garments = clothing_update(c, rules)
+    if garments:
+        result['clothing'] = garments
     if any('suspect description' in r or 'new look' in r for r in rules) and any(clothing):
         # No implicit A/B or named-character assignment from voice or pronouns.
         result['appearance'] = dict(description=' · '.join(v for v in clothing if v), subjectId='unattributed')
 
-    deployment = None
-    if any(r.startswith('dispatch: roadblock on street') for r in rules):
-        deployment = dict(unit='路障', stage='ordered', label='路障部署通报' + (' · ' + place if place else ''))
-    elif context.startswith('dispatch_roadblock_set'):
-        deployment = dict(unit='路障', stage='on_scene', label='路障已设置')
-    for stem, unit in [('swat', 'SWAT'), ('tactical', '战术单位'), ('air unit', '空中支援'),
-                       ('k9 unit', '警犬单位'), ('emt', '急救'), ('fire', '消防')]:
-        if f'dispatch: {stem} to location' in rules or f'dispatch: {stem} units to location' in rules:
-            deployment = dict(unit=unit, stage='dispatched')
-        if f'dispatch: {stem} units arriving' in rules:
-            deployment = dict(unit=unit, stage='arriving')
+    deployment = support_update(c, rules, context)
     if deployment:
         result['deployment'] = deployment
     return result
@@ -154,6 +214,12 @@ class PoliceCatalog:
         if self.db.execute('PRAGMA user_version').fetchone()[0] != 3:
             self.db.close()
             raise ValueError('Police metadata requires database schema 3')
+        self.translations = {}
+        if self.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='official_parameter_translations'").fetchone():
+            for slot, en, zh, originals, evidence, method in self.db.execute(
+                    'SELECT slot_name,value_en,value_zh,original_zh_variants_json,evidence_json,method FROM official_parameter_translations'):
+                self.translations[slot, en] = dict(value_zh=zh, originals=json.loads(originals),
+                                                   evidence=json.loads(evidence), method=method)
 
     def close(self):
         self.resolve.cache_clear()
@@ -166,7 +232,7 @@ class PoliceCatalog:
             row = self.db.execute('SELECT metadata_json FROM audio_metadata WHERE asset_id=?', (aid,)).fetchone()
             if row is None:
                 return None  # A canonical PCM alias without metadata is not independent evidence.
-            d = json.loads(row[0])
+            d = self._translate(json.loads(row[0]))
             if d.get('category') not in ROLES:
                 return None
             documents.append(d)
@@ -197,6 +263,37 @@ class PoliceCatalog:
                     meaning_zh=next(iter(meanings)) if len(meanings) == 1 else '',
                     updates=common if verified else {}, alias_metadata_agrees=all(p == projections[0] for p in projections))
 
+    def _translate(self, document):
+        substitutions = {}
+
+        def parameters(value):
+            if isinstance(value, dict):
+                repair = self.translations.get((value.get('slot_name'), value.get('value_en')))
+                old = value.get('value_zh')
+                if repair and old in repair['originals'] and old != repair['value_zh']:
+                    value.update(value_zh=repair['value_zh'], original_value_zh=old,
+                                 translation_basis=repair['method'], translation_evidence=repair['evidence'])
+                    substitutions[old] = repair['value_zh']
+                for key, child in list(value.items()):
+                    if key != 'translation_evidence':
+                        parameters(child)
+            elif isinstance(value, list):
+                for child in value:
+                    parameters(child)
+
+        parameters(document)
+        # Keep Chinese glosses consistent. Native English and stored source JSON
+        # retain their original contents and verification.
+        for key in ('source_interpretation', 'semantic_annotation'):
+            gloss = document.get(key, {})
+            if isinstance(gloss.get('meaning_zh'), str):
+                original = gloss['meaning_zh']
+                for old, new in sorted(substitutions.items(), key=lambda pair: -len(pair[0])):
+                    gloss['meaning_zh'] = gloss['meaning_zh'].replace(old, new)
+                if original != gloss['meaning_zh']:
+                    gloss['original_meaning_zh'] = original
+        return document
+
     def for_track(self, lib, audio_id):
         n = lib.by_id[audio_id]
         aliases = [audio_id]
@@ -226,23 +323,45 @@ class PoliceState:
         if delta.get('clear'):
             self.status.clear()
         for k, v in delta.items():
-            if k not in ('clear', 'deployment', 'identity'):
-                self.status[k] = dict(v, updatedAt=stamp)
+            if k not in ('clear', 'deployment', 'identity', 'clothing'):
+                self.status[k] = self._mobility(v, stamp) if k == 'mobility' else dict(v, updatedAt=stamp)
+        if 'clothing' in delta:
+            self.status['clothing'] = merge_clothing(self.status.get('clothing'), delta['clothing'], stamp, report.get('subject_id'))
         if 'deployment' in delta:
-            item = dict(delta['deployment'], updatedAt=stamp)
+            item = dict(delta['deployment'], updatedAt=stamp, assetId=report.get('asset_id',''))
             old = self.status.get('deployments', [])
             self.status['deployments'] = [i for i in old if i['unit'] != item['unit']] + [item]
         # Keep the complete recognized information, even where no HUD fact is defined.
         self.status['lastReport'] = {k: deepcopy(v) for k, v in report.items() if k != 'updates'}
-        if report.get('meaning_zh'):
-            self.status['majorEvent'] = dict(kind='radio_report', label=report['meaning_zh'], updatedAt=stamp,
-                                            speakerRole=report.get('speaker_role', ''))
+
+    def _mobility(self, update, stamp):
+        old = self.status.get('mobility', {})
+        # Description pt 1 and pt 2 can supply class/color and model separately.
+        # An explicit replacement or conflicting description starts a new vehicle.
+        replace = (update.get('newVehicle') or old.get('mode') != update.get('mode')
+                   or update.get('mode') == 'foot'
+                   or any(old.get(k) and update.get(k) and old[k] != update[k]
+                          for k in ('modelKey', 'vehicleClassKey', 'colorKey')))
+        fact = {} if replace else dict(old)
+        fact.update({k: v for k, v in update.items() if k not in ('description', 'newVehicle')})
+        for key in ('model', 'vehicleClass', 'colorKey', 'modifier', 'era'):
+            if key in update:
+                fact[key + 'UpdatedAt'] = stamp
+        fact['description'] = _mobility_description(fact)
+        # The single row clock is the oldest displayed component. A model-only
+        # supplement must not make an older paint report appear newly confirmed.
+        label_key = 'model' if fact.get('model') else 'vehicleClass'
+        clocks = [fact.get(label_key + 'UpdatedAt', stamp)]
+        clocks.extend(fact[k + 'UpdatedAt'] for k in ('colorKey', 'modifier', 'era')
+                      if fact.get(k) and k + 'UpdatedAt' in fact)
+        fact['updatedAt'] = min(clocks)
+        return fact
 
     def snapshot(self):
         return deepcopy(self.status) if self.status else None
 
 
-def update_from_audio_id(catalog, state, audio_id, *, confirmed, timestamp, occurrence, aliases=()):
+def update_from_audio_id(catalog, state, audio_id, *, confirmed, timestamp, occurrence, aliases=(), subject_id=None):
     """Public boundary for a recognizer: IDs in, metadata and HUD snapshot out.
 
     timestamp uses the audio playout clock in seconds. occurrence identifies a
@@ -257,5 +376,7 @@ def update_from_audio_id(catalog, state, audio_id, *, confirmed, timestamp, occu
     ids = tuple(dict.fromkeys((audio_id, *aliases)))
     metadata = catalog.resolve(ids)
     report = dict(metadata, updatedAt=timestamp, occurrence=occurrence) if metadata else None
+    if report is not None and subject_id is not None:
+        report['subject_id'] = subject_id
     state.apply(report)
     return dict(report=report, status=state.snapshot())

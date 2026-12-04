@@ -1,18 +1,18 @@
 import collections, json, threading, time, math
 import numpy as np
-from .fingerprint import Evidence,Library,mono
+from .fingerprint import Evidence,Library,audio_view,audio_views,resample_audio
 from .tracker import Timeline,Tracker
 from .music import song_metadata, song_snapshot
 from .police_metadata import PoliceState
 
 from .audio import AudioInput, devices
 
-def replay_windows(f,c):
+def replay_windows(f,c,*,multichannel=False):
     """Use cumulative sample boundaries so fractional blocks cannot skew replay."""
     rate=f.samplerate
     window=round(c.window*rate)
     warmup=round(c.warmup*rate)
-    buf=np.empty(0,'float32')
+    buf=np.empty((0,f.channels),'float32')
     blocks=math.ceil(f.frames/(c.interval*rate))
     for i in range(1,blocks+1):
         target=min(f.frames,round(i*c.interval*rate))
@@ -20,8 +20,8 @@ def replay_windows(f,c):
         if n<=0: continue
         block=f.read(n,dtype='float32',always_2d=True)
         if not len(block): break
-        buf=np.concatenate((buf,block.mean(axis=1)))[-window:]
-        yield f.tell()/rate,buf if len(buf)>=warmup else None
+        buf=np.concatenate((buf,block))[-window:]
+        yield f.tell()/rate,(buf if multichannel else buf.mean(axis=1)) if len(buf)>=warmup else None
 
 def capture_end_time(t,n,rate,received):
     """Translate PortAudio's ADC clock into the process monotonic clock."""
@@ -96,17 +96,19 @@ class Engine:
     def __init__(self,lib,display):
         self.lib=lib
         self.d=display
-        self.tracker=Tracker(lib.cfg)
+        self.tracker=Tracker(lib.cfg,pending_ttl=getattr(lib,'candidate_ttl',0.))
         self.loaded=None
         self.police=PoliceState()
         self.police_origin=None
         self.police_occurrence=0
         self.last_step=None
         self.last_evidence=Evidence()
+        self.query_pcm=None
     def reset(self):
-        self.tracker=Tracker(self.lib.cfg)
+        self.tracker=Tracker(self.lib.cfg,pending_ttl=getattr(self.lib,'candidate_ttl',0.))
         self.last_step=None
         self.last_evidence=Evidence()
+        self.query_pcm=None
         self.police=PoliceState()
         self.police_origin=None
         with self.d.lock:
@@ -115,12 +117,29 @@ class Engine:
     def step(self,y,end):
         c=self.lib.cfg
         start=time.perf_counter()
-        tail=y[-max(1,round(c.rate*min(.35,c.interval))):]
-        level=20*math.log10(max(1e-5,float(np.sqrt(np.mean(tail**2)))))
+        mask=getattr(self.lib,'audio_channel_mask',0)
+        views=audio_views(y,mask)
+        def level_db(samples):
+            tail=samples[-max(1,round(c.rate*min(.35,c.interval))):]
+            return 20*math.log10(max(1e-5,float(np.sqrt(np.mean(tail**2)))))
+        _,self.query_pcm=max(views,key=lambda view:level_db(view[1]))
+        level=level_db(self.query_pcm)
         silent=level<c.silence_db
         elapsed=None if self.last_step is None else end-self.last_step
         self.last_step=end
-        evidence=Evidence() if silent else self.lib.evidence(y,end,self.tracker.expected(end),elapsed)
+        evidence=Evidence()
+        if not silent:
+            expected=self.tracker.expected(end)
+            pending=self.tracker.pending(end) if expected is None else None
+            verify=getattr(self.lib,'verify_candidate',None)
+            if pending is not None and verify is not None:
+                evidence=verify(y,end,pending,self.tracker.candidate_view)
+            if evidence.discovery is None:
+                evidence=self.lib.evidence(y,end,expected,elapsed)
+        if evidence.query_view is not None and (evidence.discovery or evidence.continuation):
+            self.query_pcm=audio_view(y,evidence.query_view,mask)
+            level=level_db(self.query_pcm)
+            silent=level<c.silence_db
         self.last_evidence=evidence
         line=self.tracker.update(evidence,end,silent)
         with self.d.lock:
@@ -129,7 +148,7 @@ class Engine:
                 n=self.lib.by_id[line.audio_id]
                 _,self.d.title,self.d.duration=self.lib.tracks[n]
                 info,=self.lib.db.execute('SELECT info FROM tracks WHERE n=?',(n,)).fetchone() or (None,)
-                self.d.source_kind=track_source_kind(info)
+                self.d.source_kind=track_source_kind(info) or getattr(self.lib,'source_kind','')
                 self.d.music=song_metadata(info)
                 self.d.cues=self.lib.cues(line.audio_id)
                 self.loaded=line.audio_id
@@ -177,10 +196,10 @@ class Session:
 
                 with sf.SoundFile(file) as f:
                     t0=time.monotonic()
-                    for elapsed,y in replay_windows(f,self.cfg):
+                    for elapsed,y in replay_windows(f,self.cfg,multichannel=True):
                         end=t0+elapsed
                         if self.stop.wait(max(0,end-time.monotonic())): break
-                        if y is not None: eng.step(mono(y,f.samplerate,self.cfg.rate),end)
+                        if y is not None: eng.step(resample_audio(y,f.samplerate,self.cfg.rate),end)
             else: self._capture(eng,device)
         except Exception as e:
             with d.lock: d.error=str(e)
@@ -209,7 +228,7 @@ class Session:
                 if status or (last and abs(end-last-n/rate)>.12):
                     blocks.clear(); ns=0; epoch+=1; self.d.drops+=1
                 last=end; seq+=n
-                blocks.append(data.mean(axis=1)); ns+=n
+                blocks.append(data.copy()); ns+=n
                 while blocks and ns-len(blocks[0])>=window: ns-=len(blocks.popleft())
                 cond.notify()
         stream.start(cb)
@@ -222,4 +241,4 @@ class Session:
                 if not stream.active: raise RuntimeError('音频设备已停止，请重新选择输入')
                 if seq-consumed<interval or ns<warmup: continue
                 parts=list(blocks); end=last; consumed=seq
-            eng.step(mono(np.concatenate(parts)[-window:],rate,c.rate),end)
+            eng.step(resample_audio(np.concatenate(parts)[-window:],rate,c.rate),end)

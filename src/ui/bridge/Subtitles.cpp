@@ -239,13 +239,10 @@ void QmlPlayerBridge::setGameSubNpcMode(int mode) {
 }
 
 void QmlPlayerBridge::setGameSubEnabled(bool enabled) {
-    if (enabled == gameSubEnabled()) return;
-    const auto s = impl_->engine.snapshot();
-    // Do not start a second audio consumer while the user is using GameSub.
-    if (enabled) liveTranslation_->setPlayback(s.sessionId, false, true);
-    gameSub_->setEnabled(enabled);
-    gameSub_->setPlaybackActive(enabled && gameSubPlaybackAllowed(s.running, s.image, s.failed,
-        impl_->openingSource, s.transport == engine::TransportState::Playing), s.sessionId);
+    if (!setPreference(QStringLiteral("gameSubEnabled"), enabled)) return;
+    // A worker failure can disable recognition while the saved choice stays on.
+    // Clicking on again must retry even when the preference itself is unchanged.
+    if (enabled != gameSubEnabled()) applyPreference(QStringLiteral("gameSubEnabled"));
 }
 
 void QmlPlayerBridge::suspendGameSub() {

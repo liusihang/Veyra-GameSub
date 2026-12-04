@@ -6,7 +6,7 @@ import time
 
 import numpy as np
 
-from .fingerprint import HOP, Match
+from .fingerprint import HOP, Match, audio_view, audio_views
 from .live import Display, Engine
 from .tracker import Timeline
 
@@ -161,8 +161,30 @@ class ConversationState:
 class ScopedMatcher:
     def __init__(self, catalog):
         self.catalog = catalog
+        self.selected_view = 'mid'
 
     def match(self, y, end, ids):
+        self.selected_view = 'mid'
+        lib = self.catalog.lib
+        found = []
+        for name, samples in audio_views(y, getattr(lib, 'audio_channel_mask', 0)):
+            result = self._match_mono(samples, end, ids)
+            if result is not None:
+                found.append((name, result))
+        if not found:
+            return None
+        first = found[0][1][0]
+        for _, (match, _) in found[1:]:
+            different = match.audio_id != first.audio_id
+            if (abs(match.offset_seconds-first.offset_seconds) > lib.cfg.track_error
+                    or (different and self.catalog.consensus([first.audio_id, match.audio_id]) is None)):
+                self.selected_view = None
+                return None
+        name, result = max(found, key=lambda row: (row[1][0].confidence, row[1][0].matched_hash_count))
+        self.selected_view = name
+        return result
+
+    def _match_mono(self, y, end, ids):
         if not ids:
             return None
         lib, cfg = self.catalog.lib, self.catalog.lib.cfg
@@ -275,12 +297,13 @@ class ConversationEngine:
         started = time.perf_counter()
         discovery = self.base.step(y, end)
         cfg, state = self.lib.cfg, self.state
-        audible = self.audible(y, end)
+        current_pcm = self.base.query_pcm
+        audible = self.audible(current_pcm, end)
         silent = self.actual.level < cfg.silence_db or not audible
         line = self.actual.line
         evidence = self.base.last_evidence
         acoustic = lambda aid: self.lib.conversations.clips[aid]['acoustic_id']
-        conflicting = (state.anchor is not None and discovery is not None and
+        conflicting = (evidence.ambiguous and evidence.query_view is None) or (state.anchor is not None and discovery is not None and
                        acoustic(discovery.audio_id) not in {acoustic(aid) for aid in state.candidates(end)} and
                        acoustic(discovery.audio_id) != acoustic(state.anchor.audio_id) and evidence.can_switch)
         fresh = line.state == 'LOCKED' and line.match is not None and line.match.capture_timestamp == end
@@ -292,11 +315,11 @@ class ConversationEngine:
             self.base.reset()
             fresh = False
         if (not fresh and not silent and discovery is not None and not evidence.ambiguous
-                and self.promote_discovery(y, end, discovery, evidence)):
+                and self.promote_discovery(current_pcm, end, discovery, evidence)):
             line = self.base.tracker.line
             fresh = True
         if fresh and not silent:
-            if self.admit_match(y, end, line.match):
+            if self.admit_match(current_pcm, end, line.match):
                 self._actual_line(line)
                 state.observe(line.match)
                 self.anchor_line = line
@@ -305,7 +328,17 @@ class ConversationEngine:
                 self.base.reset()
         if not accepted and not silent and not conflicting:
             supported = self.scoped.match(y, end, state.candidates(end))
-            if supported and self.admit_match(y, end, supported[0]):
+            if self.scoped.selected_view is None:
+                conflicting = True
+                state.reset()
+            scoped_pcm = audio_view(y, self.scoped.selected_view or 'mid', getattr(self.lib, 'audio_channel_mask', 0))
+            if supported:
+                current_pcm = scoped_pcm
+                tail = scoped_pcm[-max(1, round(cfg.rate*min(.35, cfg.interval))):]
+                self.actual.level = 20*math.log10(max(1e-5, float(np.sqrt(np.mean(tail**2)))))
+                audible = self.audible(scoped_pcm, end)
+                silent = self.actual.level < cfg.silence_db or not audible
+            if supported and not silent and self.admit_match(scoped_pcm, end, supported[0]):
                 match, possible = supported
                 self.base.tracker.accept_verified(match, end)
                 self._actual_line(self.base.tracker.line)
@@ -331,7 +364,7 @@ class ConversationEngine:
                 line = Timeline('LOST')
         elif not accepted:
             line = Timeline('LOST')
-        prediction = state.predict(y, end) if not silent and not conflicting and mode not in ('matched', 'context', 'coast') else state.prediction
+        prediction = state.predict(current_pcm, end) if not silent and not conflicting and mode not in ('matched', 'context', 'coast') else state.prediction
         if prediction and not silent and not conflicting and not state.suspended:
             start, duration, cues, representative = prediction
             if start <= end < start+duration:
