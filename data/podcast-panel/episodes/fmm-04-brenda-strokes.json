@@ -1,0 +1,94 @@
+{
+  "show": "../shows/fmm-04.json",
+  "srt": "../../../outputs/Fuck-Marry-Murder-电台面板成片/制作/013/电台分人标记.srt",
+  "wav": "../../../outputs/播客WAV/Fuck, Marry, Murder_Brenda Strokes.wav",
+  "audio": "../../../outputs/Fuck-Marry-Murder-电台面板成片/制作/013/统一响度.m4a",
+  "roles_json": "../../../outputs/Fuck-Marry-Murder-电台面板成片/制作/013/roles.json",
+  "episode_code": "EP.04",
+  "title_en": "BRENDA STROKES",
+  "title_zh": "布伦达·斯托克斯",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "片头"
+    },
+    {
+      "start": 18.76,
+      "title": "夜店谜案：希耶娜去哪儿了？"
+    },
+    {
+      "start": 173.96,
+      "title": "三十位企业家失踪"
+    },
+    {
+      "start": 226.64,
+      "title": "隔壁游艇与布伦达的纪录"
+    },
+    {
+      "start": 315.98,
+      "title": "布伦达到场"
+    },
+    {
+      "start": 395.3,
+      "title": "档案录音与失踪反转"
+    },
+    {
+      "start": 491.04,
+      "title": "赌瘾村的两个盘口"
+    },
+    {
+      "start": 514.85,
+      "title": "听众提问"
+    },
+    {
+      "start": 590.82,
+      "title": "尾声：谁动了那艘船？"
+    }
+  ],
+  "notes": [
+    {
+      "start": 58.92,
+      "end": 68.08,
+      "title": "格兰嘟嘟",
+      "text": "安珀随口造了个夸张说法，希耶娜假装听成法语。"
+    },
+    {
+      "start": 221.48,
+      "end": 230.0,
+      "title": "kerfuffle",
+      "text": "意思是「乱子」。刚笑完搭档念不出「企业家」，安珀自己也念绊了。"
+    },
+    {
+      "start": 241.96,
+      "end": 250.6,
+      "title": "30,000 Under 30",
+      "text": "借用《福布斯》榜单的命名格式；这里的 30 指节目声称的挑战时长。"
+    },
+    {
+      "start": 275.96,
+      "end": 284.0,
+      "title": "Semen Breeze · 精液海风",
+      "text": "把鸡尾酒 Sea Breeze 的 Sea 换成 Semen。皮洛克是游戏里的酒水品牌。"
+    },
+    {
+      "start": 545.76,
+      "end": 554.68,
+      "title": "@GloryHoley444",
+      "text": "账号借用 glory hole（墙上的性行为孔洞），再拿 Holey 和 Holy 的近音开玩笑。"
+    }
+  ],
+  "preview_timestamps": [
+    1.5,
+    62.2,
+    146.9,
+    223.1,
+    225.15,
+    244.0,
+    278.0,
+    327.0,
+    384.8,
+    401.0,
+    546.8,
+    619.0
+  ]
+}

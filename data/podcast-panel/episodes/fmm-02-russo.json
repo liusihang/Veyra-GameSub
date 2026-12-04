@@ -1,0 +1,107 @@
+{
+  "show": "../shows/fmm-02.json",
+  "srt": "../../../dist/GameSub-bilingual-subtitles-2026-12-01/01-播客/011 - Fuck, Marry, Murder · Russo Assassination/audio_1d79f8000_00000000_1a2df1ed.srt",
+  "wav": "../../../outputs/播客WAV/Fuck, Marry, Murder_Russo Assassination.wav",
+  "audio": "../../../outputs/Fuck-Marry-Murder-电台面板成片/制作/011/统一响度.m4a",
+  "roles_json": "../../../outputs/Fuck-Marry-Murder-电台面板成片/制作/011/roles.json",
+  "episode_code": "EP.02",
+  "title_en": "RUSSO ASSASSINATION",
+  "title_zh": "刺杀鲁索",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "片头"
+    },
+    {
+      "start": 17.88,
+      "title": "安珀和希耶娜开场"
+    },
+    {
+      "start": 68.26,
+      "title": "鲁索总统与蓝佩杜萨泳池"
+    },
+    {
+      "start": 189.06,
+      "title": "本周特调：龙舌兰弑总统"
+    },
+    {
+      "start": 244.36,
+      "title": "木偶吉扎德与绯闻照片"
+    },
+    {
+      "start": 415.96,
+      "title": "唐·理查兹谈伦巴乐队"
+    },
+    {
+      "start": 553.43,
+      "title": "比尔·贝克的插播广告"
+    },
+    {
+      "start": 574.78,
+      "title": "满潮酒店与泳池视线"
+    },
+    {
+      "start": 652.36,
+      "title": "听众提问与片尾"
+    }
+  ],
+  "notes": [
+    {
+      "start": 112.64,
+      "end": 121.6,
+      "title": "PILF · 想操的总统",
+      "text": "仿 MILF 造词。主持人故意把 F 说成 French（法式热吻），搭档马上纠正为 Fuck。"
+    },
+    {
+      "start": 139.84,
+      "end": 150.8,
+      "title": "shots · 一词三关",
+      "text": "泳池里的 shots，把枪击、烈酒和射精三个意思串在了一起。"
+    },
+    {
+      "start": 200.9,
+      "end": 209.2,
+      "title": "龙舌兰弑总统",
+      "text": "把 tequila（龙舌兰酒）和 kill a president（弑总统）拼成了鸡尾酒名。"
+    },
+    {
+      "start": 339.62,
+      "end": 348.4,
+      "title": "木偶的嘴，操偶师的手",
+      "text": "吉扎德是木偶，吉恩·诺曼是操偶师。两人争的是这张照片该算口交还是手交。"
+    },
+    {
+      "start": 622.88,
+      "end": 632.2,
+      "title": "Gizzard Glizzy Guzzle",
+      "text": "三个词都以 G 开头。Glizzy 既指热狗，也可指阴茎；诺曼则是操偶师。"
+    }
+  ],
+  "preview_timestamps": [
+    1.5,
+    70,
+    116.8,
+    143.8,
+    203,
+    280,
+    341.2,
+    437.8,
+    556.4,
+    625.2,
+    731
+  ],
+  "clip_segments": [
+    [
+      274,
+      285
+    ],
+    [
+      620,
+      631
+    ]
+  ],
+  "clip_frame_timestamps": [
+    280,
+    625.2
+  ]
+}

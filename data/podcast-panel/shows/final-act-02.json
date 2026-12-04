@@ -1,0 +1,143 @@
+{
+  "name_en": "FINAL ACT",
+  "name_zh": "终结之篇",
+  "radio_subtitle": "GTA VI · VICE CITY RADIO",
+  "header_meta": false,
+  "show_artwork": "../artwork/final-act.webp",
+  "fonts": {
+    "display": [
+      "Avenir Next Condensed:style=Heavy",
+      "Avenir Next Condensed:style=Bold"
+    ],
+    "zh": {
+      "file": "../fonts/NotoSansCJKsc-Bold.otf"
+    },
+    "body": {
+      "file": "../fonts/NotoSansCJKsc-Regular.otf"
+    },
+    "en": "Helvetica Neue:style=Medium",
+    "symbol": "Apple Symbols"
+  },
+  "backdrop": {
+    "image": "../backdrops/fa-02-dog-turds.webp",
+    "blur_sigma": 4.5,
+    "image_opacity": 0.39,
+    "veil_opacity": 0.2,
+    "vignette": 0.61
+  },
+  "palette": {
+    "background_start": "#1D1325",
+    "background_gradient": [
+      [
+        0,
+        "#1D1325"
+      ],
+      [
+        0.58,
+        "#100D1A"
+      ],
+      [
+        1,
+        "#0A0C14"
+      ]
+    ],
+    "grain_peak_to_peak": 0.02,
+    "header_halo": {
+      "color": "#E63963",
+      "opacity": 0.11,
+      "height": 220
+    },
+    "sunset_coral": "#FF8A65",
+    "sunset_band_height": 8,
+    "sunset_gradient": [
+      [
+        0,
+        "#E62E5C"
+      ],
+      [
+        0.45,
+        "#FF4D7D"
+      ],
+      [
+        0.78,
+        "#FF8A65"
+      ],
+      [
+        1,
+        "#F5C26B"
+      ]
+    ],
+    "headline_gradient": [
+      [
+        0,
+        "#FFF1F3"
+      ],
+      [
+        0.55,
+        "#FF7A95"
+      ],
+      [
+        1,
+        "#E62E5C"
+      ]
+    ],
+    "board": "#1A1524",
+    "idle_strip": "#30263D",
+    "ruler": "rgba(235, 190, 204, 61)",
+    "ivory": "#F9F4F6",
+    "muted": "#C4BBCB",
+    "note_text": "#ECE5EA",
+    "theme": "#38D9CC",
+    "note_stamp": "#123138",
+    "note_rail_gradient": [
+      [
+        0,
+        "speaker_1"
+      ],
+      [
+        1,
+        "theme"
+      ]
+    ],
+    "speaker_1": "#FF4D7D",
+    "speaker_1_slot": "#3A1523",
+    "speaker_2": "#F5C26B",
+    "speaker_2_slot": "#332713",
+    "speaker_3": "#38D9CC",
+    "speaker_3_slot": "#113138"
+  },
+  "speakers": [
+    {
+      "id": "reagan",
+      "name": "REAGAN",
+      "channel_label": "HOST",
+      "initial": "R",
+      "color": "speaker_1",
+      "slot_color": "speaker_1_slot",
+      "portrait": null
+    },
+    {
+      "id": "wade",
+      "name": "WADE",
+      "channel_label": "SUBJECT",
+      "initial": "W",
+      "color": "speaker_2",
+      "slot_color": "speaker_2_slot",
+      "portrait": null
+    },
+    {
+      "id": "archive",
+      "name": "ARCHIVE",
+      "channel_label": "CLIP",
+      "initial": "A",
+      "color": "speaker_3",
+      "slot_color": "speaker_3_slot",
+      "portrait": null
+    }
+  ],
+  "labels": {
+    "theme": "THEME · 片头主题曲",
+    "neutral": "现场对白",
+    "tail": "OUTRO · 片尾音乐"
+  }
+}

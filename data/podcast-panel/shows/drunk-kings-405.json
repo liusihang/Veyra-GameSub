@@ -1,0 +1,44 @@
+{
+  "name_en": "DRUNK KINGS",
+  "name_zh": "国王饮酒游戏",
+  "radio_subtitle": "GTA VI · VICE CITY RADIO",
+  "header_meta": false,
+  "show_artwork": "../artwork/drunk-kings.webp",
+  "fonts": {
+    "display": ["Avenir Next Condensed:style=Heavy", "Avenir Next Condensed:style=Bold"],
+    "zh": {"file": "../fonts/NotoSansCJKsc-Bold.otf"},
+    "body": {"file": "../fonts/NotoSansCJKsc-Regular.otf"},
+    "en": "Helvetica Neue:style=Medium",
+    "symbol": "Apple Symbols"
+  },
+  "backdrop": {
+    "image": "../backdrops/dk-405-wax.webp",
+    "blur_sigma": 3.5,
+    "image_opacity": 0.44,
+    "veil_opacity": 0.19,
+    "vignette": 0.61
+  },
+  "palette": {
+    "background_start": "#2A1130",
+    "background_gradient": [[0, "background_start"], [0.58, "#140B20"], [1, "#0E0C1C"]],
+    "grain_peak_to_peak": 0.02,
+    "header_halo": {"color": "#FF338B", "opacity": 0.11, "height": 220},
+    "sunset_coral": "#FF8E63",
+    "sunset_band_height": 8,
+    "sunset_gradient": [[0, "#FF2A85"], [0.45, "#FF2A85"], [0.70, "#FF6392"], [0.86, "sunset_coral"], [1, "#FFD175"]],
+    "headline_gradient": [[0, "#FFD584"], [0.5, "#FF7496"], [1, "#FF2E8B"]],
+    "board": "#22132D", "idle_strip": "#3A214A", "ruler": "rgba(255, 168, 214, 61)",
+    "ivory": "#FFF5F9", "muted": "#D2C2DA", "note_text": "#F0E5EA",
+    "theme": "#FFC971", "note_stamp": "#4A213A",
+    "note_rail_gradient": [[0, "speaker_1"], [1, "theme"]],
+    "speaker_1": "#FF4D9A", "speaker_1_slot": "#3D142E",
+    "speaker_2": "#2EE6D6", "speaker_2_slot": "#11343A",
+    "speaker_3": "#FF8A47"
+  },
+  "speakers": [
+    {"id": "nore", "name": "N.O.R.E.", "channel_label": "CH 01", "color": "speaker_1", "slot_color": "speaker_1_slot", "portrait": null, "crop_focus": [0.5, 0.35]},
+    {"id": "efn", "name": "DJ EFN", "channel_label": "CH 02", "color": "speaker_2", "slot_color": "speaker_2_slot", "portrait": null, "initial": "E", "crop_focus": [0.5, 0.35]},
+    {"id": "wax", "name": "WAX", "channel_label": "CH 03", "color": "speaker_3", "slot_color": "#3A1E15", "initial": "W", "portrait": null, "crop_focus": [0.5, 0.35]}
+  ],
+  "labels": {"theme": "THEME · 片头主题曲", "neutral": "现场对白", "tail": "OUTRO · 片尾音乐"}
+}

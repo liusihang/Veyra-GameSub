@@ -1,0 +1,34 @@
+{
+  "show": "../shows/talk-ask-dr-nita-01.json",
+  "srt": "../../../outputs/电台谈话-电台面板成片/制作/021-Ask-Dr-Nita-01/渲染副本-审查版.srt",
+  "wav": "../../../outputs/电台谈话Opus/Ask Dr. Nita_第1集.opus",
+  "audio": "../../../outputs/电台谈话-电台面板成片/制作/021-Ask-Dr-Nita-01/统一响度-审查版.m4a",
+  "roles_json": "../../../outputs/电台谈话-电台面板成片/制作/021-Ask-Dr-Nita-01/roles.json",
+  "episode_code": "EP.01-SAFE",
+  "title_en": "ASK DR. NITA #01",
+  "title_zh": "妮塔医生问诊 · 第 1 集（审查版）",
+  "slot_segments": [
+    {"start": 89.7, "end": 342.2, "slot": "caller", "name": "ISABELLA", "channel_label": "LINE 1", "initial": "I"},
+    {"start": 427.0, "end": 784.4, "slot": "caller", "name": "TOM SPALDING", "channel_label": "LINE 2", "initial": "T"}
+  ],
+  "chapters": [
+    {"start": 0.0, "title": "开场：妮塔医生报幕"},
+    {"start": 33.16, "title": "葬礼问诊与德罗索后座"},
+    {"start": 89.72, "title": "一号热线：保守姑娘伊莎贝拉"},
+    {"start": 172.12, "title": "反转：地下室里的六个男人"},
+    {"start": 286.84, "title": "爱德华与“只管你自己”"},
+    {"start": 358.86, "title": "演播室插曲：音响师雷金纳德"},
+    {"start": 418.19, "title": "二号热线：汤姆·斯波尔丁的烦恼"},
+    {"start": 596.07, "title": "为美受罪：弗兰肯斯坦与孔雀论"},
+    {"start": 745.35, "title": "别在家自己动手，下期见"}
+  ],
+  "notes": [
+    {"start": 39.48, "end": 46.80, "title": "德罗索 · Imponte Deluxo", "text": "GTA 经典复古飞车，官中译作「德罗索」；妮塔顺口拿它举最离谱的兜风例子。"},
+    {"start": 123.16, "end": 129.08, "title": "妮塔大夫医生", "text": "原句故意西英叠说 Doctora Dr. Nita，其实她反复强调自己并无行医执照。"},
+    {"start": 358.86, "end": 366.10, "title": "雷金纳德 · Reginald", "text": "卸妆电台录音棚音响师，在玻璃窗后被妮塔点名调侃，边点头边脸红。"},
+    {"start": 609.67, "end": 616.50, "title": "火辣的弗兰肯斯坦", "text": "妮塔拿医美微调自嘲，反讽男方连最基本打理都不愿花心思。"}
+  ],
+  "preview_timestamps": [10.50, 174.50, 478.00, 611.00],
+  "clip_segments": [[168.0, 180.0], [467.0, 477.0]],
+  "clip_frame_timestamps": [173.50, 178.00, 470.50, 473.00]
+}

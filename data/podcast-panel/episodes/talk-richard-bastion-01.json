@@ -1,0 +1,44 @@
+{
+  "show": "../shows/talk-richard-bastion-01.json",
+  "srt": "../../../outputs/电台谈话Opus/The Richard Bastion Show_第1集.srt",
+  "wav": "../../../outputs/电台谈话Opus/The Richard Bastion Show_第1集.opus",
+  "audio": "../../../outputs/电台谈话-电台面板成片/制作/401-Richard-Bastion-01/统一响度-原版.m4a",
+  "roles_json": "../../../outputs/电台谈话-电台面板成片/制作/401-Richard-Bastion-01/roles.json",
+  "episode_code": "EP.01",
+  "title_en": "THE RICHARD BASTION SHOW #01",
+  "title_zh": "理查德·巴斯汀秀 · 第 1 集",
+  "slot_segments": [
+    {"start": 0.0, "end": 31.68, "slot": "caller", "name": "WORKPLACE", "channel_label": "LINE 1", "initial": "W"},
+    {"start": 31.68, "end": 58.60, "slot": "caller", "name": "BRITTANY", "channel_label": "LINE 2", "initial": "B"},
+    {"start": 58.60, "end": 95.60, "slot": "caller", "name": "DOUBTER", "channel_label": "LINE 3", "initial": "D"},
+    {"start": 264.11, "end": 276.59, "slot": "studio", "name": "WKTT PROMO", "channel_label": "ON AIR", "initial": "W"},
+    {"start": 276.59, "end": 413.30, "slot": "caller", "name": "NATALIE", "channel_label": "LINE 1", "initial": "N"},
+    {"start": 421.35, "end": 543.25, "slot": "caller", "name": "DIXIE", "channel_label": "LINE 2", "initial": "D"},
+    {"start": 564.54, "end": 746.85, "slot": "caller", "name": "FRANKIE", "channel_label": "LINE 3", "initial": "F"},
+    {"start": 775.47, "end": 996.00, "slot": "caller", "name": "CURTIS", "channel_label": "LINE 4", "initial": "C"},
+    {"start": 1020.51, "end": 1111.10, "slot": "caller", "name": "BILLY", "channel_label": "LINE 5", "initial": "B"},
+    {"start": 1032.39, "end": 1036.00, "slot": "studio", "name": "POLICE", "channel_label": "ALERT", "initial": "P"},
+    {"start": 1142.62, "end": 1259.55, "slot": "caller", "name": "PETER", "channel_label": "LINE 6", "initial": "P"}
+  ],
+  "chapters": [
+    {"start": 0.0, "title": "片花集锦：热线与愤怒合众国"},
+    {"start": 95.65, "title": "今日话题：美国梦还是美国噩梦"},
+    {"start": 191.10, "title": "棒球噩梦与“第一次约会带啥枪”"},
+    {"start": 276.59, "title": "一号热线：娜塔莉与老龄危机"},
+    {"start": 421.35, "title": "二号热线：迪克西与华夫饼店"},
+    {"start": 543.30, "title": "三号热线：弗兰基与霜碧火圈鸟"},
+    {"start": 746.91, "title": "四号热线：柯蒂斯与“敌人哲学”"},
+    {"start": 996.11, "title": "五号热线：比利在警匪对峙现场"},
+    {"start": 1111.34, "title": "六号热线：皮特与节目尾声摔跤"}
+  ],
+  "notes": [
+    {"start": 95.65, "end": 103.50, "title": "巴斯汀回归 · WKTT", "text": "GTA IV 老牌右翼脱口秀主播回归，爱称听众为「巴斯汀老铁」。"},
+    {"start": 483.88, "end": 491.50, "title": "弗兰克华夫饼 · 谐音梗", "text": "来电者 Dixie 与外号玩近音双关，店名沿用官中「弗兰克华夫饼」。"},
+    {"start": 630.70, "end": 638.50, "title": "霜碧与火圈鸟", "text": "Sprunk（霜碧）是 GTA 经典汽水，巴斯汀推销它的荒诞食谱曾吃官司。"},
+    {"start": 761.55, "end": 768.00, "title": "安柏西亚 · Ambrosia", "text": "雷奥尼达工业重镇，即本集底图实景；台词讽刺当地湖泊遭糖厂污染。"},
+    {"start": 929.19, "end": 936.00, "title": "卢森保加纳里亚", "text": "巴斯汀随口编造的欧洲小国名，讽刺欧美政策分歧，声称仅 355 人。"}
+  ],
+  "preview_timestamps": [29.00, 34.00, 1035.00, 1041.00],
+  "clip_segments": [[24.0, 36.0], [1032.0, 1043.0]],
+  "clip_frame_timestamps": [29.50, 33.50, 1034.50, 1039.50]
+}

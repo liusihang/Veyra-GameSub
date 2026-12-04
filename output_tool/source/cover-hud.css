@@ -1,0 +1,25 @@
+@font-face{font-family:Cover;src:url('/fonts/NotoSansCJKsc-Bold.otf')}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#080912;color:#fff}
+body{font-family:Cover,Arial,sans-serif}
+main{position:relative;width:1920px;height:1080px;overflow:hidden}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.04) saturate(1.1) contrast(1.025)}
+.title-veil{position:absolute;inset:0;background:radial-gradient(ellipse 1110px 450px at 290px 190px,#02040a70 0%,#02040a30 51%,transparent 90%);pointer-events:none}
+.caption-veil{position:absolute;inset:0;background:radial-gradient(ellipse 760px 145px at 960px 820px,#00000020,transparent 95%);pointer-events:none}
+.badge{position:absolute;left:64px;top:52px;padding:11px 21px 13px 24px;font-size:28px;line-height:32px;letter-spacing:.3px;background:#040609a6;border-left:6px solid #ffd60a;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.title{position:absolute;left:64px;top:150px}
+.title-line{position:relative;width:max-content;line-height:1.05;letter-spacing:-2px;white-space:nowrap}
+.title-line.first{font-size:124px}
+.title-line.second{font-size:132px;margin-top:21px}
+.outline{position:absolute;inset:0;color:#08090c;-webkit-text-stroke:17px #08090c;paint-order:stroke fill;text-shadow:0 3px #08090c,1px 6px #08090c,2px 9px #08090c,3px 12px #08090c,4px 15px 2px #08090cd9}
+.ink{position:relative;color:#fff;-webkit-text-stroke:1px #fff}
+.second .ink{color:transparent;-webkit-text-stroke:1px #ffd00b;background:linear-gradient(180deg,#ffe94c 0%,#ffd60a 48%,#ffb20a 100%);background-clip:text;-webkit-background-clip:text}
+.wheel{position:absolute;width:220px;height:220px;top:54px;right:64px;filter:drop-shadow(0 3px 4px #0005)}
+.captions{position:absolute;left:50%;bottom:190px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;width:max-content;padding:10px 22px 11px;background:rgba(0,0,0,.72);border-radius:8px}
+.english{font-family:Arial,sans-serif;font-weight:600;font-size:28px;line-height:34px;opacity:.85;white-space:nowrap;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:0 2px 2px #000}
+.chinese{font-size:62px;line-height:1.2;letter-spacing:-.5px;white-space:nowrap;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:0 3px 2px #000}
+.chinese span{color:#ffd60a}
+.live{position:absolute;top:-30px;left:0;display:flex;align-items:center;gap:8px;height:31px;font-size:22px;line-height:28px;padding:0 12px 2px 9px;background:#06090dbe;border-radius:12px;color:#fff}
+.live i{width:8px;height:8px;border-radius:50%;background:#70ff9f;box-shadow:0 0 3px #70ff9f88}
+.arrow-label{position:absolute;top:590px;left:1390px;font-size:44px;line-height:1.15;white-space:nowrap;-webkit-text-stroke:7px #090a0c;paint-order:stroke fill;text-shadow:0 4px 1px #090a0c}
+.hand-arrow{position:absolute;left:1400px;top:651px;width:270px;height:110px;overflow:visible}

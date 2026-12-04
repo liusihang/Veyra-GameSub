@@ -1,0 +1,132 @@
+{
+  "show": "../shows/talk-ask-dr-nita-02.json",
+  "srt": "../../../outputs/电台谈话Opus/Ask Dr. Nita_第2集.srt",
+  "wav": "../../../outputs/电台谈话Opus/Ask Dr. Nita_第2集.opus",
+  "audio": "../../../outputs/电台谈话-电台面板成片/制作/022-Ask-Dr-Nita-02/统一响度-原版.m4a",
+  "roles_json": "../../../outputs/电台谈话-电台面板成片/制作/022-Ask-Dr-Nita-02/roles.json",
+  "episode_code": "EP.02",
+  "title_en": "ASK DR. NITA #02",
+  "title_zh": "妮塔医生问诊 · 第 2 集",
+  "slot_segments": [
+    {
+      "start": 117.04,
+      "end": 465.52,
+      "slot": "caller",
+      "name": "MADELINE",
+      "channel_label": "LINE 1",
+      "initial": "M"
+    },
+    {
+      "start": 488.814,
+      "end": 716.514,
+      "slot": "caller",
+      "name": "BOBBY",
+      "channel_label": "STUDIO",
+      "initial": "B"
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "妮塔医生开场"
+    },
+    {
+      "start": 34.08,
+      "title": "自信课：汗水与五层楼"
+    },
+    {
+      "start": 108.6,
+      "title": "一号热线：玛德琳的困扰"
+    },
+    {
+      "start": 171.92,
+      "title": "雅各布的目光与身体焦虑"
+    },
+    {
+      "start": 290.16,
+      "title": "掉转调查方向"
+    },
+    {
+      "start": 416.64,
+      "title": "拿回主动权"
+    },
+    {
+      "start": 478.694,
+      "title": "前任寻宝记：鲍比到场"
+    },
+    {
+      "start": 546.774,
+      "title": "旧日回忆：佩洛宠物店"
+    },
+    {
+      "start": 634.974,
+      "title": "再约烂醉莫莉船坞生蚝店"
+    },
+    {
+      "start": 696.254,
+      "title": "欲言又止的告别"
+    }
+  ],
+  "notes": [
+    {
+      "start": 117.04,
+      "end": 124.48,
+      "title": "玛德琳与麦蒂",
+      "text": "麦蒂是玛德琳的昵称；雅各布是她的男友。"
+    },
+    {
+      "start": 191.3,
+      "end": 197.94,
+      "title": "西英混说",
+      "text": "super, pero super 用西语重复强调「特别」。"
+    },
+    {
+      "start": 546.774,
+      "end": 552.294,
+      "title": "佩洛宠物店",
+      "text": "Pello’s 沿用节目听辨；此处中文为项目译名。"
+    },
+    {
+      "start": 618.214,
+      "end": 625.054,
+      "title": "葡语里的亲昵",
+      "text": "saudade 是想念；delícia 在这里亲昵地称呼对方。"
+    },
+    {
+      "start": 654.014,
+      "end": 660.254,
+      "title": "烂醉莫莉船坞生蚝店",
+      "text": "烂醉莫莉是游戏用名；船坞生蚝店为口述后缀译法。"
+    }
+  ],
+  "preview_timestamps": [
+    10.5,
+    119.0,
+    145.0,
+    193.0,
+    331.0335,
+    490.5,
+    548.0,
+    612.0,
+    619.0,
+    628.5,
+    657.0,
+    709.0
+  ],
+  "clip_segments": [
+    [
+      117.0,
+      129.0
+    ],
+    [
+      618.0,
+      630.0
+    ]
+  ],
+  "clip_frame_timestamps": [
+    119.0,
+    124.0,
+    619.0,
+    628.5
+  ]
+}

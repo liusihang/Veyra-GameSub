@@ -1,0 +1,164 @@
+{
+  "name_en": "EL OTRO LADO",
+  "name_zh": "彼岸",
+  "radio_subtitle": "GTA VI · THE WIPE TALK RADIO",
+  "header_meta": false,
+  "station_badge": {
+    "lines": [
+      "THE",
+      "WIPE"
+    ],
+    "sub": "TALK",
+    "bg": "#1B102B",
+    "accent": "speaker_1",
+    "border": "rgba(196, 152, 255, 115)"
+  },
+  "fonts": {
+    "display": [
+      "Avenir Next Condensed:style=Heavy",
+      "Avenir Next Condensed:style=Bold"
+    ],
+    "zh": {
+      "file": "../fonts/NotoSansCJKsc-Bold.otf"
+    },
+    "body": {
+      "file": "../fonts/NotoSansCJKsc-Regular.otf"
+    },
+    "en": "Helvetica Neue:style=Medium",
+    "symbol": "Apple Symbols"
+  },
+  "backdrop": {
+    "image": "../backdrops/talk-el-otro-lado-01.webp",
+    "blur_sigma": 4.5,
+    "image_opacity": 0.3,
+    "veil_opacity": 0.28,
+    "vignette": 0.66
+  },
+  "palette": {
+    "background_start": "#221033",
+    "background_gradient": [
+      [
+        0,
+        "background_start"
+      ],
+      [
+        0.58,
+        "#120B21"
+      ],
+      [
+        1,
+        "#0B0A18"
+      ]
+    ],
+    "grain_peak_to_peak": 0.02,
+    "header_halo": {
+      "color": "#9B4DFF",
+      "opacity": 0.13,
+      "height": 220
+    },
+    "sunset_coral": "#F59E56",
+    "sunset_band_height": 8,
+    "sunset_gradient": [
+      [
+        0,
+        "#8B3DFF"
+      ],
+      [
+        0.46,
+        "#C054E8"
+      ],
+      [
+        0.76,
+        "sunset_coral"
+      ],
+      [
+        1,
+        "#FFD27D"
+      ]
+    ],
+    "headline_gradient": [
+      [
+        0,
+        "#FFE099"
+      ],
+      [
+        0.5,
+        "#C982FF"
+      ],
+      [
+        1,
+        "#9B4DFF"
+      ]
+    ],
+    "board": "#1D132C",
+    "idle_strip": "#35234E",
+    "ruler": "rgba(198, 166, 255, 62)",
+    "ivory": "#FBF7FF",
+    "muted": "#CCC2DE",
+    "note_text": "#ECE5F5",
+    "theme": "#F5C065",
+    "note_stamp": "#3A1F52",
+    "note_rail_gradient": [
+      [
+        0,
+        "speaker_1"
+      ],
+      [
+        1,
+        "theme"
+      ]
+    ],
+    "speaker_1": "#B469FF",
+    "speaker_1_slot": "#31184D",
+    "speaker_2": "#3CE6C8",
+    "speaker_2_slot": "#103435",
+    "speaker_3": "#FFB65C",
+    "speaker_3_slot": "#3E2912"
+  },
+  "speakers": [
+    {
+      "id": "enrique",
+      "name": "ENRIQUE",
+      "channel_label": "HOST",
+      "color": "speaker_1",
+      "slot_color": "speaker_1_slot",
+      "portrait": null,
+      "initial": "E",
+      "crop_focus": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "id": "caller",
+      "name": "HOTLINE",
+      "channel_label": "CALLER",
+      "color": "speaker_2",
+      "slot_color": "speaker_2_slot",
+      "portrait": null,
+      "initial": "L",
+      "crop_focus": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "id": "guest2",
+      "name": "STUDIO",
+      "channel_label": "ON AIR",
+      "color": "speaker_3",
+      "slot_color": "speaker_3_slot",
+      "portrait": null,
+      "initial": "S",
+      "crop_focus": [
+        0.5,
+        0.35
+      ]
+    }
+  ],
+  "labels": {
+    "theme": "ON AIR · 广播片花",
+    "neutral": "演播室实况",
+    "tail": "OUTRO · 片尾音乐"
+  }
+}

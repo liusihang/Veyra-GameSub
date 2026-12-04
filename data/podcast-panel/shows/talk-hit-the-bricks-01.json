@@ -1,0 +1,163 @@
+{
+  "name_en": "HIT THE BRICKS",
+  "name_zh": "铁砖秀",
+  "radio_subtitle": "GTA VI · WKTT TALK RADIO",
+  "header_meta": false,
+  "station_badge": {
+    "lines": [
+      "WKTT"
+    ],
+    "sub": "TALK RADIO",
+    "bg": "#18171C",
+    "accent": "speaker_1",
+    "border": "rgba(255, 134, 76, 125)"
+  },
+  "fonts": {
+    "display": [
+      "Avenir Next Condensed:style=Heavy",
+      "Avenir Next Condensed:style=Bold"
+    ],
+    "zh": {
+      "file": "../fonts/NotoSansCJKsc-Bold.otf"
+    },
+    "body": {
+      "file": "../fonts/NotoSansCJKsc-Regular.otf"
+    },
+    "en": "Helvetica Neue:style=Medium",
+    "symbol": "Apple Symbols"
+  },
+  "backdrop": {
+    "image": "../backdrops/talk-hit-the-bricks-01.webp",
+    "blur_sigma": 4.5,
+    "image_opacity": 0.3,
+    "veil_opacity": 0.3,
+    "vignette": 0.64
+  },
+  "palette": {
+    "background_start": "#221614",
+    "background_gradient": [
+      [
+        0,
+        "background_start"
+      ],
+      [
+        0.55,
+        "#131318"
+      ],
+      [
+        1,
+        "#0B0D14"
+      ]
+    ],
+    "grain_peak_to_peak": 0.02,
+    "header_halo": {
+      "color": "#FF6A2B",
+      "opacity": 0.13,
+      "height": 220
+    },
+    "sunset_coral": "#FF8E42",
+    "sunset_band_height": 8,
+    "sunset_gradient": [
+      [
+        0,
+        "#F2542D"
+      ],
+      [
+        0.5,
+        "sunset_coral"
+      ],
+      [
+        0.8,
+        "#53C1FF"
+      ],
+      [
+        1,
+        "#A8E1FF"
+      ]
+    ],
+    "headline_gradient": [
+      [
+        0,
+        "#FFE0B2"
+      ],
+      [
+        0.5,
+        "#FF8A47"
+      ],
+      [
+        1,
+        "#F24B29"
+      ]
+    ],
+    "board": "#1B1A20",
+    "idle_strip": "#33303B",
+    "ruler": "rgba(255, 178, 128, 58)",
+    "ivory": "#FFF8F4",
+    "muted": "#C8CCD6",
+    "note_text": "#ECE8E6",
+    "theme": "#FFB347",
+    "note_stamp": "#472515",
+    "note_rail_gradient": [
+      [
+        0,
+        "speaker_1"
+      ],
+      [
+        1,
+        "theme"
+      ]
+    ],
+    "speaker_1": "#FF6D33",
+    "speaker_1_slot": "#421F12",
+    "speaker_2": "#4CC3FF",
+    "speaker_2_slot": "#122D40",
+    "speaker_3": "#FFC24B",
+    "speaker_3_slot": "#3D2D12"
+  },
+  "speakers": [
+    {
+      "id": "dominic",
+      "name": "DOMINIC",
+      "channel_label": "HOST",
+      "color": "speaker_1",
+      "slot_color": "speaker_1_slot",
+      "portrait": null,
+      "initial": "D",
+      "crop_focus": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "id": "caller",
+      "name": "CALLER",
+      "channel_label": "LINE",
+      "color": "speaker_2",
+      "slot_color": "speaker_2_slot",
+      "portrait": null,
+      "initial": "C",
+      "crop_focus": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "id": "studio",
+      "name": "JOHNNY",
+      "channel_label": "STUDIO",
+      "color": "speaker_3",
+      "slot_color": "speaker_3_slot",
+      "portrait": null,
+      "initial": "J",
+      "crop_focus": [
+        0.5,
+        0.35
+      ]
+    }
+  ],
+  "labels": {
+    "theme": "ON AIR · 广播片花",
+    "neutral": "演播室实况",
+    "tail": "OUTRO · 片尾"
+  }
+}

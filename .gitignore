@@ -1,0 +1,26 @@
+.DS_Store
+.venv/
+/local/
+/dist
+/outputs
+/integrations/Veyra-GameSub
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log
+
+# Generated review media, archives, and data exports.
+/qml/police/previews*/
+/qml/police/review-package/
+/qml/police/review-web/assets/
+/qml/police/review-web/qa/
+/output_tool/*.jpg
+/output_tool/*.png
+/output_tool/*.zip
+/output_tool/references/
+/assets/tool_driving_bg.png
+/reports/**/*.gz
+/reports/**/*.json
+/reports/**/*.jsonl
+/reports/**/*.png
+/reports/**/*.tsv

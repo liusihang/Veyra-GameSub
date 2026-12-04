@@ -1,0 +1,51 @@
+{
+  "name_en": "THE SAFE TRAP",
+  "name_zh": "安全陷阱",
+  "radio_subtitle": "GTA VI · VICE CITY RADIO",
+  "header_meta": false,
+  "show_artwork": "../artwork/the-safe-trap.webp",
+  "fonts": {
+    "display": ["Avenir Next Condensed:style=Heavy", "Avenir Next Condensed:style=Bold"],
+    "zh": {"file": "../fonts/NotoSansCJKsc-Bold.otf"},
+    "body": {"file": "../fonts/NotoSansCJKsc-Regular.otf"},
+    "en": "Helvetica Neue:style=Medium",
+    "symbol": "Apple Symbols"
+  },
+  "backdrop": {
+    "image": "../backdrops/st-021-lockdown.webp",
+    "blur_sigma": 4.5,
+    "image_opacity": 0.43,
+    "veil_opacity": 0.20,
+    "vignette": 0.60
+  },
+  "palette": {
+    "background_start": "#241224",
+    "background_gradient": [[0, "#241224"], [0.58, "#130D1B"], [1, "#0B0D14"]],
+    "grain_peak_to_peak": 0.02,
+    "header_halo": {"color": "#FF4D6D", "opacity": 0.10, "height": 220},
+    "sunset_coral": "#FF6250",
+    "sunset_band_height": 8,
+    "sunset_gradient": [[0, "#FF3B7F"], [0.40, "#FF6250"], [0.75, "#FF9A3C"], [1, "#FFD46B"]],
+    "headline_gradient": [[0, "#FFE08A"], [0.5, "#FF8A4C"], [1, "#FF3B7F"]],
+    "board": "#1E1526",
+    "idle_strip": "#36243D",
+    "ruler": "rgba(255, 198, 160, 61)",
+    "ivory": "#FFF6F2",
+    "muted": "#CFC2CE",
+    "note_text": "#F0E7E5",
+    "theme": "#FFD166",
+    "note_stamp": "#3A2614",
+    "note_rail_gradient": [[0, "speaker_1"], [1, "theme"]],
+    "speaker_1": "#FF9A3C",
+    "speaker_1_slot": "#3A2112",
+    "speaker_2": "#2EE6D6",
+    "speaker_2_slot": "#11343A",
+    "speaker_3": "#FF4D9A",
+    "speaker_3_slot": "#3D142E"
+  },
+  "speakers": [
+    {"id": "freddie", "name": "FREDDIE", "channel_label": "CH 01", "initial": "F", "color": "speaker_1", "slot_color": "speaker_1_slot", "portrait": null},
+    {"id": "dulo", "name": "DONNY DULO", "channel_label": "CH 02", "initial": "D", "color": "speaker_2", "slot_color": "speaker_2_slot", "portrait": null},
+    {"id": "reena", "name": "MISS REENA", "channel_label": "CH 03", "initial": "R", "color": "speaker_3", "slot_color": "speaker_3_slot", "portrait": null}
+  ]
+}

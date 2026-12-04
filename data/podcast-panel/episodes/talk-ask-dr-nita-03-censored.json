@@ -1,0 +1,130 @@
+{
+  "show": "../shows/talk-ask-dr-nita-03.json",
+  "srt": "../../../outputs/电台谈话-电台面板成片/制作/023-Ask-Dr-Nita-03/渲染副本-审查版.srt",
+  "wav": "../../../outputs/电台谈话Opus/Ask Dr. Nita_第3集.opus",
+  "audio": "../../../outputs/电台谈话-电台面板成片/制作/023-Ask-Dr-Nita-03/统一响度-审查版.m4a",
+  "roles_json": "../../../outputs/电台谈话-电台面板成片/制作/023-Ask-Dr-Nita-03/roles.json",
+  "episode_code": "EP.03",
+  "title_en": "ASK DR. NITA #03",
+  "title_zh": "妮塔医生问诊 · 第 3 集",
+  "slot_segments": [
+    {
+      "start": 87.18,
+      "end": 317.02,
+      "slot": "caller",
+      "name": "MARIA",
+      "channel_label": "LINE 1",
+      "initial": "M"
+    },
+    {
+      "start": 370.064,
+      "end": 581.174,
+      "slot": "caller",
+      "name": "DRAGON FAN",
+      "channel_label": "LINE 2",
+      "initial": "D"
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "title": "开场：妮塔医生报幕"
+    },
+    {
+      "start": 33.36,
+      "title": "学位与天赋的自我介绍"
+    },
+    {
+      "start": 87.18,
+      "title": "一号热线：玛丽亚·巴斯克斯"
+    },
+    {
+      "start": 119.58,
+      "title": "嘉年华与摩天轮往事"
+    },
+    {
+      "start": 225.48,
+      "title": "要不要告诉桑托斯家人"
+    },
+    {
+      "start": 326.834,
+      "title": "年老的妮塔与早鸟自助餐"
+    },
+    {
+      "start": 370.064,
+      "title": "二号热线：奇幻言情书迷"
+    },
+    {
+      "start": 415.254,
+      "title": "第三章里的龙与全套装扮"
+    },
+    {
+      "start": 518.214,
+      "title": "让丈夫自在的折中方案"
+    },
+    {
+      "start": 586.694,
+      "title": "神话生物闲谈与本集回顾"
+    }
+  ],
+  "notes": [
+    {
+      "start": 80.58,
+      "end": 86.34,
+      "title": "Eu tenho o molho",
+      "text": "巴西葡语口头自夸：大意是「我就是这么有魅力」。"
+    },
+    {
+      "start": 97.54,
+      "end": 104.0,
+      "title": "玛丽亚·巴斯克斯",
+      "text": "本版统一写作 Maria Vázquez；仅凭听音无法区分姓氏的两种拼法。"
+    },
+    {
+      "start": 235.56,
+      "end": 243.96,
+      "title": "桑托斯先生的死因",
+      "text": "这是来电者自己的猜测，节目并未给出确证。"
+    },
+    {
+      "start": 382.414,
+      "end": 389.4,
+      "title": "Romantasy · 奇幻言情",
+      "text": "由 romance 与 fantasy 组成，指融合奇幻设定和爱情情节的小说。"
+    },
+    {
+      "start": 451.154,
+      "end": 457.5,
+      "title": "m’lady · 尊贵的女士",
+      "text": "装腔作势的古风称呼，妮塔借廉价假发打趣刻板的奇幻扮相。"
+    }
+  ],
+  "preview_timestamps": [
+    81.1,
+    99.0,
+    165.8,
+    238.0,
+    386.0,
+    452.4,
+    455.2,
+    530.1,
+    568.0,
+    624.0
+  ],
+  "clip_segments": [
+    [
+      450.8,
+      460.8
+    ],
+    [
+      527.9,
+      535.0
+    ]
+  ],
+  "clip_frame_timestamps": [
+    452.4,
+    455.2,
+    530.1,
+    533.5
+  ]
+}

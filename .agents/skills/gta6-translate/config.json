@@ -1,0 +1,24 @@
+{
+  "models": {
+    "coordinator": {"agent": "codex", "model": "gpt-6.1-sol", "effort": "high"},
+    "translator": {"agent": "codex", "model": "gpt-6.1-sol", "effort": "high"},
+    "dialogue_editor": {"agent": "claude", "model": "DeepSeek-V4.1-Flash", "effort": "max"},
+    "subtitle_editor": {"agent": "codex", "model": "gpt-6.1-terra", "effort": "xhigh"}
+  },
+  "assets": {
+    "corpus": "outputs/GameSub-source",
+    "official_memory": "outputs/GameSub-官方本地化/官方翻译记忆.sqlite",
+    "series_terms": "data/gta-series-terms.json",
+    "audio": "local/language/audio",
+    "qwen": "local/qwen",
+    "translation_list": "outputs/GameSub-待翻译文件清单.md",
+    "corrected_corpus": "outputs/GameSub-纠错最终版",
+    "retranscribed_corpus": "outputs/GameSub-source-retranscribed",
+    "retranscribed_qwen": "local/qwen-rerun-2026-11-30/raw",
+    "localization_readme": "reports/translation-prep.md",
+    "translation_research": "reports/translation-benchmark-2026-11-30.md"
+  },
+  "output": "outputs/gta6-translate",
+  "max_parallel_episodes": 4,
+  "merge_gap_review_ms": 400
+}

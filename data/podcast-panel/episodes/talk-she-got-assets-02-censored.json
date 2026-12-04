@@ -1,0 +1,140 @@
+{
+  "show": "../shows/talk-she-got-assets-02.json",
+  "srt": "../../../outputs/电台谈话-电台面板成片/制作/027-She-Got-Assets-02/渲染副本-审查版.srt",
+  "wav": "../../../outputs/电台谈话Opus/She Got Assets_第2集.opus",
+  "audio": "../../../outputs/电台谈话-电台面板成片/制作/027-She-Got-Assets-02/统一响度-审查版.m4a",
+  "roles_json": "../../../outputs/电台谈话-电台面板成片/制作/027-She-Got-Assets-02/roles.json",
+  "episode_code": "EP.02",
+  "title_en": "SHE GOT ASSETS #02",
+  "title_zh": "婀娜多“资” · 第 2 集",
+  "slot_segments": [
+    {
+      "start": 31.26,
+      "end": 264.44,
+      "slot": "guest",
+      "name": "DESTINY",
+      "channel_label": "REPORT 1",
+      "initial": "D",
+      "dialogue_label": "经济记者 · 德斯蒂妮"
+    },
+    {
+      "start": 494.107,
+      "end": 731.287,
+      "slot": "guest",
+      "name": "VANESSA",
+      "channel_label": "REPORT 2",
+      "initial": "V",
+      "dialogue_label": "本地记者 · 瓦妮莎"
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "开场：婀娜多“资”"
+    },
+    {
+      "start": 15.7,
+      "title": "德斯蒂妮的另类经济报告"
+    },
+    {
+      "start": 104.0,
+      "title": "科技男、假钞和自带午餐"
+    },
+    {
+      "start": 202.54,
+      "title": "高息储蓄与熟客伯纳德"
+    },
+    {
+      "start": 268.314,
+      "title": "新书推荐：将死金主爹"
+    },
+    {
+      "start": 324.194,
+      "title": "目标获取：慈善晚宴与豪车"
+    },
+    {
+      "start": 442.194,
+      "title": "脚环提醒：禁足链广告"
+    },
+    {
+      "start": 455.387,
+      "title": "瓦妮莎头条：卡牌投资翻车"
+    },
+    {
+      "start": 563.627,
+      "title": "二百七十万与武士蝾螈"
+    },
+    {
+      "start": 731.287,
+      "title": "收尾：感情会淡，钱财永存"
+    }
+  ],
+  "notes": [
+    {
+      "start": 35.54,
+      "end": 42.7,
+      "title": "德斯蒂妮 · Destiny Stallion",
+      "text": "本期经济记者，以俱乐部小费变化调侃市场景气。"
+    },
+    {
+      "start": 223.9,
+      "end": 232.18,
+      "title": "伯纳德·托茨 · Bernard Tots",
+      "text": "德斯蒂妮口中的熟客；名字沿用精听稿现有拼写。"
+    },
+    {
+      "start": 408.914,
+      "end": 418.154,
+      "title": "豪车与香水",
+      "text": "豪车包装老金主的活力，香水包装追求者的年轻。"
+    },
+    {
+      "start": 444.114,
+      "end": 450.204,
+      "title": "禁足链 · Lockdown Links",
+      "text": "前集监禁脚环品牌的回扣；泰兼任假释官与投资人。"
+    },
+    {
+      "start": 505.447,
+      "end": 513.887,
+      "title": "vape-amine · 未定拼写",
+      "text": "按精听近音记录，词源未证实；此处保留电子烟笑话。"
+    },
+    {
+      "start": 739.497,
+      "end": 745.507,
+      "title": "六英尺二英寸",
+      "text": "约为一米八八；身高愿望与后续保险笑话形成反差。"
+    }
+  ],
+  "preview_timestamps": [
+    5.8,
+    38.0,
+    80.0,
+    228.5,
+    351.0,
+    412.5,
+    446.0,
+    508.0,
+    552.0,
+    625.0,
+    742.8,
+    775.0
+  ],
+  "clip_segments": [
+    [
+      38.0,
+      48.0
+    ],
+    [
+      500.0,
+      510.0
+    ]
+  ],
+  "clip_frame_timestamps": [
+    39.0,
+    44.0,
+    503.0,
+    508.0
+  ]
+}

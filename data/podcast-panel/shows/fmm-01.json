@@ -1,0 +1,44 @@
+{
+  "name_en": "FUCK, MARRY, MURDER",
+  "name_zh": "操、婚、杀",
+  "radio_subtitle": "GTA VI · VICE CITY RADIO",
+  "header_meta": false,
+  "show_artwork": "../artwork/fuck-marry-murder.webp",
+  "fonts": {
+    "display": ["Avenir Next Condensed:style=Heavy", "Avenir Next Condensed:style=Bold"],
+    "zh": {"file": "../fonts/NotoSansCJKsc-Bold.otf"},
+    "body": {"file": "../fonts/NotoSansCJKsc-Regular.otf"},
+    "en": "Helvetica Neue:style=Medium",
+    "symbol": "Apple Symbols"
+  },
+  "backdrop": {
+    "image": "../backdrops/fmm-01-eddie-low.webp",
+    "blur_sigma": 4.5,
+    "image_opacity": 0.40,
+    "veil_opacity": 0.22,
+    "vignette": 0.61
+  },
+  "palette": {
+    "background_start": "#2C102B",
+    "background_gradient": [[0, "#2C102B"], [0.58, "#160A1E"], [1, "#0E0B18"]],
+    "grain_peak_to_peak": 0.02,
+    "header_halo": {"color": "#FF2E93", "opacity": 0.13, "height": 220},
+    "sunset_coral": "#FF7A85",
+    "sunset_band_height": 8,
+    "sunset_gradient": [[0, "#FF2A8E"], [0.50, "#FF4FA8"], [0.80, "#FF7A85"], [1, "#FFD074"]],
+    "headline_gradient": [[0, "#FFE0F0"], [0.45, "#FF5FB0"], [1, "#FF2688"]],
+    "board": "#24122B", "idle_strip": "#3E1F47", "ruler": "rgba(255, 160, 212, 64)",
+    "ivory": "#FFF5FA", "muted": "#D5C0D9", "note_text": "#F2E6EE",
+    "theme": "#FFC971", "note_stamp": "#4A1C39",
+    "note_rail_gradient": [[0, "speaker_1"], [1, "theme"]],
+    "speaker_1": "#FF3D9A", "speaker_1_slot": "#40132E",
+    "speaker_2": "#2EE6D6", "speaker_2_slot": "#11343A",
+    "speaker_3": "#FF8A47", "speaker_3_slot": "#3A1E15"
+  },
+  "speakers": [
+    {"id": "amber", "name": "AMBER", "channel_label": "CH 01", "initial": "A", "color": "speaker_1", "slot_color": "speaker_1_slot", "portrait": null},
+    {"id": "sienna", "name": "SIENNA", "channel_label": "CH 02", "initial": "S", "color": "speaker_2", "slot_color": "speaker_2_slot", "portrait": null},
+    {"id": "guest", "name": "GUEST", "channel_label": "CH 03", "initial": "G", "color": "speaker_3", "slot_color": "speaker_3_slot", "portrait": null}
+  ],
+  "labels": {"theme": "THEME · 片头主题曲", "neutral": "现场对白", "tail": "OUTRO · 片尾音乐"}
+}

@@ -1,0 +1,3362 @@
+[
+  {
+    "schema_version": 1,
+    "asset_id": "audio_101f9000_0f6eb541",
+    "category": "dispatch_central",
+    "category_zh": "中央调度",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 438,
+          "native_rule_hash": "4c8c10e5",
+          "native_rule_name": "commentary: update found suspect in a new look top"
+        }
+      ],
+      "native_rule_hashes": [
+        "4c8c10e5"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "4c8c10e5",
+          "native_rule_name": "commentary: update found suspect in a new look top",
+          "native_line_index": 2,
+          "project_template_ids": [
+            "template_0104"
+          ],
+          "used_slot_hashes": [
+            "6dc50a7a",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "they're",
+          "value_zh": "他们",
+          "project_term_id": "term_6156",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "clothing top type",
+          "native_slot_hash": "6dc50a7a",
+          "value_en": "dress shirt",
+          "value_zh": "正装衬衫",
+          "project_term_id": "term_2558",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "All units be aware, they're now wearing a dress shirt.",
+      "sentence_key64": "52cd0eff598a4810"
+    },
+    "source_interpretation": {
+      "canonical_en": "All units be aware, they're now wearing a dress shirt.",
+      "meaning_zh": "各单位注意，他们现已换穿正装衬衫。",
+      "project_template_ids": [
+        "template_0104"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look top"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_central_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_11835000_020a43e6",
+    "category": "dispatch_central",
+    "category_zh": "中央调度",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 438,
+          "native_rule_hash": "4c8c10e5",
+          "native_rule_name": "commentary: update found suspect in a new look top"
+        }
+      ],
+      "native_rule_hashes": [
+        "4c8c10e5"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "4c8c10e5",
+          "native_rule_name": "commentary: update found suspect in a new look top",
+          "native_line_index": 2,
+          "project_template_ids": [
+            "template_0104"
+          ],
+          "used_slot_hashes": [
+            "6dc50a7a",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "he's",
+          "value_zh": "他",
+          "project_term_id": "term_3450",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "clothing top type",
+          "native_slot_hash": "6dc50a7a",
+          "value_en": "rain coat",
+          "value_zh": "雨衣",
+          "project_term_id": "term_5090",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "All units be aware, he's now wearing a rain coat.",
+      "sentence_key64": "9700184188c2f702"
+    },
+    "source_interpretation": {
+      "canonical_en": "All units be aware, he's now wearing a rain coat.",
+      "meaning_zh": "各单位注意，他现已换穿雨衣。",
+      "project_template_ids": [
+        "template_0104"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look top"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "openai_correction_20261204"
+    },
+    "provenance": {
+      "physical_index": "dispatch_central_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_10947000_14271b5e",
+    "category": "dispatch_central",
+    "category_zh": "中央调度",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 440,
+          "native_rule_hash": "0c17625e",
+          "native_rule_name": "commentary: update found suspect in a new look bottom"
+        }
+      ],
+      "native_rule_hashes": [
+        "0c17625e"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "0c17625e",
+          "native_rule_name": "commentary: update found suspect in a new look bottom",
+          "native_line_index": 2,
+          "project_template_ids": [
+            "template_0106"
+          ],
+          "used_slot_hashes": [
+            "0a5b1d21",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "she's",
+          "value_zh": "她",
+          "project_term_id": "term_5445",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "clothing bottom type",
+          "native_slot_hash": "0a5b1d21",
+          "value_en": "leggings",
+          "value_zh": "紧身裤",
+          "project_term_id": "term_4076",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "All units be aware, she's now wearing leggings.",
+      "sentence_key64": "5d3da485a035b900"
+    },
+    "source_interpretation": {
+      "canonical_en": "All units be aware, she's now wearing leggings.",
+      "meaning_zh": "各单位注意，她现已换穿紧身裤。",
+      "project_template_ids": [
+        "template_0106"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look bottom"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "openai_correction_20261204"
+    },
+    "provenance": {
+      "physical_index": "dispatch_central_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_10947000_1d7db9b6",
+    "category": "dispatch_central",
+    "category_zh": "中央调度",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 440,
+          "native_rule_hash": "0c17625e",
+          "native_rule_name": "commentary: update found suspect in a new look bottom"
+        }
+      ],
+      "native_rule_hashes": [
+        "0c17625e"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "0c17625e",
+          "native_rule_name": "commentary: update found suspect in a new look bottom",
+          "native_line_index": 1,
+          "project_template_ids": [
+            "template_1343"
+          ],
+          "used_slot_hashes": [
+            "0a5b1d21",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "she's",
+          "value_zh": "她",
+          "project_term_id": "term_5445",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "clothing bottom type",
+          "native_slot_hash": "0a5b1d21",
+          "value_en": "a g-string",
+          "value_zh": "细带丁字裤",
+          "project_term_id": "term_0407",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "Update to suspect description, she's now wearing a g-string.",
+      "sentence_key64": "4bda2bbb2a3df500"
+    },
+    "source_interpretation": {
+      "canonical_en": "Update to suspect description, she's now wearing a g-string.",
+      "meaning_zh": "嫌犯外观更新，她现在穿着细带丁字裤。",
+      "project_template_ids": [
+        "template_1343"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look bottom"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "openai_correction_20261204"
+    },
+    "provenance": {
+      "physical_index": "dispatch_central_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_100417000_179a897a",
+    "category": "dispatch_central",
+    "category_zh": "中央调度",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        }
+      ],
+      "native_rule_hashes": [
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 1,
+          "project_template_ids": [
+            "template_1338"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "they're",
+          "value_zh": "他们",
+          "project_term_id": "term_6156",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a baseball hat",
+          "value_zh": "一顶棒球帽",
+          "project_term_id": "term_0240",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "Update on suspect description, they're now wearing a baseball hat.",
+      "sentence_key64": "725457c7a9f67afe"
+    },
+    "source_interpretation": {
+      "canonical_en": "Update on suspect description, they're now wearing a baseball hat.",
+      "meaning_zh": "嫌犯外观更新，他们现在戴着一顶棒球帽。",
+      "project_template_ids": [
+        "template_1338"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look headgear"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_central_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_101658000_1b65799b",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "the suspect is",
+          "value_zh": "嫌犯",
+          "project_term_id": "term_6130",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a baseball hat",
+          "value_zh": "一顶棒球帽",
+          "project_term_id": "term_0240",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "The suspect is now wearing a baseball hat.",
+      "sentence_key64": "396a9b51b0fd8d04"
+    },
+    "source_interpretation": {
+      "canonical_en": "the suspect is now wearing a baseball hat.",
+      "meaning_zh": "嫌犯现在戴着一顶棒球帽。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_1016bd000_049e260a",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "he's",
+          "value_zh": "他",
+          "project_term_id": "term_3450",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a bicycle helmet",
+          "value_zh": "一顶自行车头盔",
+          "project_term_id": "term_0260",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "He's now wearing a bicycle helmet.",
+      "sentence_key64": "04008c885407ed05"
+    },
+    "source_interpretation": {
+      "canonical_en": "he's now wearing a bicycle helmet.",
+      "meaning_zh": "他现在戴着一顶自行车头盔。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: suspect put on a hat"
+        },
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_101925000_1bb7eacc",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "the suspect is",
+          "value_zh": "嫌犯",
+          "project_term_id": "term_6130",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a novelty hat",
+          "value_zh": "一顶趣味帽",
+          "project_term_id": "term_0503",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "The suspect is now wearing a novelty hat.",
+      "sentence_key64": "aad32bdee50d170b"
+    },
+    "source_interpretation": {
+      "canonical_en": "the suspect is now wearing a novelty hat.",
+      "meaning_zh": "嫌犯现在戴着一顶趣味帽。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_101aef000_1aa7acbb",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "she's",
+          "value_zh": "她",
+          "project_term_id": "term_5445",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "an army cap",
+          "value_zh": "一顶军帽",
+          "project_term_id": "term_0838",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "She's now wearing an army cap.",
+      "sentence_key64": "41b04402c441a70f"
+    },
+    "source_interpretation": {
+      "canonical_en": "she's now wearing an army cap.",
+      "meaning_zh": "她现在戴着一顶军帽。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: suspect put on a hat"
+        },
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_101bd6000_02036db3",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "he's",
+          "value_zh": "他",
+          "project_term_id": "term_3450",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a mask",
+          "value_zh": "一个面具",
+          "project_term_id": "term_0479",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "He's now wearing a mask.",
+      "sentence_key64": "21acf834cd797f10"
+    },
+    "source_interpretation": {
+      "canonical_en": "he's now wearing a mask.",
+      "meaning_zh": "他现在戴着一个面具。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: suspect put on a hat"
+        },
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_101f12000_0f0e9c08",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "she's",
+          "value_zh": "她",
+          "project_term_id": "term_5445",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a diving mask",
+          "value_zh": "一个潜水面罩",
+          "project_term_id": "term_0388",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "She's now wearing a diving mask.",
+      "sentence_key64": "186215f597660117"
+    },
+    "source_interpretation": {
+      "canonical_en": "she's now wearing a diving mask.",
+      "meaning_zh": "她现在戴着一个潜水面罩。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: suspect put on a hat"
+        },
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_10205a000_0a109b81",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "they're",
+          "value_zh": "他们",
+          "project_term_id": "term_6156",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a football helmet",
+          "value_zh": "一顶橄榄球头盔",
+          "project_term_id": "term_0403",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "They're now wearing a football helmet.",
+      "sentence_key64": "9daf603ba16f311a"
+    },
+    "source_interpretation": {
+      "canonical_en": "they're now wearing a football helmet.",
+      "meaning_zh": "他们现在戴着一顶橄榄球头盔。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: suspect put on a hat"
+        },
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_1021fb000_0ab10f05",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "he's",
+          "value_zh": "他",
+          "project_term_id": "term_3450",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a novelty mask",
+          "value_zh": "一个趣味面具",
+          "project_term_id": "term_0504",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "He's now wearing a novelty mask.",
+      "sentence_key64": "299a31bc9c16671e"
+    },
+    "source_interpretation": {
+      "canonical_en": "he's now wearing a novelty mask.",
+      "meaning_zh": "他现在戴着一个趣味面具。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: suspect put on a hat"
+        },
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_102262000_1d428a9e",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "the suspect is",
+          "value_zh": "嫌犯",
+          "project_term_id": "term_6130",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a novelty mask",
+          "value_zh": "一个趣味面具",
+          "project_term_id": "term_0504",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "The suspect is now wearing a novelty mask.",
+      "sentence_key64": "e0ee30242bf9491f"
+    },
+    "source_interpretation": {
+      "canonical_en": "the suspect is now wearing a novelty mask.",
+      "meaning_zh": "嫌犯现在戴着一个趣味面具。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_10262c000_12bbc4bc",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "the suspect is",
+          "value_zh": "嫌犯",
+          "project_term_id": "term_6130",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a helmet",
+          "value_zh": "一顶头盔",
+          "project_term_id": "term_0438",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "The suspect is now wearing a helmet.",
+      "sentence_key64": "c979cc128b452727"
+    },
+    "source_interpretation": {
+      "canonical_en": "the suspect is now wearing a helmet.",
+      "meaning_zh": "嫌犯现在戴着一顶头盔。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_1026a3000_19a8c7c7",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "he's",
+          "value_zh": "他",
+          "project_term_id": "term_3450",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a beanie",
+          "value_zh": "一顶针织帽",
+          "project_term_id": "term_0242",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "He's now wearing a beanie.",
+      "sentence_key64": "c648f15feb931328"
+    },
+    "source_interpretation": {
+      "canonical_en": "he's now wearing a beanie.",
+      "meaning_zh": "他现在戴着一顶针织帽。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: suspect put on a hat"
+        },
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_102bd0000_0cdfde12",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "the suspect is",
+          "value_zh": "嫌犯",
+          "project_term_id": "term_6130",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a mask",
+          "value_zh": "一个面具",
+          "project_term_id": "term_0479",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "The suspect is now wearing a mask.",
+      "sentence_key64": "2277957e3115d333"
+    },
+    "source_interpretation": {
+      "canonical_en": "the suspect is now wearing a mask.",
+      "meaning_zh": "嫌犯现在戴着一个面具。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_102d73000_0a53e697",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "she's",
+          "value_zh": "她",
+          "project_term_id": "term_5445",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a hat",
+          "value_zh": "一顶帽子",
+          "project_term_id": "term_0430",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "She's now wearing a hat.",
+      "sentence_key64": "577f43db5693f537"
+    },
+    "source_interpretation": {
+      "canonical_en": "she's now wearing a hat.",
+      "meaning_zh": "她现在戴着一顶帽子。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: suspect put on a hat"
+        },
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_102eb2000_178c9a8b",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "they're",
+          "value_zh": "他们",
+          "project_term_id": "term_6156",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a boat hat",
+          "value_zh": "一顶水手帽",
+          "project_term_id": "term_0275",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "They're now wearing a boat hat.",
+      "sentence_key64": "f3b835b8e647b73a"
+    },
+    "source_interpretation": {
+      "canonical_en": "they're now wearing a boat hat.",
+      "meaning_zh": "他们现在戴着一顶水手帽。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: suspect put on a hat"
+        },
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_1030d0000_04b13eee",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "the suspect is",
+          "value_zh": "嫌犯",
+          "project_term_id": "term_6130",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a surgical mask",
+          "value_zh": "一个医用口罩",
+          "project_term_id": "term_0584",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "The suspect is now wearing a surgical mask.",
+      "sentence_key64": "be5191c013f3eb3f"
+    },
+    "source_interpretation": {
+      "canonical_en": "the suspect is now wearing a surgical mask.",
+      "meaning_zh": "嫌犯现在戴着一个医用口罩。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_1036e7000_01c97c02",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "she's",
+          "value_zh": "她",
+          "project_term_id": "term_5445",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a novelty hat",
+          "value_zh": "一顶趣味帽",
+          "project_term_id": "term_0503",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "She's now wearing a novelty hat.",
+      "sentence_key64": "a225e16c92d7c54c"
+    },
+    "source_interpretation": {
+      "canonical_en": "she's now wearing a novelty hat.",
+      "meaning_zh": "她现在戴着一顶趣味帽。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: suspect put on a hat"
+        },
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_103aa0000_1821160d",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "they're",
+          "value_zh": "他们",
+          "project_term_id": "term_6156",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a headband",
+          "value_zh": "一条头带",
+          "project_term_id": "term_0432",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "They're now wearing a headband.",
+      "sentence_key64": "7109fb27be910b54"
+    },
+    "source_interpretation": {
+      "canonical_en": "they're now wearing a headband.",
+      "meaning_zh": "他们现在戴着一条头带。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: suspect put on a hat"
+        },
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_103aa0000_185375d4",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "he's",
+          "value_zh": "他",
+          "project_term_id": "term_3450",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a fedora",
+          "value_zh": "一顶软呢礼帽",
+          "project_term_id": "term_0396",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "He's now wearing a fedora.",
+      "sentence_key64": "0f1dee6268c85954"
+    },
+    "source_interpretation": {
+      "canonical_en": "he's now wearing a fedora.",
+      "meaning_zh": "他现在戴着一顶软呢礼帽。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: suspect put on a hat"
+        },
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_103b13000_08fc2b6d",
+    "category": "dispatch_heli",
+    "category_zh": "航空调度（直升机）",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 318,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        },
+        {
+          "event_id": 439,
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "event_id": 478,
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat"
+        }
+      ],
+      "native_rule_hashes": [
+        "03a8efe9",
+        "9db45c2d"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad85000",
+          "native_rule_hash": "03a8efe9",
+          "native_rule_name": "commentary: suspect put on a hat",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        },
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "9db45c2d",
+          "native_rule_name": "commentary: update found suspect in a new look headgear",
+          "native_line_index": 0,
+          "project_template_ids": [
+            "template_2142"
+          ],
+          "used_slot_hashes": [
+            "83bdee8f",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "he's",
+          "value_zh": "他",
+          "project_term_id": "term_3450",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a headgear",
+          "native_slot_hash": "83bdee8f",
+          "value_en": "a boat hat",
+          "value_zh": "一顶水手帽",
+          "project_term_id": "term_0275",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "He's now wearing a boat hat.",
+      "sentence_key64": "071be7ee2fd45355"
+    },
+    "source_interpretation": {
+      "canonical_en": "he's now wearing a boat hat.",
+      "meaning_zh": "他现在戴着一顶水手帽。",
+      "project_template_ids": [
+        "template_2142"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: suspect put on a hat"
+        },
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look headgear"
+        },
+        {
+          "grammar": "data.rpf@1ad85000",
+          "rule": "commentary: suspect put on a hat"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_heli_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_100417000_012a402c",
+    "category": "dispatch_central",
+    "category_zh": "中央调度",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 441,
+          "native_rule_hash": "a42ce6b4",
+          "native_rule_name": "commentary: update found suspect in a new look full body"
+        }
+      ],
+      "native_rule_hashes": [
+        "a42ce6b4"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "a42ce6b4",
+          "native_rule_name": "commentary: update found suspect in a new look full body",
+          "native_line_index": 3,
+          "project_template_ids": [
+            "template_0208"
+          ],
+          "used_slot_hashes": [
+            "c60e6660",
+            "cbee55e9"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun has",
+          "native_slot_hash": "cbee55e9",
+          "value_en": "suspect has",
+          "value_zh": "嫌犯",
+          "project_term_id": "term_5843",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "clothing full body type",
+          "native_slot_hash": "c60e6660",
+          "value_en": "costume",
+          "value_zh": "扮装服",
+          "project_term_id": "term_2194",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "All units, suspect has attempted to change their appearance. Now wearing a costume.",
+      "sentence_key64": "1105670cb69c9cfe"
+    },
+    "source_interpretation": {
+      "canonical_en": "All units, suspect has attempted to change their appearance. Now wearing a costume.",
+      "meaning_zh": "各单位注意，嫌犯试图改变外观，现在换穿扮装服。",
+      "project_template_ids": [
+        "template_0208"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look full body"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_central_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_100417000_1fe5c2e8",
+    "category": "dispatch_central",
+    "category_zh": "中央调度",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 441,
+          "native_rule_hash": "a42ce6b4",
+          "native_rule_name": "commentary: update found suspect in a new look full body"
+        }
+      ],
+      "native_rule_hashes": [
+        "a42ce6b4"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "a42ce6b4",
+          "native_rule_name": "commentary: update found suspect in a new look full body",
+          "native_line_index": 1,
+          "project_template_ids": [
+            "template_1341"
+          ],
+          "used_slot_hashes": [
+            "ae1f760c",
+            "c60e6660"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "she's",
+          "value_zh": "她",
+          "project_term_id": "term_5445",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "clothing full body type",
+          "native_slot_hash": "c60e6660",
+          "value_en": "hospital gown",
+          "value_zh": "病号服",
+          "project_term_id": "term_3542",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "Update to suspect description, she's now wearing a hospital gown.",
+      "sentence_key64": "11d6d2ed565f4afe"
+    },
+    "source_interpretation": {
+      "canonical_en": "Update to suspect description, she's now wearing a hospital gown.",
+      "meaning_zh": "嫌犯外观更新，她现在穿着病号服。",
+      "project_template_ids": [
+        "template_1341"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "commentary: update found suspect in a new look full body"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "openai_correction_20261204"
+    },
+    "provenance": {
+      "physical_index": "dispatch_central_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_100417000_000457ed",
+    "category": "dispatch_central",
+    "category_zh": "中央调度",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 170,
+          "native_rule_hash": "56fcbefc",
+          "native_rule_name": "dispatch: multiple suspect description part 2"
+        }
+      ],
+      "native_rule_hashes": [
+        "56fcbefc"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "56fcbefc",
+          "native_rule_name": "dispatch: multiple suspect description part 2",
+          "native_line_index": 2,
+          "project_template_ids": [
+            "template_2058"
+          ],
+          "used_slot_hashes": [
+            "1f53d5c6",
+            "6dc50a7a",
+            "ac293a31",
+            "ae1f760c"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "suspect pronoun is",
+          "native_slot_hash": "ae1f760c",
+          "value_en": "she's",
+          "value_zh": "她",
+          "project_term_id": "term_5445",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "suspect height",
+          "native_slot_hash": "1f53d5c6",
+          "value_en": "5'11",
+          "value_zh": "5英尺11英寸",
+          "project_term_id": "term_0130",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "a clothing colors",
+          "native_slot_hash": "ac293a31",
+          "value_en": "a gang affiliated",
+          "value_zh": "带帮派标识的",
+          "project_term_id": "term_0409",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "clothing top type",
+          "native_slot_hash": "6dc50a7a",
+          "value_en": "sweatshirt",
+          "value_zh": "运动衫",
+          "project_term_id": "term_5943",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "She's approximately 5'11 and wearing a gang affiliated sweatshirt.",
+      "sentence_key64": "9b244285248550fe"
+    },
+    "source_interpretation": {
+      "canonical_en": "she's approximately 5'11 and wearing a gang affiliated sweatshirt.",
+      "meaning_zh": "她身高约5英尺11英寸，穿着带帮派标识的运动衫。",
+      "project_template_ids": [
+        "template_2058"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "dispatch: multiple suspect description part 2"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_central_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  },
+  {
+    "schema_version": 1,
+    "asset_id": "audio_100417000_002851fa",
+    "category": "dispatch_central",
+    "category_zh": "中央调度",
+    "event_system": "DispatchEvent",
+    "metadata_status": "verified_event",
+    "confirmed": {
+      "events": [
+        {
+          "event_id": 170,
+          "native_rule_hash": "56fcbefc",
+          "native_rule_name": "dispatch: multiple suspect description part 2"
+        }
+      ],
+      "native_rule_hashes": [
+        "56fcbefc"
+      ],
+      "grammar_expansions": [
+        {
+          "grammar_entry": "data.rpf@1ad43000",
+          "native_rule_hash": "56fcbefc",
+          "native_rule_name": "dispatch: multiple suspect description part 2",
+          "native_line_index": 5,
+          "project_template_ids": [
+            "template_1185"
+          ],
+          "used_slot_hashes": [
+            "6dc50a7a",
+            "ac293a31",
+            "c60e6660"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "slot_name": "a clothing colors",
+          "native_slot_hash": "ac293a31",
+          "value_en": "a dark red",
+          "value_zh": "深红色",
+          "project_term_id": "term_0355",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "clothing top type",
+          "native_slot_hash": "6dc50a7a",
+          "value_en": "tactical vest",
+          "value_zh": "战术背心",
+          "project_term_id": "term_5971",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        },
+        {
+          "slot_name": "clothing full body type",
+          "native_slot_hash": "c60e6660",
+          "value_en": "mini dress",
+          "value_zh": "迷你连衣裙",
+          "project_term_id": "term_4357",
+          "project_reference_exists": true,
+          "value_basis": "verified_original_grammar_expansion",
+          "children": []
+        }
+      ],
+      "parameter_status": "verified_top_level_values",
+      "utterance_en": "They're wearing a dark red tactical vest and mini dress.",
+      "sentence_key64": "1310cb2de0b580fe"
+    },
+    "source_interpretation": {
+      "canonical_en": "They're wearing a dark red tactical vest and mini dress.",
+      "meaning_zh": "多名嫌犯穿着深红色战术背心和迷你连衣裙。",
+      "project_template_ids": [
+        "template_1185"
+      ],
+      "source_only_parameters": [],
+      "event_contexts": [
+        {
+          "grammar": "data.rpf@1ad43000",
+          "rule": "dispatch: multiple suspect description part 2"
+        }
+      ],
+      "candidate_events": [],
+      "information_scope": "full",
+      "uncertain_fields": [],
+      "verification_method": "previously_accepted",
+      "source_round": "previous_verified"
+    },
+    "provenance": {
+      "physical_index": "dispatch_central_physical_index",
+      "information_source": "current_information_table",
+      "event_mapping_source": "previous_original_event_audio_verification"
+    },
+    "verification": {
+      "original_audio_identity_verified": true,
+      "canonical_source_sentence_key_verified": true,
+      "duplicate_stream_id": false,
+      "original_mapping_status": "原档计算已核验"
+    }
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "show": "../shows/fmm-05-censored.json",
+  "srt": "../../../outputs/Fuck-Marry-Murder-电台面板成片/制作/014/censored/渲染副本-审查版.srt",
+  "wav": "../../../outputs/播客WAV/Fuck, Marry, Murder_Bohan Beach Killer.wav",
+  "audio": "../../../outputs/Fuck-Marry-Murder-电台面板成片/制作/014/censored/统一响度-审查版.m4a",
+  "roles_json": "../../../outputs/Fuck-Marry-Murder-电台面板成片/制作/014/roles.json",
+  "episode_code": "EP.05",
+  "title_en": "BOHAN BEACH KILLER",
+  "title_zh": "伯翰海滩杀手",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "片头"
+    },
+    {
+      "start": 18.24,
+      "title": "安珀的圣诞往事"
+    },
+    {
+      "start": 71.38,
+      "title": "海滩上的第一条线索"
+    },
+    {
+      "start": 175.8,
+      "title": "双鞋文尼的身份"
+    },
+    {
+      "start": 219.82,
+      "title": "**队长失踪"
+    },
+    {
+      "start": 293.72,
+      "title": "寄到警局的线索与手写诗"
+    },
+    {
+      "start": 397.96,
+      "title": "海滩搜查与四号受害者录音"
+    },
+    {
+      "start": 524.96,
+      "title": "听众来信与失踪热线"
+    },
+    {
+      "start": 623.28,
+      "title": "片尾"
+    }
+  ],
+  "notes": [
+    {
+      "start": 87.94,
+      "end": 97.2,
+      "title": "金属探测器",
+      "text": "希耶娜问有没有穿环，安珀确认。探测器找的是金属环。"
+    },
+    {
+      "start": 243.5,
+      "end": 249.1,
+      "title": "iFruit 天才吧",
+      "text": "戏仿苹果的 Genius Bar。安珀刚道谢，希耶娜就补了这句。"
+    },
+    {
+      "start": 336.2,
+      "end": 342.65,
+      "title": "直捣碗底",
+      "text": "bowl-deep 把荤话 ********** 换成冰淇淋碗；「顶破樱桃」兼指**。"
+    }
+  ],
+  "preview_timestamps": [
+    1.5,
+    33.8,
+    94.0,
+    138.0,
+    192.9,
+    245.75,
+    338.0,
+    452.1,
+    559.0,
+    637.55
+  ]
+}

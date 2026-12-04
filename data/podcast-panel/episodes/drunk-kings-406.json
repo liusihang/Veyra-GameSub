@@ -1,0 +1,28 @@
+{
+  "show": "../shows/drunk-kings-406.json",
+  "srt": "../../../outputs/Drunk-Kings-电台面板成片/制作/406/渲染用.srt",
+  "wav": "../../../outputs/播客WAV/Drunk Kings_Episode #406 - Stevie J.wav",
+  "audio": "../../../outputs/Drunk-Kings-电台面板成片/制作/406/统一响度.m4a",
+  "roles_json": "../../../outputs/Drunk-Kings-电台面板成片/制作/406/roles.json",
+  "episode_code": "EP.406",
+  "title_en": "STEVIE J",
+  "title_zh": "Stevie J",
+  "chapters": [
+    {"start": 0.16, "title": "片头"},
+    {"start": 18.6, "title": "欢迎 DJ Stevie J"},
+    {"start": 43.28, "title": "VYB 怎么没了"},
+    {"start": 129.72, "title": "丹特·弗雷什惹的麻烦"},
+    {"start": 173.82, "title": "兄弟快问快答"},
+    {"start": 264.64, "title": "夜店规矩"},
+    {"start": 296.62, "title": "VYB 与罪恶城的艺人"},
+    {"start": 325.3, "title": "尾声"}
+  ],
+  "notes": [
+    {"start": 28.88, "end": 34.36, "title": "The Show", "text": "DJ Stevie J 的外号。片尾他也用这个称呼自报家门。"},
+    {"start": 146.98, "end": 151.62, "title": "卡迪魁 · Cardiaque", "text": "游戏里的酒名，读音近似英文 cardiac。"},
+    {"start": 153.62, "end": 160.4, "title": "goon / gooning", "text": "前文 a goon 是“狠人”，这里 gooning 转为“撸管”。"}
+  ],
+  "preview_timestamps": [7.8, 22.6, 30.8, 54.2, 148.9, 152.27, 153.1, 155.2, 255.2, 337.5],
+  "clip_segments": [[143.7, 163.7]],
+  "clip_frame_timestamps": [146.98, 147.23, 152.27, 153.1, 154.3]
+}

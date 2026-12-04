@@ -1,0 +1,58 @@
+{
+  "name_en": "THE RICHARD BASTION SHOW",
+  "name_zh": "理查德·巴斯汀秀",
+  "radio_subtitle": "GTA VI · WKTT TALK RADIO",
+  "header_meta": false,
+  "station_badge": {
+    "lines": ["WKTT"],
+    "sub": "TALK RADIO",
+    "bg": "#1B1517",
+    "accent": "speaker_1",
+    "border": "rgba(255, 128, 108, 125)"
+  },
+  "fonts": {
+    "display": ["Avenir Next Condensed:style=Heavy", "Avenir Next Condensed:style=Bold"],
+    "zh": {"file": "../fonts/NotoSansCJKsc-Bold.otf"},
+    "body": {"file": "../fonts/NotoSansCJKsc-Regular.otf"},
+    "en": "Helvetica Neue:style=Medium",
+    "symbol": "Apple Symbols"
+  },
+  "backdrop": {
+    "image": "../backdrops/talk-bastion-01-ambrosia.webp",
+    "blur_sigma": 4.5,
+    "image_opacity": 0.40,
+    "veil_opacity": 0.22,
+    "vignette": 0.64
+  },
+  "palette": {
+    "background_start": "#241315",
+    "background_gradient": [[0, "background_start"], [0.55, "#141114"], [1, "#0D0E12"]],
+    "grain_peak_to_peak": 0.02,
+    "header_halo": {"color": "#E63B2E", "opacity": 0.13, "height": 220},
+    "sunset_coral": "#FF6A3D",
+    "sunset_band_height": 8,
+    "sunset_gradient": [[0, "#D92B2B"], [0.48, "#F25236"], [0.78, "#FFA247"], [1, "#E8C872"]],
+    "headline_gradient": [[0, "#F5DFB0"], [0.52, "#FF8A5B"], [1, "#E8382F"]],
+    "board": "#1D181B",
+    "idle_strip": "#362C30",
+    "ruler": "rgba(255, 168, 148, 58)",
+    "ivory": "#FFF7F4",
+    "muted": "#CEC5C4",
+    "note_text": "#EDE5E2",
+    "theme": "#FFB84D",
+    "note_stamp": "#47201C",
+    "note_rail_gradient": [[0, "speaker_1"], [1, "theme"]],
+    "speaker_1": "#FF4E3D",
+    "speaker_1_slot": "#421716",
+    "speaker_2": "#4FA8FF",
+    "speaker_2_slot": "#132940",
+    "speaker_3": "#FFB84D",
+    "speaker_3_slot": "#3D2B12"
+  },
+  "speakers": [
+    {"id": "bastion", "name": "BASTION", "channel_label": "HOST", "color": "speaker_1", "slot_color": "speaker_1_slot", "portrait": null, "initial": "R", "crop_focus": [0.5, 0.35]},
+    {"id": "caller", "name": "CALLER", "channel_label": "LINE", "color": "speaker_2", "slot_color": "speaker_2_slot", "portrait": null, "initial": "C", "crop_focus": [0.5, 0.35]},
+    {"id": "studio", "name": "BROSKIES", "channel_label": "STUDIO", "color": "speaker_3", "slot_color": "speaker_3_slot", "portrait": null, "initial": "B", "crop_focus": [0.5, 0.35]}
+  ],
+  "labels": {"theme": "ON AIR · 广播片花", "neutral": "演播室实况", "tail": "OUTRO · 片尾"}
+}

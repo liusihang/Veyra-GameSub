@@ -1,0 +1,83 @@
+{
+  "show": "../shows/safe-trap-021.json",
+  "srt": "../../../outputs/The-Safe-Trap-电台面板成片/制作/021/censored/渲染副本-审查版.srt",
+  "wav": "../../../outputs/播客WAV/The Safe Trap_Episode #021 - Countdown to Lockdown.wav",
+  "audio": "../../../outputs/The-Safe-Trap-电台面板成片/制作/021/censored/统一响度-审查版.m4a",
+  "roles_json": "../../../outputs/The-Safe-Trap-电台面板成片/制作/021/roles.json",
+  "episode_code": "EP.021",
+  "title_en": "COUNTDOWN TO LOCKDOWN",
+  "title_zh": "封门倒计时",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "百万美元地堡"
+    },
+    {
+      "start": 49.66,
+      "title": "两位搭档报到"
+    },
+    {
+      "start": 92.66,
+      "title": "囤水和养鸡"
+    },
+    {
+      "start": 148.48,
+      "title": "末日将至，谁能进门"
+    },
+    {
+      "start": 218.89,
+      "title": "刷进末日视频的兔子洞"
+    },
+    {
+      "start": 259.08,
+      "title": "听众来电与网络提问"
+    },
+    {
+      "start": 382.74,
+      "title": "地堡的豪华配置"
+    },
+    {
+      "start": 444.5,
+      "title": "你能给地堡带来什么"
+    },
+    {
+      "start": 513.03,
+      "title": "齐喊口号与收播"
+    }
+  ],
+  "notes": [
+    {
+      "start": 198.77,
+      "end": 205.5,
+      "title": "封门也有例外",
+      "text": "弗雷迪刚说“谁来都不开”，转头就给舞女和送货的人留了门。"
+    },
+    {
+      "start": 218.89,
+      "end": 227.57,
+      "title": "Eyestream",
+      "text": "弗雷迪存下并转发末日视频，还拿它们解释自己为何提前躲进地堡。"
+    },
+    {
+      "start": 298.24,
+      "end": 307.4,
+      "title": "Booster",
+      "text": "这里指在商场偷衣服的人；接下来就有人开口要袜子和内裤。"
+    },
+    {
+      "start": 434.74,
+      "end": 444.5,
+      "title": "地堡也有外烩",
+      "text": "Catering 指餐饮服务。弗雷迪把躲末日说成了享受包吃包住。"
+    }
+  ],
+  "preview_timestamps": [
+    18.67,
+    120.5,
+    161.87,
+    302.6,
+    313.9,
+    437.2,
+    525.5
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "stations": {
+    "AfroBank FM": {"terms": ["AfroBank FM"]},
+    "Back Country Radio": {"terms": ["Back Country Radio"]},
+    "Cocoteo FM": {"terms": ["Cocoteo FM"]},
+    "Emotion 98.3": {"terms": ["Emotion 98.3"]},
+    "Gloriana Blues Radio": {"terms": ["Gloriana Blues Radio"]},
+    "Kaleidoscope FM": {"terms": ["Kaleidoscope FM"]},
+    "The Wipe Talk Radio": {"terms": ["Wipe", "Vice City"]},
+    "The Chamber 106.6": {"terms": ["The Chamber 106.6"]},
+    "Vice City FM": {"terms": ["Vice City FM"]}
+  },
+  "programs": {
+    "Drunk Kings": {"terms": ["Drunk Kings"]},
+    "Vice City True Stories": {"terms": ["Vice City", "Vice City True Stories"]}
+  },
+  "categories": {
+    "news": {"terms": ["Weazel News"], "context": "This is an in-game news bulletin. The network name is spelled Weazel News."}
+  },
+  "resources": {
+    "audio_1de03e000_00000000_06d9c657": {
+      "terms": ["Skunk Ape", "Grass Rivers", "Leonida"],
+      "context": "This recording is an episode of Vice City True Stories set in the Grass Rivers in Leonida. It discusses the local legend of the Skunk Ape."
+    },
+    "audio_1d154d000_00000000_18c39e4a": {
+      "terms": ["The Real Dimez"],
+      "context": "This recording is an episode of Drunk Kings. The group featured in this episode is called the Real Dimez."
+    }
+  }
+}

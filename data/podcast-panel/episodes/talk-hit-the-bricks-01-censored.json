@@ -1,0 +1,154 @@
+{
+  "show": "../shows/talk-hit-the-bricks-01.json",
+  "srt": "../../../outputs/电台谈话-电台面板成片/制作/030-Hit-the-Bricks-01/渲染副本-审查版.srt",
+  "wav": "../../../outputs/电台谈话Opus/Hit the Bricks_第1集.opus",
+  "audio": "../../../outputs/电台谈话-电台面板成片/制作/030-Hit-the-Bricks-01/统一响度-审查版.m4a",
+  "roles_json": "../../../outputs/电台谈话-电台面板成片/制作/030-Hit-the-Bricks-01/roles.json",
+  "episode_code": "EP.01",
+  "title_en": "HIT THE BRICKS #01",
+  "title_zh": "铁砖秀 · 第 1 集",
+  "slot_segments": [
+    {
+      "start": 273.394,
+      "end": 281.714,
+      "slot": "studio",
+      "name": "JOHNNY",
+      "channel_label": "STUDIO",
+      "initial": "J"
+    },
+    {
+      "start": 282.714,
+      "end": 291.114,
+      "slot": "caller",
+      "name": "JACKSON",
+      "channel_label": "LINE 1",
+      "initial": "J"
+    },
+    {
+      "start": 364.544,
+      "end": 399.374,
+      "slot": "caller",
+      "name": "KEITH",
+      "channel_label": "LINE 2",
+      "initial": "K"
+    },
+    {
+      "start": 488.524,
+      "end": 496.804,
+      "slot": "caller",
+      "name": "FACT CHECK",
+      "channel_label": "LINE 3",
+      "initial": "F"
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "title": "多姆开场：海牛队的惨败"
+    },
+    {
+      "start": 64.86,
+      "title": "接球手失误与塔波的直播"
+    },
+    {
+      "start": 115.86,
+      "title": "老派角斗士与特勤组"
+    },
+    {
+      "start": 209.94,
+      "title": "球场心脏病与私人医生"
+    },
+    {
+      "start": 273.394,
+      "title": "杰克逊来电：冠军的心"
+    },
+    {
+      "start": 297.874,
+      "title": "餐馆风波与多姆的辩解"
+    },
+    {
+      "start": 364.544,
+      "title": "基思来电：心理韧性与纪律"
+    },
+    {
+      "start": 488.524,
+      "title": "事实纠正与诚信宣言"
+    },
+    {
+      "start": 522.474,
+      "title": "铁砖荐彩：猛犸队与受让分"
+    },
+    {
+      "start": 558.734,
+      "title": "赞助口播：离婚律师事务所"
+    }
+  ],
+  "notes": [
+    {
+      "start": 28.4,
+      "end": 35.8,
+      "title": "拉加齐 · Ragazzi",
+      "text": "名称依原声保留；品牌与具体饮品尚未确认。"
+    },
+    {
+      "start": 81.4,
+      "end": 88.5,
+      "title": "约翰尼·塔波",
+      "text": "本段指被多姆批评的球员，名字沿用项目官中。"
+    },
+    {
+      "start": 191,
+      "end": 199,
+      "title": "罪恶城海牛队",
+      "text": "海牛队与捣蛋者队沿用官中；粉红与蓝绿是主队球衣色。"
+    },
+    {
+      "start": 221.22,
+      "end": 229.2,
+      "title": "安德烈·贝里奇诺",
+      "text": "医生名按四音节读音暂记，英文拼法尚未独立确认。"
+    },
+    {
+      "start": 522.6,
+      "end": 530.3,
+      "title": "铁砖荐彩 · Brick’s Picks",
+      "text": "栏目名玩 Brick 与 Picks 的押韵，延续铁砖的节目人设。"
+    },
+    {
+      "start": 546.1,
+      "end": 553.8,
+      "title": "Take the points · 押受让分",
+      "text": "按让分盘口结算，猛犸队不必直接赢球。"
+    }
+  ],
+  "preview_timestamps": [
+    1.0,
+    29.0,
+    100.9,
+    111.95,
+    192.5,
+    222.5,
+    279.0,
+    290.6,
+    370.0,
+    491.0,
+    548.0,
+    592.5
+  ],
+  "clip_segments": [
+    [
+      277,
+      292
+    ],
+    [
+      488.5,
+      501
+    ]
+  ],
+  "clip_frame_timestamps": [
+    279,
+    290.6,
+    491,
+    499
+  ]
+}

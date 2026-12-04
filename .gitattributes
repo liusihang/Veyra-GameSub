@@ -1,0 +1,4 @@
+# Preserve the generated dispatch table and Windows checksums as delivered.
+data/police/dispatch.csv whitespace=cr-at-eol
+reports/**/SHA256SUMS*.txt whitespace=cr-at-eol
+*.md whitespace=-blank-at-eol

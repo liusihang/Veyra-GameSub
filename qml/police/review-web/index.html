@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>警用频道 · UI 预览</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="identity"><span class="brand-mark" aria-hidden="true">◈</span><div><h1>警用频道 <span>UI 预览</span></h1><p>各状态与尺寸，集中查看。</p></div></div>
+    <div class="header-note"><span class="status-dot" aria-hidden="true"></span>Qt Quick 实际渲染 <span id="render-date"></span></div>
+  </header>
+  <main class="workspace">
+    <aside class="library" aria-label="预览选择">
+      <div class="library-top"><h2>场景</h2><span id="preview-count" class="count"></span></div>
+      <div class="type-filter" role="group" aria-label="预览类型">
+        <button data-group="ui" aria-pressed="true">仅警用 UI <span>10</span></button>
+        <button data-group="scene" aria-pressed="false">画面共存 <span>19</span></button>
+        <button data-group="all" aria-pressed="false">全部</button>
+      </div>
+      <label class="search"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.6"/></svg><input id="search" type="search" aria-label="搜索状态" placeholder="搜索状态，如追踪、双人"></label>
+      <div class="density-filter" role="group" aria-label="预览尺寸">
+        <button data-density="all" aria-pressed="true">所有尺寸</button>
+        <button data-density="full" aria-pressed="false">基准</button>
+        <button data-density="compact" aria-pressed="false">缩小</button>
+        <button data-density="minimal" aria-pressed="false">更小</button>
+      </div>
+      <nav id="scene-list" class="scene-list" aria-label="场景列表"></nav>
+      <p id="empty-state" class="empty-state" hidden>没有匹配的预览。试试其他关键词或尺寸。</p>
+      <div class="library-foot">按 <kbd>←</kbd> <kbd>→</kbd> 切换场景</div>
+    </aside>
+    <section class="review" aria-label="当前预览">
+      <div class="review-heading">
+        <div><div class="eyebrow" id="frame-kind">仅警用 UI</div><h2 id="frame-title"></h2><p id="frame-description"></p></div>
+        <div class="step-controls"><button id="previous" class="icon-button" aria-label="上一张预览">←</button><span id="frame-index" aria-live="polite"></span><button id="next" class="icon-button" aria-label="下一张预览">→</button></div>
+      </div>
+      <div class="toolbar">
+        <div class="tool-group"><label for="zoom">显示</label><select id="zoom"><option value="fit" selected>适应画布</option><option value="1">原始大小</option><option value="1.5">放大 150%</option><option value="2">放大 200%</option></select></div>
+        <div class="tool-group background-controls" role="group" aria-label="预览背景"><span>背景</span><button data-bg="dark" class="swatch dark" aria-label="深色背景" aria-pressed="true"></button><button data-bg="light" class="swatch light" aria-label="浅色背景" aria-pressed="false"></button><button data-bg="grid" class="swatch grid" aria-label="透明网格背景" aria-pressed="false"></button></div>
+        <div class="toolbar-end"><button id="compare" class="quiet-button">固定为对照</button><a id="open-image" target="_blank" rel="noopener" class="quiet-button">打开原图 <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div id="canvases" class="canvases" data-background="dark" data-zoom="fit">
+        <figure class="preview-pane"><figcaption><span id="main-pane-label">当前预览</span><span id="image-size"></span></figcaption><div class="image-stage" id="image-stage"><img id="preview-image" alt="" fetchpriority="high"></div></figure>
+        <figure id="reference-pane" class="preview-pane" hidden><figcaption><span id="reference-title"></span><button id="close-compare" class="close-compare" aria-label="关闭对照">×</button></figcaption><div class="image-stage"><img id="reference-image" alt=""></div></figure>
+      </div>
+      <div class="frame-notes"><p id="caption-note"></p><span id="density-note" class="density-tag"></span></div>
+      <details class="verification"><summary><span>本帧说明与验证</span><span id="verification-summary"></span></summary><div class="verification-body"><p id="verification-detail"></p><p id="source-caption"></p><div class="record-links"><a href="assets/alignment.json" target="_blank" rel="noopener">对齐测量记录 ↗</a><a href="assets/scenes.json" target="_blank" rel="noopener">场景检查记录 ↗</a><a href="assets/shared.json" target="_blank" rel="noopener">共享显示检查 ↗</a></div></div></details>
+      <footer class="review-footer"><span>演示状态与演示字幕；预览图由实际 QML 组件输出。</span><span id="review-stats"></span></footer>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,143 @@
+{
+  "name_en": "SHE GOT ASSETS",
+  "name_zh": "婀娜多“资”",
+  "radio_subtitle": "GTA VI · THE WIPE TALK RADIO",
+  "header_meta": false,
+  "station_badge": {
+    "lines": [
+      "THE",
+      "WIPE"
+    ],
+    "sub": "TALK",
+    "bg": "#241322",
+    "accent": "speaker_1",
+    "border": "rgba(246, 198, 112, 120)"
+  },
+  "fonts": {
+    "display": [
+      "Avenir Next Condensed:style=Heavy",
+      "Avenir Next Condensed:style=Bold"
+    ],
+    "zh": {
+      "file": "../fonts/NotoSansCJKsc-Bold.otf"
+    },
+    "body": {
+      "file": "../fonts/NotoSansCJKsc-Regular.otf"
+    },
+    "en": "Helvetica Neue:style=Medium",
+    "symbol": "Apple Symbols"
+  },
+  "backdrop": {
+    "image": "../backdrops/talk-she-got-assets-01.webp",
+    "blur_sigma": 4.5,
+    "image_opacity": 0.36,
+    "veil_opacity": 0.28,
+    "vignette": 0.64
+  },
+  "palette": {
+    "background_start": "#2A1324",
+    "background_gradient": [
+      [
+        0,
+        "background_start"
+      ],
+      [
+        0.58,
+        "#160D1A"
+      ],
+      [
+        1,
+        "#0E0B14"
+      ]
+    ],
+    "grain_peak_to_peak": 0.02,
+    "header_halo": {
+      "color": "#F2B649",
+      "opacity": 0.12,
+      "height": 220
+    },
+    "sunset_coral": "#FF6B9E",
+    "sunset_band_height": 8,
+    "sunset_gradient": [
+      [
+        0,
+        "#F5B841"
+      ],
+      [
+        0.46,
+        "#FF8A65"
+      ],
+      [
+        0.76,
+        "sunset_coral"
+      ],
+      [
+        1,
+        "#E84B9B"
+      ]
+    ],
+    "headline_gradient": [
+      [
+        0,
+        "#FFE7A8"
+      ],
+      [
+        0.52,
+        "#F6B951"
+      ],
+      [
+        1,
+        "#FF629A"
+      ]
+    ],
+    "board": "#221521",
+    "idle_strip": "#3D263B",
+    "ruler": "rgba(248, 200, 128, 60)",
+    "ivory": "#FFF9F2",
+    "muted": "#D8C7CE",
+    "note_text": "#F2E9E4",
+    "theme": "#F5C156",
+    "note_stamp": "#492821",
+    "note_rail_gradient": [
+      [
+        0,
+        "speaker_1"
+      ],
+      [
+        1,
+        "theme"
+      ]
+    ],
+    "speaker_1": "#F5BE4F",
+    "speaker_1_slot": "#402B12",
+    "speaker_2": "#FF5FA2",
+    "speaker_2_slot": "#42162F",
+    "speaker_3": "#42DCE8",
+    "speaker_3_slot": "#12333B"
+  },
+  "speakers": [
+    {
+      "id": "tish",
+      "name": "TISH",
+      "channel_label": "HOST",
+      "color": "speaker_1",
+      "slot_color": "speaker_1_slot",
+      "portrait": null,
+      "initial": "T"
+    },
+    {
+      "id": "guest",
+      "name": "GUEST",
+      "channel_label": "GUEST",
+      "color": "speaker_2",
+      "slot_color": "speaker_2_slot",
+      "portrait": null,
+      "initial": "G"
+    }
+  ],
+  "labels": {
+    "theme": "ON AIR · 广播片花",
+    "neutral": "演播室对白",
+    "tail": "OUTRO · 片尾"
+  }
+}

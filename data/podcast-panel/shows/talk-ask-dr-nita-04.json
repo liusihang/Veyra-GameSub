@@ -1,0 +1,150 @@
+{
+  "name_en": "ASK DR. NITA",
+  "name_zh": "妮塔医生问诊",
+  "radio_subtitle": "GTA VI · THE WIPE TALK RADIO",
+  "header_meta": false,
+  "station_badge": {
+    "lines": [
+      "THE",
+      "WIPE"
+    ],
+    "sub": "TALK",
+    "bg": "#230E2A",
+    "accent": "speaker_1",
+    "border": "rgba(255, 168, 214, 115)"
+  },
+  "fonts": {
+    "display": [
+      "Avenir Next Condensed:style=Heavy",
+      "Avenir Next Condensed:style=Bold"
+    ],
+    "zh": {
+      "file": "../fonts/NotoSansCJKsc-Bold.otf"
+    },
+    "body": {
+      "file": "../fonts/NotoSansCJKsc-Regular.otf"
+    },
+    "en": "Helvetica Neue:style=Medium",
+    "symbol": "Apple Symbols"
+  },
+  "backdrop": {
+    "image": "../backdrops/talk-ask-dr-nita-04.webp",
+    "blur_sigma": 4.5,
+    "image_opacity": 0.34,
+    "veil_opacity": 0.26,
+    "vignette": 0.66
+  },
+  "palette": {
+    "background_start": "#2B0E2E",
+    "background_gradient": [
+      [
+        0,
+        "background_start"
+      ],
+      [
+        0.58,
+        "#150A1F"
+      ],
+      [
+        1,
+        "#0D0B1A"
+      ]
+    ],
+    "grain_peak_to_peak": 0.02,
+    "header_halo": {
+      "color": "#FF2F92",
+      "opacity": 0.13,
+      "height": 220
+    },
+    "sunset_coral": "#FF7E67",
+    "sunset_band_height": 8,
+    "sunset_gradient": [
+      [
+        0,
+        "#FF2689"
+      ],
+      [
+        0.46,
+        "#FF3E9D"
+      ],
+      [
+        0.74,
+        "sunset_coral"
+      ],
+      [
+        1,
+        "#FFD07A"
+      ]
+    ],
+    "headline_gradient": [
+      [
+        0,
+        "#FFD88C"
+      ],
+      [
+        0.48,
+        "#FF6EA0"
+      ],
+      [
+        1,
+        "#FF2A8A"
+      ]
+    ],
+    "board": "#23112B",
+    "idle_strip": "#3C1E49",
+    "ruler": "rgba(255, 168, 214, 62)",
+    "ivory": "#FFF6FA",
+    "muted": "#D3C2DC",
+    "note_text": "#F2E6EC",
+    "theme": "#FFC971",
+    "note_stamp": "#4D1E3B",
+    "note_rail_gradient": [
+      [
+        0,
+        "speaker_1"
+      ],
+      [
+        1,
+        "theme"
+      ]
+    ],
+    "speaker_1": "#FF4598",
+    "speaker_1_slot": "#42122F",
+    "speaker_2": "#35E6DA",
+    "speaker_2_slot": "#11353B",
+    "speaker_3": "#FFA152"
+  },
+  "speakers": [
+    {
+      "id": "nita",
+      "name": "DR. NITA",
+      "channel_label": "HOST",
+      "color": "speaker_1",
+      "slot_color": "speaker_1_slot",
+      "portrait": null,
+      "initial": "N",
+      "crop_focus": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "id": "caller",
+      "name": "HOTLINE",
+      "channel_label": "CALLER",
+      "color": "speaker_2",
+      "slot_color": "speaker_2_slot",
+      "portrait": null,
+      "initial": "L",
+      "crop_focus": [
+        0.5,
+        0.35
+      ]
+    }
+  ],
+  "labels": {
+    "theme": "OUTRO · 片尾音乐",
+    "neutral": "演播室对白",
+    "tail": "OUTRO · 片尾音乐"
+  }
+}

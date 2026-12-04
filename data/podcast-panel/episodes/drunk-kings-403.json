@@ -1,0 +1,32 @@
+{
+  "show": "../shows/drunk-kings-403.json",
+  "srt": "../../../outputs/播客WAV/Drunk Kings_Episode #403 - The Real Dimez.srt",
+  "wav": "../../../outputs/播客WAV/Drunk Kings_Episode #403 - The Real Dimez.wav",
+  "audio": "../../../outputs/Drunk-Kings-电台面板成片/制作/403/统一响度.m4a",
+  "roles_json": "../../../outputs/Drunk-Kings-电台面板成片/制作/403/roles.json",
+  "episode_code": "EP.403",
+  "title_en": "THE REAL DIMEZ",
+  "title_zh": "美金多姿",
+  "chapters": [
+    {"start": 0.160, "title": "片头"},
+    {"start": 18.760, "title": "美金多姿到场"},
+    {"start": 53.740, "title": "爆火 MV 里的黄车"},
+    {"start": 92.100, "title": "《防弹头套》怎么来的"},
+    {"start": 191.840, "title": "兄弟快问快答"},
+    {"start": 287.960, "title": "点名 D 调，回顾散伙"},
+    {"start": 434.400, "title": "美金多姿现场开唱"},
+    {"start": 490.760, "title": "红心杰克与无修唱片"},
+    {"start": 540.000, "title": "红心杰克那一晚"},
+    {"start": 645.020, "title": "尾声"}
+  ],
+  "notes": [
+    {"start": 24.840, "end": 30.600, "title": "美金多姿 · Real Dimez", "text": "贝拉克斯与柔茜组成的说唱双人组。"},
+    {"start": 102.180, "end": 107.060, "title": "《防弹头套》", "text": "Bulletproof Ski Mask 的中文暂译。"},
+    {"start": 261.160, "end": 264.240, "title": "卡迪魁 · Cardiaque", "text": "酒名 Cardiaque 和 cardiac（心脏的）音近。"},
+    {"start": 512.040, "end": 516.280, "title": "无修唱片 · Only Raw Records", "text": "按嘉宾的说法，是德雷奎恩牵线让她们签进这家厂牌。"},
+    {"start": 673.290, "end": 686.000, "title": "Dime 的双关", "text": "Dime 是十美分硬币，俚语里也指十分美女。"}
+  ],
+  "preview_timestamps": [10.000, 19.900, 72.800, 114.200, 262.300, 675.400, 696.200],
+  "clip_segments": [[69.5, 79.5], [256.0, 266.0]],
+  "clip_frame_timestamps": [71.2, 73.8, 261.4, 263.0]
+}

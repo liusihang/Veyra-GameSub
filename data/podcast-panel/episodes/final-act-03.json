@@ -1,0 +1,109 @@
+{
+  "show": "../shows/final-act-03.json",
+  "srt": "../../../dist/GameSub-bilingual-subtitles-2026-12-01/01-播客/008 - Final Act · Sucked Into a Girl-Pool/audio_1d54a8000_00000000_1c2af60a.srt",
+  "wav": "../../../outputs/播客WAV/Final Act_Sucked Into a Girl-Pool.wav",
+  "audio": "../../../outputs/Final-Act-电台面板成片/制作/008/统一响度.m4a",
+  "roles_json": "../../../outputs/Final-Act-电台面板成片/制作/008/roles.json",
+  "episode_code": "EP.03",
+  "title_en": "Sucked Into a Girl-Pool",
+  "title_zh": "卷入漩娲",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "里根重演公寓命案"
+    },
+    {
+      "start": 123,
+      "title": "上集回顾：照片里的神秘人"
+    },
+    {
+      "start": 177.15,
+      "title": "再访韦德：从崔佛问到富兰克林"
+    },
+    {
+      "start": 282.46,
+      "title": "表亲 J.B. 与典狱长的播客"
+    },
+    {
+      "start": 322.66,
+      "title": "清地漏、低音炮与糊粪钻石"
+    },
+    {
+      "start": 440.05,
+      "title": "放风场上的街头规矩"
+    },
+    {
+      "start": 484.22,
+      "title": "崔佛阴谋论，里根被赶走"
+    },
+    {
+      "start": 570.31,
+      "title": "从凶手追到动机：卷入漩娲"
+    },
+    {
+      "start": 727.84,
+      "title": "黑龙广告：门在哪儿？"
+    }
+  ],
+  "notes": [
+    {
+      "start": 298.7,
+      "end": 310.48,
+      "title": "翻页狂与播放键狂",
+      "text": "能让人一直翻页的书叫 page-turner。里根硬给播客造了个对应词，自己先嫌尴尬。"
+    },
+    {
+      "start": 315.74,
+      "end": 322.62,
+      "title": "假释也要见招拆招",
+      "text": "狱长把「见招拆招」的英语惯用语改成「假释」，里根替他打广告才换来跟访许可。"
+    },
+    {
+      "start": 352.8,
+      "end": 358.8,
+      "title": "清地漏",
+      "text": "J.B. 还在掏淋浴间地漏。那句「可算把你拽出来了」说的是一团头发。"
+    },
+    {
+      "start": 388.3,
+      "end": 398.65,
+      "title": "美好的一天？",
+      "text": "歌名《美好的一天》被翻成反话：低音炮震停起搏器，受惊的警马把马粪甩上钻石。"
+    },
+    {
+      "start": 468.85,
+      "end": 479.5,
+      "title": "街头规矩",
+      "text": "pop-gun 是玩具枪。J.B. 把远处开枪比作拿望远镜观鸟，反说当面开枪才叫尊重。"
+    }
+  ],
+  "preview_timestamps": [
+    4,
+    113,
+    183,
+    304.6,
+    319.3,
+    356.3,
+    396.5,
+    476.9,
+    540.3,
+    541.1,
+    709,
+    749
+  ],
+  "clip_segments": [
+    [
+      348,
+      362
+    ],
+    [
+      535,
+      545
+    ]
+  ],
+  "clip_frame_timestamps": [
+    356.3,
+    540.3,
+    541.1
+  ]
+}

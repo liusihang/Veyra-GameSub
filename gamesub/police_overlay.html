@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>GameSub · 警用频道</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:transparent;color:#fbfbf8;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;overflow:hidden}body{font-size:clamp(14px,1.65vw,34px)}
+#panel{position:absolute;top:8%;left:4%;max-width:42%;border-left:.17em solid #94d7d3;background:rgba(15,23,28,.85);padding:.55em .85em .65em;border-radius:.15em}
+header{font-size:.62em;color:#a1ded9;letter-spacing:.075em} header span{color:#c7d0d2;letter-spacing:0;margin-left:1em}
+h1{font-size:1em;margin:.23em 0 0}p{margin:.32em 0 0;font-size:.71em;color:#e1e8ed}
+#cue{position:absolute;bottom:28%;width:84%;left:8%;text-align:center;font-weight:650;line-height:1.4;text-shadow:0 1px 4px #111}
+#words{background:#101418d9;border-radius:.2em;padding:.13em .42em;box-decoration-break:clone;-webkit-box-decoration-break:clone}#pending{font-size:.56em;display:block;color:#c7e4e3;margin-bottom:.25em}
+</style>
+<section id="panel" hidden><header>警用频道<span id="age"></span></header><h1 id="title"></h1><p id="facts"></p></section>
+<section id="cue" hidden aria-live="polite"><span id="pending"></span><span id="words"></span></section>
+<script>
+const id=x=>document.getElementById(x),ago=t=>t<1?'刚刚':t+' 秒前';
+function paint(s){id('panel').hidden=!s.headline;id('cue').hidden=!s.translated_text;id('title').textContent=s.headline||'';
+id('age').textContent=s.headline?'上次通报 · '+ago(s.age):'';id('facts').textContent=(s.facts||[]).map(f=>f.label+'：'+f.value+'（'+ago(f.age)+'）').join('　');
+id('pending').textContent=s.provisional?'识别中':'';id('words').textContent=s.translated_text||''}
+async function tick(){try{const r=await fetch('/state',{cache:'no-store',signal:AbortSignal.timeout(750)});paint(await r.json())}catch{paint({})}finally{setTimeout(tick,80)}}tick();
+</script></html>

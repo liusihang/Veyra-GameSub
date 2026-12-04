@@ -1,0 +1,3775 @@
+{
+  "records": [
+    {
+      "schema_version": 1,
+      "asset_id": "audio_1b76d000_0dde0969",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 74,
+            "native_rule_hash": "1f9634ba",
+            "native_rule_name": "dispatch: air unit refuelling"
+          }
+        ],
+        "native_rule_hashes": [
+          "1f9634ba"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "1f9634ba",
+            "native_rule_name": "dispatch: air unit refuelling",
+            "native_line_index": 0,
+            "project_template_ids": [
+              "template_0744"
+            ],
+            "used_slot_hashes": []
+          }
+        ],
+        "parameters": [],
+        "parameter_status": "verified_no_dynamic_slots",
+        "utterance_en": "Please be advised air unit is currently refueling and is not available at this time.",
+        "sentence_key64": "e7b18f8594b4ab16"
+      },
+      "source_interpretation": {
+        "canonical_en": "Please be advised air unit is currently refueling and is not available at this time.",
+        "meaning_zh": "请注意，空中单位目前正在加油，暂时无法出动。",
+        "project_template_ids": [
+          "template_0744"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: air unit refuelling"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_18f9aa50",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 79,
+            "native_rule_hash": "3e209981",
+            "native_rule_name": "dispatch: air unit not available"
+          }
+        ],
+        "native_rule_hashes": [
+          "3e209981"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "3e209981",
+            "native_rule_name": "dispatch: air unit not available",
+            "native_line_index": 3,
+            "project_template_ids": [
+              "template_2452"
+            ],
+            "used_slot_hashes": [
+              "987c6f85"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "unit name",
+            "native_slot_hash": "987c6f85",
+            "value_en": "4-3-9",
+            "value_zh": "4-3-9",
+            "project_term_id": "template_1629",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": [
+              {
+                "slot_name": "police unit name",
+                "native_slot_hash": "6ec6ffe5",
+                "value_en": "4-3-9",
+                "value_zh": "4-3-9",
+                "project_term_id": "term_0107",
+                "project_reference_exists": true,
+                "value_basis": "existing_information_table",
+                "children": []
+              }
+            ]
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "4-3-9 air support is not available at this time.",
+        "sentence_key64": "e07e24b5e229f0fe"
+      },
+      "source_interpretation": {
+        "canonical_en": "4-3-9 air support is not available at this time.",
+        "meaning_zh": "4-3-9，目前无法提供空中支援。",
+        "project_template_ids": [
+          "template_2452"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: air unit not available"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_3dd50000_1e76bc93",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 81,
+            "native_rule_hash": "f9868186",
+            "native_rule_name": "dispatch: air unit return to base"
+          }
+        ],
+        "native_rule_hashes": [
+          "f9868186"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "f9868186",
+            "native_rule_name": "dispatch: air unit return to base",
+            "native_line_index": 0,
+            "project_template_ids": [
+              "template_0002"
+            ],
+            "used_slot_hashes": [
+              "db8a987a"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "air unit name",
+            "native_slot_hash": "db8a987a",
+            "value_en": "air one",
+            "value_zh": "空中一号",
+            "project_term_id": "term_0687",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "10-19, air one.",
+        "sentence_key64": "3338769f2262375b"
+      },
+      "source_interpretation": {
+        "canonical_en": "10-19, air one.",
+        "meaning_zh": "空中一号，10-19，返回基地。",
+        "project_template_ids": [
+          "template_0002"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: air unit return to base"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "openai_correction_20261204"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100bce000_014242fe",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 108,
+            "native_rule_hash": "7d6e578c",
+            "native_rule_name": "dispatch: copy unit requests emt"
+          }
+        ],
+        "native_rule_hashes": [
+          "7d6e578c"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "7d6e578c",
+            "native_rule_name": "dispatch: copy unit requests emt",
+            "native_line_index": 5,
+            "project_template_ids": [
+              "template_0362"
+            ],
+            "used_slot_hashes": [
+              "987c6f85"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "unit name",
+            "native_slot_hash": "987c6f85",
+            "value_en": "8-4-7",
+            "value_zh": "8-4-7",
+            "project_term_id": "template_1629",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": [
+              {
+                "slot_name": "police unit name",
+                "native_slot_hash": "6ec6ffe5",
+                "value_en": "8-4-7",
+                "value_zh": "8-4-7",
+                "project_term_id": "term_0206",
+                "project_reference_exists": true,
+                "value_basis": "existing_information_table",
+                "children": []
+              }
+            ]
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Copy 8-4-7. EMS en route.",
+        "sentence_key64": "4fd8eaddcdc1c6ff"
+      },
+      "source_interpretation": {
+        "canonical_en": "Copy 8-4-7. EMS en route.",
+        "meaning_zh": "收到，8-4-7。急救人员正在赶往现场。",
+        "project_template_ids": [
+          "template_0362"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: copy unit requests emt"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_08d12907",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 109,
+            "native_rule_hash": "dea5ea2a",
+            "native_rule_name": "dispatch: roadblock on street"
+          }
+        ],
+        "native_rule_hashes": [
+          "dea5ea2a"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "dea5ea2a",
+            "native_rule_name": "dispatch: roadblock on street",
+            "native_line_index": 3,
+            "project_template_ids": [
+              "template_1196"
+            ],
+            "used_slot_hashes": [
+              "6aa75ec3"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "street",
+            "native_slot_hash": "6aa75ec3",
+            "value_en": "SE 3rd St",
+            "value_zh": "东南3号街",
+            "project_term_id": "term_5407",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Traffic control measures being implemented on SE 3rd St.",
+        "sentence_key64": "0d6552a85f3d8afe"
+      },
+      "source_interpretation": {
+        "canonical_en": "Traffic control measures being implemented on SE 3rd St.",
+        "meaning_zh": "正在对东南3号街实施交通管制。",
+        "project_template_ids": [
+          "template_1196"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: roadblock on street"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_006631ec",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 110,
+            "native_rule_hash": "cfff1be8",
+            "native_rule_name": "dispatch: roadblock on street and surround area"
+          }
+        ],
+        "native_rule_hashes": [
+          "cfff1be8"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "cfff1be8",
+            "native_rule_name": "dispatch: roadblock on street and surround area",
+            "native_line_index": 1,
+            "project_template_ids": [
+              "template_1213"
+            ],
+            "used_slot_hashes": [
+              "6aa75ec3"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "street",
+            "native_slot_hash": "6aa75ec3",
+            "value_en": "Chestnut Dr",
+            "value_zh": "栗子车道",
+            "project_term_id": "term_1985",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Units are stopping all traffic around Chestnut Dr.",
+        "sentence_key64": "f55bfd529b4986fe"
+      },
+      "source_interpretation": {
+        "canonical_en": "Units are stopping all traffic around Chestnut Dr.",
+        "meaning_zh": "各单位正在拦停栗子车道周边的所有车辆。",
+        "project_template_ids": [
+          "template_1213"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: roadblock on street and surround area"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_2beb3000_099198d6",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 148,
+            "native_rule_hash": "5f495d17",
+            "native_rule_name": "dispatch: response to k9 unit dispatch"
+          }
+        ],
+        "native_rule_hashes": [
+          "5f495d17"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "5f495d17",
+            "native_rule_name": "dispatch: response to k9 unit dispatch",
+            "native_line_index": 1,
+            "project_template_ids": [
+              "template_0591"
+            ],
+            "used_slot_hashes": []
+          }
+        ],
+        "parameters": [],
+        "parameter_status": "verified_no_dynamic_slots",
+        "utterance_en": "K9 units en route and tracking.",
+        "sentence_key64": "6dda3d8137075d37"
+      },
+      "source_interpretation": {
+        "canonical_en": "K9 units en route and tracking.",
+        "meaning_zh": "警犬单位正在赶来并追踪目标。",
+        "project_template_ids": [
+          "template_0591"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: response to k9 unit dispatch"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100bce000_06ebeb33",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 173,
+            "native_rule_hash": "e90eccb9",
+            "native_rule_name": "dispatch: any available units to location"
+          }
+        ],
+        "native_rule_hashes": [
+          "e90eccb9"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "e90eccb9",
+            "native_rule_name": "dispatch: any available units to location",
+            "native_line_index": 3,
+            "project_template_ids": [
+              "template_0874"
+            ],
+            "used_slot_hashes": [
+              "a1ef2323"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "area",
+            "native_slot_hash": "a1ef2323",
+            "value_en": "Bayside",
+            "value_zh": "傍湾区",
+            "project_term_id": "term_1256",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Requesting all available units to Bayside.",
+        "sentence_key64": "4265ed6361a8f2ff"
+      },
+      "source_interpretation": {
+        "canonical_en": "Requesting all available units to Bayside.",
+        "meaning_zh": "请求所有可用单位前往傍湾区。",
+        "project_template_ids": [
+          "template_0874"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: any available units to location"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_0d0a51df",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 174,
+            "native_rule_hash": "179e9016",
+            "native_rule_name": "dispatch: any available units to location - major incident"
+          }
+        ],
+        "native_rule_hashes": [
+          "179e9016"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "179e9016",
+            "native_rule_name": "dispatch: any available units to location - major incident",
+            "native_line_index": 0,
+            "project_template_ids": [
+              "template_0082"
+            ],
+            "used_slot_hashes": [
+              "01693455"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "in area",
+            "native_slot_hash": "01693455",
+            "value_en": "at Kalaga Reservoir",
+            "value_zh": "在卡拉加水库",
+            "project_term_id": "term_1039",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "All available units, major incident at Kalaga Reservoir, please respond.",
+        "sentence_key64": "34318fd7b306cafe"
+      },
+      "source_interpretation": {
+        "canonical_en": "All available units, major incident at Kalaga Reservoir, please respond.",
+        "meaning_zh": "所有可用单位注意，在卡拉加水库发生重大事件，请前往处置。",
+        "project_template_ids": [
+          "template_0082"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: any available units to location - major incident"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_0a727115",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 176,
+            "native_rule_hash": "db69360a",
+            "native_rule_name": "dispatch: swat units to location"
+          }
+        ],
+        "native_rule_hashes": [
+          "db69360a"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "db69360a",
+            "native_rule_name": "dispatch: swat units to location",
+            "native_line_index": 10,
+            "project_template_ids": [
+              "template_0883"
+            ],
+            "used_slot_hashes": [
+              "01693455"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "in area",
+            "native_slot_hash": "01693455",
+            "value_en": "in Salton",
+            "value_zh": "在萨尔顿",
+            "project_term_id": "term_3684",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Requesting SWAT support in Salton.",
+        "sentence_key64": "cbd9c3eff976d8fe"
+      },
+      "source_interpretation": {
+        "canonical_en": "Requesting SWAT support in Salton.",
+        "meaning_zh": "在萨尔顿请求特警支援。",
+        "project_template_ids": [
+          "template_0883"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: swat units to location"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_04e971a9",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 177,
+            "native_rule_hash": "cc0c1813",
+            "native_rule_name": "dispatch: air unit to location"
+          }
+        ],
+        "native_rule_hashes": [
+          "cc0c1813"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "cc0c1813",
+            "native_rule_name": "dispatch: air unit to location",
+            "native_line_index": 10,
+            "project_template_ids": [
+              "template_1578"
+            ],
+            "used_slot_hashes": [
+              "a1ef2323",
+              "db8a987a"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "air unit name",
+            "native_slot_hash": "db8a987a",
+            "value_en": "air one",
+            "value_zh": "空中一号",
+            "project_term_id": "term_0687",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "area",
+            "native_slot_hash": "a1ef2323",
+            "value_en": "Crude Islands",
+            "value_zh": "粗陋群岛",
+            "project_term_id": "term_2245",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Air one en route to Crude Islands.",
+        "sentence_key64": "a0141e7956e404fe"
+      },
+      "source_interpretation": {
+        "canonical_en": "air one en route to Crude Islands.",
+        "meaning_zh": "空中一号正赶往粗陋群岛。",
+        "project_template_ids": [
+          "template_1578"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: air unit to location"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_02f85bc9",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 178,
+            "native_rule_hash": "9f29ae96",
+            "native_rule_name": "dispatch: tactical units to location"
+          }
+        ],
+        "native_rule_hashes": [
+          "9f29ae96"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "9f29ae96",
+            "native_rule_name": "dispatch: tactical units to location",
+            "native_line_index": 9,
+            "project_template_ids": [
+              "template_1141"
+            ],
+            "used_slot_hashes": [
+              "a1ef2323"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "area",
+            "native_slot_hash": "a1ef2323",
+            "value_en": "Flamingo Island",
+            "value_zh": "火烈鸟岛",
+            "project_term_id": "term_2886",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Tactical units, please respond to Flamingo Island.",
+        "sentence_key64": "0e47d89acf5882fe"
+      },
+      "source_interpretation": {
+        "canonical_en": "Tactical units, please respond to Flamingo Island.",
+        "meaning_zh": "战术单位，请前往火烈鸟岛处置。",
+        "project_template_ids": [
+          "template_1141"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: tactical units to location"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_00fcfc93",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 179,
+            "native_rule_hash": "f5b5d186",
+            "native_rule_name": "dispatch: unit to location"
+          }
+        ],
+        "native_rule_hashes": [
+          "f5b5d186"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "f5b5d186",
+            "native_rule_name": "dispatch: unit to location",
+            "native_line_index": 0,
+            "project_template_ids": [
+              "template_0434"
+            ],
+            "used_slot_hashes": [
+              "987c6f85",
+              "a1ef2323"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "unit name",
+            "native_slot_hash": "987c6f85",
+            "value_en": "6-3-2",
+            "value_zh": "6-3-2",
+            "project_term_id": "template_1629",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": [
+              {
+                "slot_name": "police unit name",
+                "native_slot_hash": "6ec6ffe5",
+                "value_en": "6-3-2",
+                "value_zh": "6-3-2",
+                "project_term_id": "term_0165",
+                "project_reference_exists": true,
+                "value_basis": "existing_information_table",
+                "children": []
+              }
+            ]
+          },
+          {
+            "slot_name": "area",
+            "native_slot_hash": "a1ef2323",
+            "value_en": "central Kelly County",
+            "value_zh": "中凯莉郡",
+            "project_term_id": "term_1944",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Dispatching 6-3-2 to central Kelly County.",
+        "sentence_key64": "63a50ece9d7d96fe"
+      },
+      "source_interpretation": {
+        "canonical_en": "Dispatching 6-3-2 to central Kelly County.",
+        "meaning_zh": "正在派6-3-2前往中凯莉郡。",
+        "project_template_ids": [
+          "template_0434"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: unit to location"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_0511571d",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 180,
+            "native_rule_hash": "9f26cbb0",
+            "native_rule_name": "dispatch: emt to location"
+          }
+        ],
+        "native_rule_hashes": [
+          "9f26cbb0"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "9f26cbb0",
+            "native_rule_name": "dispatch: emt to location",
+            "native_line_index": 7,
+            "project_template_ids": [
+              "template_0442"
+            ],
+            "used_slot_hashes": [
+              "a1ef2323"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "area",
+            "native_slot_hash": "a1ef2323",
+            "value_en": "Peacock Bay",
+            "value_zh": "孔雀湾",
+            "project_term_id": "term_4881",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "EMS dispatch to Peacock Bay.",
+        "sentence_key64": "4428dfc5962b82fe"
+      },
+      "source_interpretation": {
+        "canonical_en": "EMS dispatch to Peacock Bay.",
+        "meaning_zh": "急救单位前往孔雀湾。",
+        "project_template_ids": [
+          "template_0442"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: emt to location"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_05a3a160",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 181,
+            "native_rule_hash": "5b8b48e0",
+            "native_rule_name": "dispatch: fire to location"
+          }
+        ],
+        "native_rule_hashes": [
+          "5b8b48e0"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "5b8b48e0",
+            "native_rule_name": "dispatch: fire to location",
+            "native_line_index": 4,
+            "project_template_ids": [
+              "template_0790"
+            ],
+            "used_slot_hashes": [
+              "a1ef2323"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "area",
+            "native_slot_hash": "a1ef2323",
+            "value_en": "Belville",
+            "value_zh": "贝尔镇",
+            "project_term_id": "term_1303",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Rapid fire response, dispatch to Belville.",
+        "sentence_key64": "c3a1464471fa08fe"
+      },
+      "source_interpretation": {
+        "canonical_en": "Rapid fire response, dispatch to Belville.",
+        "meaning_zh": "消防快速响应单位，前往贝尔镇。",
+        "project_template_ids": [
+          "template_0790"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: fire to location"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100bce000_005731a4",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 183,
+            "native_rule_hash": "9e6e5308",
+            "native_rule_name": "dispatch: k9 unit to location"
+          }
+        ],
+        "native_rule_hashes": [
+          "9e6e5308"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "9e6e5308",
+            "native_rule_name": "dispatch: k9 unit to location",
+            "native_line_index": 1,
+            "project_template_ids": [
+              "template_0582"
+            ],
+            "used_slot_hashes": [
+              "a1ef2323"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "area",
+            "native_slot_hash": "a1ef2323",
+            "value_en": "Vice City",
+            "value_zh": "罪恶城",
+            "project_term_id": "term_6349",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "K9 unit being dispatched to Vice City.",
+        "sentence_key64": "d8e4e6d5757d8cff"
+      },
+      "source_interpretation": {
+        "canonical_en": "K9 unit being dispatched to Vice City.",
+        "meaning_zh": "警犬单位正在被派往罪恶城。",
+        "project_template_ids": [
+          "template_0582"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: k9 unit to location"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "source_normalized_information_version",
+        "source_round": "information_final_20261204"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_126177ca",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 331,
+            "native_rule_hash": "bc176a99",
+            "native_rule_name": "dispatch: reinforcements"
+          }
+        ],
+        "native_rule_hashes": [
+          "bc176a99"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "bc176a99",
+            "native_rule_name": "dispatch: reinforcements",
+            "native_line_index": 2,
+            "project_template_ids": [
+              "template_0420"
+            ],
+            "used_slot_hashes": [
+              "a1ef2323"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "area",
+            "native_slot_hash": "a1ef2323",
+            "value_en": "La Perle",
+            "value_zh": "珍珠区",
+            "project_term_id": "term_4000",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Dispatching additional units to La Perle.",
+        "sentence_key64": "9977b2b863b11efe"
+      },
+      "source_interpretation": {
+        "canonical_en": "Dispatching additional units to La Perle.",
+        "meaning_zh": "正在向珍珠区增派单位。",
+        "project_template_ids": [
+          "template_0420"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: reinforcements"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_00b43843",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 332,
+            "native_rule_hash": "fc9a5577",
+            "native_rule_name": "dispatch: requesting tactical units"
+          }
+        ],
+        "native_rule_hashes": [
+          "fc9a5577"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "fc9a5577",
+            "native_rule_name": "dispatch: requesting tactical units",
+            "native_line_index": 2,
+            "project_template_ids": [
+              "template_0431"
+            ],
+            "used_slot_hashes": [
+              "a1ef2323"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "area",
+            "native_slot_hash": "a1ef2323",
+            "value_en": "Vice-Dale County",
+            "value_zh": "罪恶戴尔郡",
+            "project_term_id": "term_6416",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Dispatching tactical units to Vice-Dale County.",
+        "sentence_key64": "c973699ba5202cfe"
+      },
+      "source_interpretation": {
+        "canonical_en": "Dispatching tactical units to Vice-Dale County.",
+        "meaning_zh": "正在向罪恶戴尔郡派出战术单位。",
+        "project_template_ids": [
+          "template_0431"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: requesting tactical units"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "openai_correction_20261204"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_0cd0d90b",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 334,
+            "native_rule_hash": "c0fc6d0e",
+            "native_rule_name": "dispatch: six star reinforcements - armed noose"
+          }
+        ],
+        "native_rule_hashes": [
+          "c0fc6d0e"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "c0fc6d0e",
+            "native_rule_name": "dispatch: six star reinforcements - armed noose",
+            "native_line_index": 5,
+            "project_template_ids": [
+              "template_1314"
+            ],
+            "used_slot_hashes": [
+              "01693455"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "in area",
+            "native_slot_hash": "01693455",
+            "value_en": "on Abismo Key",
+            "value_zh": "在深渊礁岛",
+            "project_term_id": "term_4748",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Units on Abismo Key are in need of immediate SWAT support. Dispatching to the scene now.",
+        "sentence_key64": "e56938934e3020fe"
+      },
+      "source_interpretation": {
+        "canonical_en": "Units on Abismo Key are in need of immediate SWAT support. Dispatching to the scene now.",
+        "meaning_zh": "在深渊礁岛的警员急需特警支援，现正派遣警力前往现场。",
+        "project_template_ids": [
+          "template_1314"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: six star reinforcements - armed noose"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "data_fuzzy_round"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_1fe55f19",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 335,
+            "native_rule_hash": "13f58e43",
+            "native_rule_name": "dispatch: six star reinforcements - armed vehicle roadblocks"
+          }
+        ],
+        "native_rule_hashes": [
+          "13f58e43"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "13f58e43",
+            "native_rule_name": "dispatch: six star reinforcements - armed vehicle roadblocks",
+            "native_line_index": 2,
+            "project_template_ids": [
+              "template_0234"
+            ],
+            "used_slot_hashes": [
+              "01693455"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "in area",
+            "native_slot_hash": "01693455",
+            "value_en": "in South Leonard County",
+            "value_zh": "在南伦纳德郡",
+            "project_term_id": "term_3687",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Armored units, please implement roadblock protocol in South Leonard County.",
+        "sentence_key64": "e90dbe6040d5bcfe"
+      },
+      "source_interpretation": {
+        "canonical_en": "Armored units, please implement roadblock protocol in South Leonard County.",
+        "meaning_zh": "装甲单位，请在南伦纳德郡按预案设置路障。",
+        "project_template_ids": [
+          "template_0234"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: six star reinforcements - armed vehicle roadblocks"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_101f9000_0c5e95f1",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 336,
+            "native_rule_hash": "262092b5",
+            "native_rule_name": "dispatch: six star reinforcements - coastguard"
+          }
+        ],
+        "native_rule_hashes": [
+          "262092b5"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "262092b5",
+            "native_rule_name": "dispatch: six star reinforcements - coastguard",
+            "native_line_index": 6,
+            "project_template_ids": [
+              "template_0517"
+            ],
+            "used_slot_hashes": [
+              "01693455"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "in area",
+            "native_slot_hash": "01693455",
+            "value_en": "in North West Mariana County",
+            "value_zh": "在西北马里亚纳郡",
+            "project_term_id": "term_3676",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "High level incident in North West Mariana County, immediate coastguard support needed.",
+        "sentence_key64": "0c65ff27db3bb210"
+      },
+      "source_interpretation": {
+        "canonical_en": "High level incident in North West Mariana County, immediate coastguard support needed.",
+        "meaning_zh": "在西北马里亚纳郡发生重大事件，急需海岸警卫队支援。",
+        "project_template_ids": [
+          "template_0517"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: six star reinforcements - coastguard"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "openai_correction_20261204"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_11fac000_1ab8e3e0",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 337,
+            "native_rule_hash": "06425230",
+            "native_rule_name": "dispatch: six star reinforcements - tank"
+          }
+        ],
+        "native_rule_hashes": [
+          "06425230"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "06425230",
+            "native_rule_name": "dispatch: six star reinforcements - tank",
+            "native_line_index": 2,
+            "project_template_ids": [
+              "template_0519"
+            ],
+            "used_slot_hashes": [
+              "01693455"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "in area",
+            "native_slot_hash": "01693455",
+            "value_en": "in Grassrivers",
+            "value_zh": "在大草泽",
+            "project_term_id": "term_3658",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "High level incident in Grassrivers, tank support needed.",
+        "sentence_key64": "c72c1f71982a7703"
+      },
+      "source_interpretation": {
+        "canonical_en": "High level incident in Grassrivers, tank support needed.",
+        "meaning_zh": "在大草泽发生重大事件，需要坦克支援。",
+        "project_template_ids": [
+          "template_0519"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: six star reinforcements - tank"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_110ea000_106088c6",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 338,
+            "native_rule_hash": "9a9a387c",
+            "native_rule_name": "dispatch: rappeling reinforcements"
+          }
+        ],
+        "native_rule_hashes": [
+          "9a9a387c"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "9a9a387c",
+            "native_rule_name": "dispatch: rappeling reinforcements",
+            "native_line_index": 0,
+            "project_template_ids": [
+              "template_0880"
+            ],
+            "used_slot_hashes": [
+              "a1ef2323"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "area",
+            "native_slot_hash": "a1ef2323",
+            "value_en": "Bobcat Key",
+            "value_zh": "山猫礁岛",
+            "project_term_id": "term_1441",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Requesting rappel units to Bobcat Key.",
+        "sentence_key64": "aec34a526ead2501"
+      },
+      "source_interpretation": {
+        "canonical_en": "Requesting rappel units to Bobcat Key.",
+        "meaning_zh": "请求索降单位前往山猫礁岛。",
+        "project_template_ids": [
+          "template_0880"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: rappeling reinforcements"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "openai_correction_20261204"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_14d79000_1fa426b0",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 339,
+            "native_rule_hash": "184947ac",
+            "native_rule_name": "dispatch: boat reinforcements"
+          }
+        ],
+        "native_rule_hashes": [
+          "184947ac"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "184947ac",
+            "native_rule_name": "dispatch: boat reinforcements",
+            "native_line_index": 2,
+            "project_template_ids": [
+              "template_0421"
+            ],
+            "used_slot_hashes": [
+              "a1ef2323"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "area",
+            "native_slot_hash": "a1ef2323",
+            "value_en": "Saint Attaway Islands",
+            "value_zh": "圣阿塔威群岛",
+            "project_term_id": "term_5344",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Dispatching boat units to Saint Attaway Islands.",
+        "sentence_key64": "ed21775a071ecb09"
+      },
+      "source_interpretation": {
+        "canonical_en": "Dispatching boat units to Saint Attaway Islands.",
+        "meaning_zh": "正在向圣阿塔威群岛派出船艇单位。",
+        "project_template_ids": [
+          "template_0421"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: boat reinforcements"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "data_fuzzy_round"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_2b749000_0c51e58a",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 420,
+            "native_rule_hash": "303a3a2b",
+            "native_rule_name": "dispatch: swat units arriving"
+          }
+        ],
+        "native_rule_hashes": [
+          "303a3a2b"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "303a3a2b",
+            "native_rule_name": "dispatch: swat units arriving",
+            "native_line_index": 3,
+            "project_template_ids": [
+              "template_1481"
+            ],
+            "used_slot_hashes": []
+          }
+        ],
+        "parameters": [],
+        "parameter_status": "verified_no_dynamic_slots",
+        "utterance_en": "We have SWAT on scene.",
+        "sentence_key64": "e3290a32e193e536"
+      },
+      "source_interpretation": {
+        "canonical_en": "We have SWAT on scene.",
+        "meaning_zh": "特警已到场。",
+        "project_template_ids": [
+          "template_1481"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: swat units arriving"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_27a36000_18d86b4c",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 421,
+            "native_rule_hash": "370558c0",
+            "native_rule_name": "dispatch: noose units arriving"
+          }
+        ],
+        "native_rule_hashes": [
+          "370558c0"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "370558c0",
+            "native_rule_name": "dispatch: noose units arriving",
+            "native_line_index": 3,
+            "project_template_ids": [
+              "template_1454"
+            ],
+            "used_slot_hashes": []
+          }
+        ],
+        "parameters": [],
+        "parameter_status": "verified_no_dynamic_slots",
+        "utterance_en": "We have NOOSE on scene.",
+        "sentence_key64": "6205644c1540572f"
+      },
+      "source_interpretation": {
+        "canonical_en": "We have NOOSE on scene.",
+        "meaning_zh": "国安局已到场。",
+        "project_template_ids": [
+          "template_1454"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: noose units arriving"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "openai_correction_20261204"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_30a17000_055f7fb9",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 422,
+            "native_rule_hash": "73462c8f",
+            "native_rule_name": "dispatch: tactical units arriving"
+          }
+        ],
+        "native_rule_hashes": [
+          "73462c8f"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "73462c8f",
+            "native_rule_name": "dispatch: tactical units arriving",
+            "native_line_index": 4,
+            "project_template_ids": [
+              "template_0175"
+            ],
+            "used_slot_hashes": []
+          }
+        ],
+        "parameters": [],
+        "parameter_status": "verified_no_dynamic_slots",
+        "utterance_en": "All units, tac team is on scene.",
+        "sentence_key64": "29bba6678212a340"
+      },
+      "source_interpretation": {
+        "canonical_en": "All units, tac team is on scene.",
+        "meaning_zh": "各单位注意，战术小组现已到场。",
+        "project_template_ids": [
+          "template_0175"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: tactical units arriving"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "openai_correction_20261204"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_3c686000_0cf4d735",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 423,
+            "native_rule_hash": "471c908e",
+            "native_rule_name": "dispatch: additional cop units arriving"
+          }
+        ],
+        "native_rule_hashes": [
+          "471c908e"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "471c908e",
+            "native_rule_name": "dispatch: additional cop units arriving",
+            "native_line_index": 0,
+            "project_template_ids": [
+              "template_0045"
+            ],
+            "used_slot_hashes": []
+          }
+        ],
+        "parameters": [],
+        "parameter_status": "verified_no_dynamic_slots",
+        "utterance_en": "Additional units arriving now.",
+        "sentence_key64": "760b1d4b77f34358"
+      },
+      "source_interpretation": {
+        "canonical_en": "Additional units arriving now.",
+        "meaning_zh": "增援单位正在抵达。",
+        "project_template_ids": [
+          "template_0045"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: additional cop units arriving"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_25c3e000_0261732f",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 425,
+            "native_rule_hash": "f85074bc",
+            "native_rule_name": "dispatch: additional reinforcements arriving"
+          }
+        ],
+        "native_rule_hashes": [
+          "f85074bc"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "f85074bc",
+            "native_rule_name": "dispatch: additional reinforcements arriving",
+            "native_line_index": 3,
+            "project_template_ids": [
+              "template_0826"
+            ],
+            "used_slot_hashes": []
+          }
+        ],
+        "parameters": [],
+        "parameter_status": "verified_no_dynamic_slots",
+        "utterance_en": "Reinforcements arriving on scene.",
+        "sentence_key64": "6bde8e28b3d6932b"
+      },
+      "source_interpretation": {
+        "canonical_en": "Reinforcements arriving on scene.",
+        "meaning_zh": "增援力量正在抵达现场。",
+        "project_template_ids": [
+          "template_0826"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: additional reinforcements arriving"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_0bd4cdd3",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 426,
+            "native_rule_hash": "ac14f3e6",
+            "native_rule_name": "dispatch: military sending reinforcements"
+          }
+        ],
+        "native_rule_hashes": [
+          "ac14f3e6"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "ac14f3e6",
+            "native_rule_name": "dispatch: military sending reinforcements",
+            "native_line_index": 2,
+            "project_template_ids": [
+              "template_0641"
+            ],
+            "used_slot_hashes": [
+              "a1ef2323"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "area",
+            "native_slot_hash": "a1ef2323",
+            "value_en": "Buckskin Swamp",
+            "value_zh": "鹿皮沼泽",
+            "project_term_id": "term_1580",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Military reinforcements inbound to Buckskin Swamp.",
+        "sentence_key64": "30d63b3a549078fe"
+      },
+      "source_interpretation": {
+        "canonical_en": "Military reinforcements inbound to Buckskin Swamp.",
+        "meaning_zh": "军方增援正在前往鹿皮沼泽。",
+        "project_template_ids": [
+          "template_0641"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: military sending reinforcements"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_103678000_05fb50f6",
+      "category": "dispatch_heli",
+      "category_zh": "航空调度（直升机）",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 506,
+            "native_rule_hash": "a9a5deac",
+            "native_rule_name": "dispatch: air unit our of fuel"
+          }
+        ],
+        "native_rule_hashes": [
+          "a9a5deac"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad85000",
+            "native_rule_hash": "a9a5deac",
+            "native_rule_name": "dispatch: air unit our of fuel",
+            "native_line_index": 3,
+            "project_template_ids": [
+              "template_0072"
+            ],
+            "used_slot_hashes": []
+          }
+        ],
+        "parameters": [],
+        "parameter_status": "verified_no_dynamic_slots",
+        "utterance_en": "Air unit is leaving to refuel.",
+        "sentence_key64": "15b0f61976cbff4b"
+      },
+      "source_interpretation": {
+        "canonical_en": "Air unit is leaving to refuel.",
+        "meaning_zh": "空中单位将离开加油。",
+        "project_template_ids": [
+          "template_0072"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad85000",
+            "rule": "dispatch: air unit our of fuel"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_heli_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_0422cab3",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "0376cb58",
+        "speech_context_name": "dispatch_call_for_backup",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 8,
+        "stored_original_name": "dispatch_call_for_backup_08",
+        "computed_wave_name": "dispatch_call_for_backup_08",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "0376cb58",
+            "context_name": "dispatch_call_for_backup",
+            "container_hash": "d373d29a",
+            "take_number": 8,
+            "takes": 9,
+            "expected_name": "dispatch_call_for_backup_08",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 16,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "请求增援",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "call_for_backup",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_042abf31",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "6e16886b",
+        "speech_context_name": "dispatch_request_emt",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 7,
+        "stored_original_name": "dispatch_request_emt_07",
+        "computed_wave_name": "dispatch_request_emt_07",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "6e16886b",
+            "context_name": "dispatch_request_emt",
+            "container_hash": "d373d29a",
+            "take_number": 7,
+            "takes": 9,
+            "expected_name": "dispatch_request_emt_07",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 438,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "请求急救人员",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "request_emt",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_07b63cb9",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "254eafc7",
+        "speech_context_name": "dispatch_update_request_air",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_update_request_air_01",
+        "computed_wave_name": "dispatch_update_request_air_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "254eafc7",
+            "context_name": "dispatch_update_request_air",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 9,
+            "expected_name": "dispatch_update_request_air_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 168,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "请求空中支援或空中单位相关更新",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "update_request_air",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_0ae9cb8b",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "b8087e97",
+        "speech_context_name": "dispatch_update_request_swat",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_update_request_swat_01",
+        "computed_wave_name": "dispatch_update_request_swat_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "b8087e97",
+            "context_name": "dispatch_update_request_swat",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_update_request_swat_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 748,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "请求特警单位的更新汇报",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "update_request_swat",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_05825906",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "22cdaafc",
+        "speech_context_name": "dispatch_update_request_noose_overwhelmed",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 2,
+        "stored_original_name": "dispatch_update_request_noose_overwhelmed_02",
+        "computed_wave_name": "dispatch_update_request_noose_overwhelmed_02",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "22cdaafc",
+            "context_name": "dispatch_update_request_noose_overwhelmed",
+            "container_hash": "d373d29a",
+            "take_number": 2,
+            "takes": 4,
+            "expected_name": "dispatch_update_request_noose_overwhelmed_02",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 155,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "请求NOOSE单位的更新汇报（原始变体：overwhelmed）",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "update_request_noose",
+        "variant_tokens": [
+          "overwhelmed"
+        ],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_02d19f7d",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "65903934",
+        "speech_context_name": "dispatch_request_aviation_search",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_request_aviation_search_01",
+        "computed_wave_name": "dispatch_request_aviation_search_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "65903934",
+            "context_name": "dispatch_request_aviation_search",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 3,
+            "expected_name": "dispatch_request_aviation_search_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 411,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "请求航空单位搜索",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "request_aviation_search",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_0091102a",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "cc30bbc7",
+        "speech_context_name": "dispatch_roadblock_set_highway",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_roadblock_set_highway_01",
+        "computed_wave_name": "dispatch_roadblock_set_highway_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "cc30bbc7",
+            "context_name": "dispatch_roadblock_set_highway",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_roadblock_set_highway_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 849,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报公路路障已设置",
+        "message_intent": "result_report",
+        "action_phase": "reported_roadblock_set",
+        "context_base": "roadblock_set_highway",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_001f869e",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "e49d3a4e",
+        "speech_context_name": "dispatch_call_for_backup_group",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_call_for_backup_group_01",
+        "computed_wave_name": "dispatch_call_for_backup_group_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "e49d3a4e",
+            "context_name": "dispatch_call_for_backup_group",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_call_for_backup_group_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 953,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "请求增援（原始变体：group）",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "call_for_backup",
+        "variant_tokens": [
+          "group"
+        ],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_001fff59",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "0eb14749",
+        "speech_context_name": "dispatch_call_for_backup_combat",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_call_for_backup_combat_01",
+        "computed_wave_name": "dispatch_call_for_backup_combat_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "0eb14749",
+            "context_name": "dispatch_call_for_backup_combat",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 9,
+            "expected_name": "dispatch_call_for_backup_combat_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 66,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "交战中请求增援",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "call_for_backup_combat",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_02f5c9f7",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "bcee1af0",
+        "speech_context_name": "dispatch_call_for_backup_out_gunned",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_call_for_backup_out_gunned_01",
+        "computed_wave_name": "dispatch_call_for_backup_out_gunned_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "bcee1af0",
+            "context_name": "dispatch_call_for_backup_out_gunned",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 6,
+            "expected_name": "dispatch_call_for_backup_out_gunned_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 769,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "火力不足时请求增援",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "call_for_backup_out_gunned",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_031115fe",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "7d5440fe",
+        "speech_context_name": "dispatch_call_for_backup_armed",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 4,
+        "stored_original_name": "dispatch_call_for_backup_armed_04",
+        "computed_wave_name": "dispatch_call_for_backup_armed_04",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "7d5440fe",
+            "context_name": "dispatch_call_for_backup_armed",
+            "container_hash": "d373d29a",
+            "take_number": 4,
+            "takes": 6,
+            "expected_name": "dispatch_call_for_backup_armed_04",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 501,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "武装情境下请求增援",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "call_for_backup_armed",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_03aae1f0",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "7204aa49",
+        "speech_context_name": "dispatch_request_emt_lowkey",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 4,
+        "stored_original_name": "dispatch_request_emt_lowkey_04",
+        "computed_wave_name": "dispatch_request_emt_lowkey_04",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "7204aa49",
+            "context_name": "dispatch_request_emt_lowkey",
+            "container_hash": "d373d29a",
+            "take_number": 4,
+            "takes": 9,
+            "expected_name": "dispatch_request_emt_lowkey_04",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 451,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "请求急救人员（原始变体：lowkey）",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "request_emt",
+        "variant_tokens": [
+          "lowkey"
+        ],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_090d6069",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "25174bc0",
+        "speech_context_name": "dispatch_roadblock_set_perpendicular",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_roadblock_set_perpendicular_01",
+        "computed_wave_name": "dispatch_roadblock_set_perpendicular_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "25174bc0",
+            "context_name": "dispatch_roadblock_set_perpendicular",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_roadblock_set_perpendicular_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 165,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报横向路障已设置",
+        "message_intent": "result_report",
+        "action_phase": "reported_roadblock_set",
+        "context_base": "roadblock_set_perpendicular",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_0a3280a4",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "faa3380b",
+        "speech_context_name": "dispatch_roadblock_set_intersection",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_roadblock_set_intersection_01",
+        "computed_wave_name": "dispatch_roadblock_set_intersection_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "faa3380b",
+            "context_name": "dispatch_roadblock_set_intersection",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_roadblock_set_intersection_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 1049,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报路口路障已设置",
+        "message_intent": "result_report",
+        "action_phase": "reported_roadblock_set",
+        "context_base": "roadblock_set_intersection",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_0bb53d97",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "08d5ec1d",
+        "speech_context_name": "dispatch_call_for_backup_troublemaker",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 2,
+        "stored_original_name": "dispatch_call_for_backup_troublemaker_02",
+        "computed_wave_name": "dispatch_call_for_backup_troublemaker_02",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "08d5ec1d",
+            "context_name": "dispatch_call_for_backup_troublemaker",
+            "container_hash": "d373d29a",
+            "take_number": 2,
+            "takes": 2,
+            "expected_name": "dispatch_call_for_backup_troublemaker_02",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 41,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "应对滋事对象时请求增援",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "call_for_backup_troublemaker",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_0bbb6c22",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "c2b10c2e",
+        "speech_context_name": "dispatch_update_request_backup",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_update_request_backup_01",
+        "computed_wave_name": "dispatch_update_request_backup_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "c2b10c2e",
+            "context_name": "dispatch_update_request_backup",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_update_request_backup_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 797,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "请求增援的更新汇报",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "update_request_backup",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_0c5fe96e",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "e871481d",
+        "speech_context_name": "dispatch_roadblock_set",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_roadblock_set_01",
+        "computed_wave_name": "dispatch_roadblock_set_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "e871481d",
+            "context_name": "dispatch_roadblock_set",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 2,
+            "expected_name": "dispatch_roadblock_set_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 970,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报路障已设置",
+        "message_intent": "result_report",
+        "action_phase": "reported_roadblock_set",
+        "context_base": "roadblock_set",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_0e2f728f",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "3e5b8525",
+        "speech_context_name": "dispatch_roadblock_set_ahead",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 2,
+        "stored_original_name": "dispatch_roadblock_set_ahead_02",
+        "computed_wave_name": "dispatch_roadblock_set_ahead_02",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "3e5b8525",
+            "context_name": "dispatch_roadblock_set_ahead",
+            "container_hash": "d373d29a",
+            "take_number": 2,
+            "takes": 2,
+            "expected_name": "dispatch_roadblock_set_ahead_02",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 263,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报前方路障已设置",
+        "message_intent": "result_report",
+        "action_phase": "reported_roadblock_set",
+        "context_base": "roadblock_set_ahead",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_1b07c582",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "848f8ed7",
+        "speech_context_name": "dispatch_call_for_backup_minor",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_call_for_backup_minor_01",
+        "computed_wave_name": "dispatch_call_for_backup_minor_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "848f8ed7",
+            "context_name": "dispatch_call_for_backup_minor",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_call_for_backup_minor_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 532,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "较轻事件中请求增援",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "call_for_backup_minor",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_1ceaff06",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "218eba6e",
+        "speech_context_name": "dispatch_roadblock_set_highway_ramp",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_roadblock_set_highway_ramp_01",
+        "computed_wave_name": "dispatch_roadblock_set_highway_ramp_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "218eba6e",
+            "context_name": "dispatch_roadblock_set_highway_ramp",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_roadblock_set_highway_ramp_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 150,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报公路匝道路障已设置",
+        "message_intent": "result_report",
+        "action_phase": "reported_roadblock_set",
+        "context_base": "roadblock_set_highway_ramp",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_669422000_0a80650f",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "665d5cdc",
+        "speech_context_name": "dispatch_roadblock_set_exit",
+        "voice_hashes": [
+          "267fe31d"
+        ],
+        "container_hashes": [
+          "4cd6c297"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_roadblock_set_exit_01",
+        "computed_wave_name": "dispatch_roadblock_set_exit_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "267fe31d",
+            "context_hash": "665d5cdc",
+            "context_name": "dispatch_roadblock_set_exit",
+            "container_hash": "4cd6c297",
+            "take_number": 1,
+            "takes": 2,
+            "expected_name": "dispatch_roadblock_set_exit_01",
+            "group_hash": "42231ebd",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 2723842,
+                "context_record": 88,
+                "bank_reference": 812
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报出口处路障已设置",
+        "message_intent": "result_report",
+        "action_phase": "reported_roadblock_set",
+        "context_base": "roadblock_set_exit",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.player",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.player",
+      "speaker_identity_status": "named_character_unresolved"
+    }
+  ]
+}

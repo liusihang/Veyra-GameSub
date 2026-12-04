@@ -1,0 +1,176 @@
+{
+  "show": "../shows/talk-el-otro-lado-03.json",
+  "srt": "../../../outputs/电台谈话Opus/El Otro Lado_第3集.srt",
+  "wav": "../../../outputs/电台谈话Opus/El Otro Lado_第3集.opus",
+  "audio": "../../../outputs/电台谈话-电台面板成片/制作/025C-El-Otro-Lado-03/统一响度-原版.m4a",
+  "roles_json": "../../../outputs/电台谈话-电台面板成片/制作/025C-El-Otro-Lado-03/roles.json",
+  "episode_code": "EP.03",
+  "title_en": "EL OTRO LADO #03",
+  "title_zh": "彼岸 · 第 3 集",
+  "slot_segments": [
+    {
+      "start": 182.14,
+      "end": 471.12,
+      "slot": "caller",
+      "name": "ALLEN",
+      "channel_label": "LINE 1",
+      "initial": "A"
+    },
+    {
+      "start": 250.98,
+      "end": 564.88,
+      "slot": "guest2",
+      "name": "VALERIE",
+      "channel_label": "LINE 2",
+      "initial": "V"
+    },
+    {
+      "start": 471.12,
+      "end": 494.14,
+      "slot": "caller",
+      "name": "CALLER 1",
+      "channel_label": "LINE 3",
+      "initial": "C"
+    },
+    {
+      "start": 494.14,
+      "end": 562.64,
+      "slot": "caller",
+      "name": "TRENT",
+      "channel_label": "LINE 4",
+      "initial": "T"
+    },
+    {
+      "start": 562.64,
+      "end": 564.88,
+      "slot": "caller",
+      "name": "ALLEN",
+      "channel_label": "LINE 1",
+      "initial": "A"
+    },
+    {
+      "start": 724.914,
+      "end": 978.774,
+      "slot": "caller",
+      "name": "MANUEL",
+      "channel_label": "LINE 5",
+      "initial": "M"
+    },
+    {
+      "start": 863.434,
+      "end": 978.774,
+      "slot": "guest2",
+      "name": "DANIELA",
+      "channel_label": "LINE 6",
+      "initial": "D"
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "title": "跨入彼岸：玄谜登场"
+    },
+    {
+      "start": 77.02,
+      "title": "星界基因与父亲的指认"
+    },
+    {
+      "start": 152.1,
+      "title": "艾伦来电：亲子疑云"
+    },
+    {
+      "start": 250.98,
+      "title": "瓦莱丽加入：字母谜团"
+    },
+    {
+      "start": 363.9,
+      "title": "狂战士与热线求助"
+    },
+    {
+      "start": 474.14,
+      "title": "听众接力：特伦特的爱情"
+    },
+    {
+      "start": 591.074,
+      "title": "童年往事与灵界指引"
+    },
+    {
+      "start": 702.194,
+      "title": "曼努埃尔：新婚疑虑"
+    },
+    {
+      "start": 863.434,
+      "title": "丹妮埃拉：今生与前世"
+    },
+    {
+      "start": 1023.007,
+      "title": "星辰寄语与告别"
+    }
+  ],
+  "notes": [
+    {
+      "start": 70.7,
+      "end": 77,
+      "title": "画眉座",
+      "text": "已停用的历史星座，并非现行八十八星座之一。"
+    },
+    {
+      "start": 262.3,
+      "end": 269.9,
+      "title": "艾伦抚养费",
+      "text": "艾伦把孩子的抚养费，抢话改成了给自己的抚养费。"
+    },
+    {
+      "start": 478.9,
+      "end": 486.7,
+      "title": "北蝇座",
+      "text": "同属历史星座；主持人用星象术语包装亲子推理。"
+    },
+    {
+      "start": 825.9,
+      "end": 834,
+      "title": "蜡占卜 · ceromancia",
+      "text": "通过烛火或蜡形解读征兆，主持人借此追查前世。"
+    },
+    {
+      "start": 958.6,
+      "end": 967,
+      "title": "重新守贞",
+      "text": "丹妮埃拉说的是今生重新守贞，并非前世转生。"
+    },
+    {
+      "start": 974.7,
+      "end": 982,
+      "title": "顶尻娱乐",
+      "text": "游戏内虚构品牌；结尾把通灵调查转成了品牌口播。"
+    }
+  ],
+  "preview_timestamps": [
+    12,
+    73,
+    265,
+    482,
+    779,
+    828,
+    945,
+    961,
+    1029,
+    1121
+  ],
+  "clip_segments": [
+    [
+      262,
+      274
+    ],
+    [
+      933,
+      945
+    ]
+  ],
+  "clip_frame_timestamps": [
+    265,
+    270,
+    938,
+    942
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "show": "../shows/final-act-01.json",
+  "srt": "../../../outputs/Final-Act-电台面板成片/制作/006/渲染副本-syncfix.srt",
+  "wav": "../../../outputs/播客WAV/Final Act_I Was In a Titty Bar.wav",
+  "audio": "../../../outputs/Final-Act-电台面板成片/制作/006/统一响度.m4a",
+  "roles_json": "../../../outputs/Final-Act-电台面板成片/制作/006/roles-syncfix.json",
+  "episode_code": "EP.01",
+  "title_en": "I Was In a Titty Bar",
+  "title_zh": "我在酒吧看咪咪呢",
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "旧闻里的双尸案"
+    },
+    {
+      "start": 129.56,
+      "title": "里根转行做播客"
+    },
+    {
+      "start": 187.77,
+      "title": "蘑菇巧克力与报警录音"
+    },
+    {
+      "start": 303.36,
+      "title": "邻居的生日，自己的案发现场"
+    },
+    {
+      "start": 420.42,
+      "title": "找出旧报道，替遇害者发声"
+    },
+    {
+      "start": 556.86,
+      "title": "追查韦德与里根的接发门"
+    },
+    {
+      "start": 690.96,
+      "title": "我在酒吧看咪咪呢"
+    },
+    {
+      "start": 702.25,
+      "title": "下一个嫌疑人？"
+    },
+    {
+      "start": 756.7,
+      "title": "下集预告与黑龙广告"
+    }
+  ],
+  "notes": [
+    {
+      "start": 182.35,
+      "end": 187.72,
+      "title": "播客妓女 · Podstitute",
+      "text": "把 podcast 和 prostitute 拼成一词，拿自己的转行开涮。"
+    },
+    {
+      "start": 321.92,
+      "end": 328.72,
+      "title": "十五岁成人礼",
+      "text": "拉美传统的十五岁庆典，标志着女孩迈向成年。"
+    },
+    {
+      "start": 357.53,
+      "end": 365.37,
+      "title": "零售顾问与皮包技师",
+      "text": "会被太阳晒化的名牌包，让人听出她卖的是假货。"
+    },
+    {
+      "start": 669.5,
+      "end": 676.46,
+      "title": "接发门 · Hair Extension-gate",
+      "text": "「-gate」是丑闻后缀。她挪用善款做接发，还自称被冤。"
+    }
+  ],
+  "preview_timestamps": [
+    41.0,
+    47.5,
+    50.5,
+    53.2,
+    97.8,
+    183.9,
+    672.0,
+    693.8,
+    794.7
+  ],
+  "clip_segments": [
+    [
+      666.0,
+      680.0
+    ],
+    [
+      690.0,
+      702.0
+    ]
+  ],
+  "clip_frame_timestamps": [
+    672.0,
+    693.8,
+    695.6
+  ]
+}

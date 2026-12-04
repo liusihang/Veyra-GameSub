@@ -1,0 +1,30 @@
+{
+  "show": "../shows/final-act-02.json",
+  "srt": "../../../dist/GameSub-bilingual-subtitles-2026-12-01/01-播客/007 - Final Act · Juggling with Dog Turds/audio_1d49f2000_00000000_1c64f651.srt",
+  "wav": "../../../outputs/播客WAV/Final Act_Juggling with Dog Turds.wav",
+  "audio": "../../../outputs/Final-Act-电台面板成片/制作/007/统一响度.m4a",
+  "roles_json": "../../../outputs/Final-Act-电台面板成片/制作/007/roles.json",
+  "episode_code": "EP.02",
+  "title_en": "Juggling with Dog Turds",
+  "title_zh": "狗屎杂耍",
+  "chapters": [
+    {"start": 0.000, "title": "开场：里根转行做播客"},
+    {"start": 60.580, "title": "重翻旧案，地板缝里的钥匙"},
+    {"start": 126.660, "title": "深夜地铁站与十四号储物柜"},
+    {"start": 248.260, "title": "三人合照引向博林布鲁克"},
+    {"start": 305.360, "title": "探视韦德：飞袋与狗屎杂耍"},
+    {"start": 400.860, "title": "照片上的死党、麦克和富兰克林"},
+    {"start": 468.610, "title": "谁付了账？谁动了手？"},
+    {"start": 531.280, "title": "韦德要尿尿，里根继续猜"},
+    {"start": 616.540, "title": "黑龙广告：喝完再开叉车"}
+  ],
+  "notes": [
+    {"start": 262.940, "end": 268.740, "title": "Bars · 从酒吧到铁窗", "text": "bar 是酒吧，behind bars 是坐牢。里根顺势把韦德的法庭原话接到监狱探访。"},
+    {"start": 285.760, "end": 291.240, "title": "入此门者，放弃一切希望", "text": "借用但丁《地狱篇》的地狱门铭文，下一句突然变成监狱安检提示。"},
+    {"start": 439.740, "end": 444.740, "title": "Entre-manures · 企屎家", "text": "韦德把 entrepreneurs（企业家）说成带 manure（粪肥）的词，字幕译作「企粪家」。"},
+    {"start": 538.680, "end": 551.000, "title": "Pee-pee · 两个 P？", "text": "pee-pee 是孩子说的「尿尿」。里根把两个音节当成字母 P，硬猜出一串监狱暗语。"}
+  ],
+  "preview_timestamps": [7.00, 51.00, 264.40, 289.30, 296.30, 338.00, 342.00, 441.20, 545.50, 650.00],
+  "clip_segments": [[282.0, 313.0], [436.0, 447.0]],
+  "clip_frame_timestamps": [289.30, 296.30, 306.30, 308.10, 441.20]
+}

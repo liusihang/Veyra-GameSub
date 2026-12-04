@@ -1,0 +1,92 @@
+{
+  "show": "../shows/safe-trap-023.json",
+  "srt": "../../../dist/GameSub-bilingual-subtitles-2026-12-01/01-播客/018 - The Safe Trap · Episode #023 - Too Late Now/audio_1dc684000_00000000_03cf90dc.srt",
+  "wav": "../../../outputs/播客WAV/The Safe Trap_Episode #023 - Too Late Now.wav",
+  "audio": "../../../outputs/The-Safe-Trap-电台面板成片/制作/023/统一响度.m4a",
+  "roles_json": "../../../outputs/The-Safe-Trap-电台面板成片/制作/023/roles.json",
+  "episode_code": "EP.023",
+  "title_en": "TOO LATE NOW",
+  "title_zh": "为时已晚",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "为时已晚"
+    },
+    {
+      "start": 57.35,
+      "title": "末日不是哑炮"
+    },
+    {
+      "start": 133.65,
+      "title": "人走了，床位空了"
+    },
+    {
+      "start": 237.38,
+      "title": "地堡头号规矩"
+    },
+    {
+      "start": 313.73,
+      "title": "末日后由我说了算"
+    },
+    {
+      "start": 432.44,
+      "title": "地堡来电"
+    },
+    {
+      "start": 529.89,
+      "title": "倒一杯淘金者"
+    },
+    {
+      "start": 575.38,
+      "title": "那趟取消的巡演"
+    },
+    {
+      "start": 689.73,
+      "title": "别把生活扔了"
+    }
+  ],
+  "notes": [
+    {
+      "start": 72.91,
+      "end": 79.07,
+      "title": "新版千年虫",
+      "text": "听众把他的末日倒计时比作千年虫，笑他喊了半天也没出事。"
+    },
+    {
+      "start": 191.16,
+      "end": 205.64,
+      "title": "末日也要享受",
+      "text": "刚放话一个人就够了，弗雷迪转头就招寿司师傅和按摩师。"
+    },
+    {
+      "start": 458.14,
+      "end": 463.02,
+      "title": "规矩是自己定的",
+      "text": "地堡第一条规矩是不准进出，弗雷迪自己却说要出门揍人再回来。"
+    },
+    {
+      "start": 529.89,
+      "end": 535.87,
+      "title": "淘金者 · Cazafortunas",
+      "text": "闹到最后，弗雷迪手边还有一瓶淘金者，索性继续喝。"
+    },
+    {
+      "start": 575.38,
+      "end": 585.06,
+      "title": "以前的排场",
+      "text": "美金多姿给他暖场，VYB夜店还有他的私人卡座。"
+    }
+  ],
+  "preview_timestamps": [
+    10.7,
+    34.8,
+    76.5,
+    195.3,
+    438.5,
+    459.4,
+    531.0,
+    579.7,
+    715.1,
+    717.25
+  ]
+}

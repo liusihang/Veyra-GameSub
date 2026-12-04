@@ -1,0 +1,29 @@
+{
+  "show": "../shows/fmm-06.json",
+  "srt": "../../../outputs/Fuck-Marry-Murder-电台面板成片/制作/015/电台分人标记.srt",
+  "wav": "../../../outputs/播客WAV/Fuck, Marry, Murder_Crime Couples.wav",
+  "audio": "../../../outputs/Fuck-Marry-Murder-电台面板成片/制作/015/统一响度.m4a",
+  "roles_json": "../../../outputs/Fuck-Marry-Murder-电台面板成片/制作/015/roles.json",
+  "episode_code": "EP.06",
+  "title_en": "CRIME COUPLES",
+  "title_zh": "犯罪夫妻",
+  "chapters": [
+    {"start": 0, "title": "片头"},
+    {"start": 18.76, "title": "新闻里的在逃情侣"},
+    {"start": 93.56, "title": "犯罪界的明星情侣：玛莎与莱尔"},
+    {"start": 153.74, "title": "冰上之恋与火车邂逅"},
+    {"start": 205.78, "title": "一场失衡的开放关系"},
+    {"start": 276.8, "title": "嫉妒、命案与终身监禁"},
+    {"start": 430.56, "title": "赞助广告与犯罪情侣三选一"},
+    {"start": 526.02, "title": "听众来信"},
+    {"start": 599.98, "title": "警方征集线索与节目告别"}
+  ],
+  "notes": [
+    {"start": 61.08, "end": 68.08, "title": "临时哼唱", "text": "这一句化用布兰妮·斯皮尔斯的《Criminal》，呼应新闻里的在逃情侣。"},
+    {"start": 174.14, "end": 180.62, "title": "闪粉小蒂蒂", "text": "Glitteris 把闪粉和阴蒂拼成一词，接的是特调里的亮粉。"},
+    {"start": 270.44, "end": 276.8, "title": "豆泥骚逼", "text": "Hussy 原指骚货，主持人现场把它拆成鹰嘴豆泥和骚逼。"},
+    {"start": 432.92, "end": 441.6, "title": "Joy System", "text": "Unite 是广告里的品牌，Joy System 是产品名。笑点在把手柄按键当成亲密开关。"},
+    {"start": 504.96, "end": 513.36, "title": "深喉狂吸 10000", "text": "9000 是前几集提过的产品。主持人顺势夸口，把自己喊成 10000。"}
+  ],
+  "preview_timestamps": [1.5, 35.2, 62.2, 175.35, 271.6, 290.2, 332.6, 435.5, 473.95, 507.1, 626.5]
+}

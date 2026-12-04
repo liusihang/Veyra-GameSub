@@ -1,0 +1,112 @@
+{
+  "show": "../shows/fmm-01-censored.json",
+  "srt": "../../../outputs/Fuck-Marry-Murder-电台面板成片/制作/010/censored/渲染副本-审查版.srt",
+  "wav": "../../../outputs/播客WAV/Fuck, Marry, Murder_Eddie Low.wav",
+  "audio": "../../../outputs/Fuck-Marry-Murder-电台面板成片/制作/010/censored/统一响度-审查版.m4a",
+  "roles_json": "../../../outputs/Fuck-Marry-Murder-电台面板成片/制作/010/roles.json",
+  "episode_code": "EP.01",
+  "title_en": "EDDIE LOW",
+  "title_zh": "艾迪·洛",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "片头"
+    },
+    {
+      "start": 18.04,
+      "title": "安珀和希耶娜开场"
+    },
+    {
+      "start": 52.62,
+      "title": "自由市的无名杀手"
+    },
+    {
+      "start": 105.54,
+      "title": "MyRoom 主页与本期特调"
+    },
+    {
+      "start": 188.6,
+      "title": "艾迪与母亲"
+    },
+    {
+      "start": 245.84,
+      "title": "前警探乔恩登场"
+    },
+    {
+      "start": 350.06,
+      "title": "受害者照片与荒唐的时尚点评"
+    },
+    {
+      "start": 441.18,
+      "title": "来一局*、婚、杀"
+    },
+    {
+      "start": 573.52,
+      "title": "粉丝来信与结尾推理"
+    }
+  ],
+  "notes": [
+    {
+      "start": 21.32,
+      "end": 27.5,
+      "title": "罗密欧，你与何方？",
+      "text": "希耶娜想引用《罗密欧与朱丽叶》，却把 Where 说成了 With。"
+    },
+    {
+      "start": 105.54,
+      "end": 112.7,
+      "title": "MyRoom",
+      "text": "游戏内社交网站。Eddie Low Filth Slayer 是艾迪的主页标题。"
+    },
+    {
+      "start": 140.5,
+      "end": 146.9,
+      "title": "okurr",
+      "text": "带夸张卷舌音的认同感叹。希耶娜先说，安珀紧接着复读。"
+    },
+    {
+      "start": 149.22,
+      "end": 156.2,
+      "title": "body count",
+      "text": "既指杀了多少人，也指有过多少性伴侣。希耶娜把两种数字拿来比。"
+    },
+    {
+      "start": 194.36,
+      "end": 202.65,
+      "title": "Oedipussy · 恋母*",
+      "text": "安珀把 Oedipal（恋母的）念成「流行病」「表皮」，最后自造「恋母*」。"
+    },
+    {
+      "start": 540.92,
+      "end": 547.8,
+      "title": "乔恩还是警探吗？",
+      "text": "乔恩自称执法人员；主持人用「胶水男」接回他前面自述的失业和成瘾问题。"
+    }
+  ],
+  "preview_timestamps": [
+    1.5,
+    107.0,
+    141.3,
+    142.9,
+    150.5,
+    198.8,
+    258.7,
+    455.5,
+    655.5
+  ],
+  "clip_segments": [
+    [
+      136.0,
+      147.0
+    ],
+    [
+      148.0,
+      158.0
+    ]
+  ],
+  "clip_frame_timestamps": [
+    141.3,
+    142.9,
+    150.5
+  ]
+}

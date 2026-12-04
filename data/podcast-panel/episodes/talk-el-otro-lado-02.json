@@ -1,0 +1,185 @@
+{
+  "show": "../shows/talk-el-otro-lado-02.json",
+  "srt": "../../../outputs/电台谈话Opus/El Otro Lado_第2集.srt",
+  "wav": "../../../outputs/电台谈话Opus/El Otro Lado_第2集.opus",
+  "audio": "../../../outputs/电台谈话-电台面板成片/制作/025B-El-Otro-Lado-02/统一响度-原版.m4a",
+  "roles_json": "../../../outputs/电台谈话-电台面板成片/制作/025B-El-Otro-Lado-02/roles.json",
+  "episode_code": "EP.02",
+  "title_en": "EL OTRO LADO #02",
+  "title_zh": "彼岸 · 第 2 集",
+  "slot_segments": [
+    {
+      "start": 0,
+      "end": 54.46,
+      "slot": "caller",
+      "name": "DEBT CALL",
+      "channel_label": "LINE 1",
+      "initial": "D"
+    },
+    {
+      "start": 229.3,
+      "end": 386.56,
+      "slot": "caller",
+      "name": "CARLOS",
+      "channel_label": "LINE 2",
+      "initial": "C"
+    },
+    {
+      "start": 482.174,
+      "end": 696.8,
+      "slot": "caller",
+      "name": "VERONICA",
+      "channel_label": "LINE 3",
+      "initial": "V"
+    },
+    {
+      "start": 772.197,
+      "end": 890.407,
+      "slot": "caller",
+      "name": "PEDRO",
+      "channel_label": "LINE 4",
+      "initial": "P"
+    },
+    {
+      "start": 926.527,
+      "end": 1038.247,
+      "slot": "caller",
+      "name": "HECTOR",
+      "channel_label": "LINE 5",
+      "initial": "H"
+    },
+    {
+      "start": 1038.247,
+      "end": 1046.527,
+      "slot": "caller",
+      "name": "CALLER 6",
+      "channel_label": "LINE 6",
+      "initial": "6"
+    },
+    {
+      "start": 1046.527,
+      "end": 1060.967,
+      "slot": "caller",
+      "name": "CALLER 7",
+      "channel_label": "LINE 7",
+      "initial": "7"
+    },
+    {
+      "start": 1060.967,
+      "end": 1096.467,
+      "slot": "caller",
+      "name": "CALLER 8",
+      "channel_label": "LINE 8",
+      "initial": "8"
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "title": "通话中切入：债务占卜"
+    },
+    {
+      "start": 62,
+      "title": "卸妆电台与彼岸台呼"
+    },
+    {
+      "start": 87.38,
+      "title": "玄谜自述：星象与背叛"
+    },
+    {
+      "start": 203.5,
+      "title": "卡洛斯：阴间里的感情疑云"
+    },
+    {
+      "start": 392,
+      "title": "放下过去与灵性离婚"
+    },
+    {
+      "start": 454.134,
+      "title": "维罗妮卡：赌运与未来"
+    },
+    {
+      "start": 699.454,
+      "title": "演播室约会抽奖"
+    },
+    {
+      "start": 738.997,
+      "title": "佩德罗：港口事故与幽灵"
+    },
+    {
+      "start": 926.527,
+      "title": "赫克托：前妻与诅咒"
+    },
+    {
+      "start": 1034.847,
+      "title": "开放热线与今日告别"
+    }
+  ],
+  "notes": [
+    {
+      "start": 3,
+      "end": 11,
+      "title": "录音从通话中开始",
+      "text": "本段原音自然从债务来电中途切入。"
+    },
+    {
+      "start": 232.5,
+      "end": 240,
+      "title": "¿Qué bolá, asere?",
+      "text": "古巴西语的口头招呼，近似「哥们，最近咋样」。"
+    },
+    {
+      "start": 324.88,
+      "end": 331.88,
+      "title": "暗黑渡鸦 · Dark Raven",
+      "text": "这是节目里抽出的牌名，并非通行塔罗牌名。"
+    },
+    {
+      "start": 514.994,
+      "end": 522.174,
+      "title": "Mami / Papi",
+      "text": "这里是调情爱称；随语境译作宝贝或帅哥。"
+    },
+    {
+      "start": 787.2,
+      "end": 798,
+      "title": "哈姆雷特与罪恶城港",
+      "text": "佩德罗住在哈姆雷特，工作地点则是罪恶城港。"
+    },
+    {
+      "start": 916.287,
+      "end": 924.807,
+      "title": "巨视界 · Megamundo",
+      "text": "玄谜借电视特别节目，继续调侃前妻索菲亚。"
+    }
+  ],
+  "preview_timestamps": [
+    5,
+    31.7,
+    234,
+    325.7,
+    518,
+    558,
+    620.5,
+    790,
+    947.8,
+    1039.8,
+    1139
+  ],
+  "clip_segments": [
+    [
+      552,
+      563
+    ],
+    [
+      615,
+      626
+    ]
+  ],
+  "clip_frame_timestamps": [
+    557,
+    560,
+    619,
+    622
+  ]
+}

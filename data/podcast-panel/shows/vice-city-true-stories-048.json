@@ -1,0 +1,42 @@
+{
+  "name_en": "VICE CITY TRUE STORIES",
+  "name_zh": "罪恶城真实故事",
+  "radio_subtitle": "GTA VI · VICE CITY RADIO",
+  "header_meta": false,
+  "show_artwork": "../artwork/vcts-047.webp",
+  "fonts": {
+    "display": ["Avenir Next Condensed:style=Heavy", "Avenir Next Condensed:style=Bold"],
+    "zh": {"file": "../fonts/NotoSansCJKsc-Bold.otf"},
+    "body": {"file": "../fonts/NotoSansCJKsc-Regular.otf"},
+    "en": "Helvetica Neue:style=Medium",
+    "symbol": "Apple Symbols"
+  },
+  "backdrop": {
+    "image": "../backdrops/vcts-048-grassrivers.webp",
+    "blur_sigma": 4.5,
+    "image_opacity": 0.44,
+    "veil_opacity": 0.20,
+    "vignette": 0.61
+  },
+  "palette": {
+    "background_start": "#231129",
+    "background_gradient": [[0, "#231129"], [0.58, "#120B1C"], [1, "#0B0D18"]],
+    "grain_peak_to_peak": 0.02,
+    "header_halo": {"color": "#FF4A8E", "opacity": 0.09, "height": 220},
+    "sunset_coral": "#FF8A5B",
+    "sunset_band_height": 8,
+    "sunset_gradient": [[0, "#FF3B8A"], [0.35, "#FF5E8A"], [0.68, "#FF8A5B"], [1, "#FFD479"]],
+    "headline_gradient": [[0, "#FFE09A"], [0.5, "#FF8B73"], [1, "#FF3B8A"]],
+    "board": "#1F1329", "idle_strip": "#362145", "ruler": "rgba(255, 206, 176, 61)",
+    "ivory": "#FFF6F4", "muted": "#CFC2D4", "note_text": "#EFE8EC",
+    "theme": "#38D9CC", "note_stamp": "#123438",
+    "note_rail_gradient": [[0, "theme"], [1, "speaker_1"]],
+    "speaker_1": "#F7BE59", "speaker_1_slot": "#332512",
+    "speaker_2": "#FF4F93", "speaker_2_slot": "#3A152A", "speaker_3": "#38D9CC"
+  },
+  "speakers": [
+    {"id": "narrator", "name": "NARRATOR", "channel_label": "NARRATOR", "initial": "N", "color": "speaker_1", "slot_color": "speaker_1_slot", "portrait": null},
+    {"id": "interview", "name": "INTERVIEW", "channel_label": "ARCHIVE", "initial": "T", "color": "speaker_2", "slot_color": "speaker_2_slot", "portrait": null}
+  ],
+  "labels": {"theme": "THEME · 片头主题曲", "neutral": "档案原声", "tail": "OUTRO · 片尾音乐"}
+}

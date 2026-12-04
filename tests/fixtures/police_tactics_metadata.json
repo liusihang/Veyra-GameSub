@@ -1,0 +1,1574 @@
+{
+  "records": [
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_009ceac9",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "e4a80816",
+        "speech_context_name": "dispatch_request_shoot_suspect_vehicle_tires",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_request_shoot_suspect_vehicle_tires_01",
+        "computed_wave_name": "dispatch_request_shoot_suspect_vehicle_tires_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "e4a80816",
+            "context_name": "dispatch_request_shoot_suspect_vehicle_tires",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_request_shoot_suspect_vehicle_tires_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 955,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "请求射击嫌疑车辆轮胎",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "request_shoot_suspect_vehicle_tires",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_01e4e227",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "e1bcd2f0",
+        "speech_context_name": "dispatch_request_pit_suspect_vehicle",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_request_pit_suspect_vehicle_01",
+        "computed_wave_name": "dispatch_request_pit_suspect_vehicle_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "e1bcd2f0",
+            "context_name": "dispatch_request_pit_suspect_vehicle",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 2,
+            "expected_name": "dispatch_request_pit_suspect_vehicle_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 939,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "请求对嫌疑车辆实施PIT机动",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "request_pit_suspect_vehicle",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_02d7b88d",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "f9672221",
+        "speech_context_name": "dispatch_attempting_pit_suspect_vehicle",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 2,
+        "stored_original_name": "dispatch_attempting_pit_suspect_vehicle_02",
+        "computed_wave_name": "dispatch_attempting_pit_suspect_vehicle_02",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "f9672221",
+            "context_name": "dispatch_attempting_pit_suspect_vehicle",
+            "container_hash": "d373d29a",
+            "take_number": 2,
+            "takes": 2,
+            "expected_name": "dispatch_attempting_pit_suspect_vehicle_02",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 1040,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报正在尝试对嫌疑车辆实施PIT机动",
+        "message_intent": "attempt_report",
+        "action_phase": "attempt_in_progress",
+        "context_base": "attempting_pit_suspect_vehicle",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_0347aa31",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "c0c65a3d",
+        "speech_context_name": "dispatch_attempting_shoot_vehicle_tires",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_attempting_shoot_vehicle_tires_01",
+        "computed_wave_name": "dispatch_attempting_shoot_vehicle_tires_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "c0c65a3d",
+            "context_name": "dispatch_attempting_shoot_vehicle_tires",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_attempting_shoot_vehicle_tires_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 788,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报正在尝试射击车辆轮胎",
+        "message_intent": "attempt_report",
+        "action_phase": "attempt_in_progress",
+        "context_base": "attempting_shoot_vehicle_tires",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_038a829a",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "733d9637",
+        "speech_context_name": "dispatch_attempting_ram_suspect_vehicle_again",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_attempting_ram_suspect_vehicle_again_01",
+        "computed_wave_name": "dispatch_attempting_ram_suspect_vehicle_again_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "733d9637",
+            "context_name": "dispatch_attempting_ram_suspect_vehicle_again",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_attempting_ram_suspect_vehicle_again_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 459,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报正在尝试撞击嫌疑车辆（原始变体：again）",
+        "message_intent": "attempt_report",
+        "action_phase": "attempt_in_progress",
+        "context_base": "attempting_ram_suspect_vehicle",
+        "variant_tokens": [
+          "again"
+        ],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_03aaa71d",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "63da49db",
+        "speech_context_name": "dispatch_pit_suspect_vehicle_spunout",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 2,
+        "stored_original_name": "dispatch_pit_suspect_vehicle_spunout_02",
+        "computed_wave_name": "dispatch_pit_suspect_vehicle_spunout_02",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "63da49db",
+            "context_name": "dispatch_pit_suspect_vehicle_spunout",
+            "container_hash": "d373d29a",
+            "take_number": 2,
+            "takes": 2,
+            "expected_name": "dispatch_pit_suspect_vehicle_spunout_02",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 408,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报PIT机动后嫌疑车辆甩尾失控",
+        "message_intent": "result_report",
+        "action_phase": "reported_result",
+        "context_base": "pit_suspect_vehicle_spunout",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_04320bbe",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "e5622e93",
+        "speech_context_name": "dispatch_shot_suspect_vehicle_tire_rear",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_shot_suspect_vehicle_tire_rear_01",
+        "computed_wave_name": "dispatch_shot_suspect_vehicle_tire_rear_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "e5622e93",
+            "context_name": "dispatch_shot_suspect_vehicle_tire_rear",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_shot_suspect_vehicle_tire_rear_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 958,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报已击中嫌疑车辆后轮",
+        "message_intent": "result_report",
+        "action_phase": "reported_result",
+        "context_base": "shot_suspect_vehicle_tire_rear",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_0803cca1",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "e638a9b6",
+        "speech_context_name": "dispatch_attempting_shoot_vehicle_tires_again",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_attempting_shoot_vehicle_tires_again_01",
+        "computed_wave_name": "dispatch_attempting_shoot_vehicle_tires_again_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "e638a9b6",
+            "context_name": "dispatch_attempting_shoot_vehicle_tires_again",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_attempting_shoot_vehicle_tires_again_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 964,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报正在尝试射击车辆轮胎（原始变体：again）",
+        "message_intent": "attempt_report",
+        "action_phase": "attempt_in_progress",
+        "context_base": "attempting_shoot_vehicle_tires",
+        "variant_tokens": [
+          "again"
+        ],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_0c665ab6",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "7f58c42d",
+        "speech_context_name": "dispatch_shot_suspect_vehicle_tire_front",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_shot_suspect_vehicle_tire_front_01",
+        "computed_wave_name": "dispatch_shot_suspect_vehicle_tire_front_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "7f58c42d",
+            "context_name": "dispatch_shot_suspect_vehicle_tire_front",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_shot_suspect_vehicle_tire_front_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 509,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报已击中嫌疑车辆前轮",
+        "message_intent": "result_report",
+        "action_phase": "reported_result",
+        "context_base": "shot_suspect_vehicle_tire_front",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_0d8c4b18",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "dbdfcfc8",
+        "speech_context_name": "dispatch_missed_pit_suspect_vehicle",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_missed_pit_suspect_vehicle_01",
+        "computed_wave_name": "dispatch_missed_pit_suspect_vehicle_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "dbdfcfc8",
+            "context_name": "dispatch_missed_pit_suspect_vehicle",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 2,
+            "expected_name": "dispatch_missed_pit_suspect_vehicle_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 918,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报PIT机动未成功",
+        "message_intent": "result_report",
+        "action_phase": "reported_failure",
+        "context_base": "missed_pit_suspect_vehicle",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_0e5f72cd",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "cc4456ad",
+        "speech_context_name": "dispatch_shot_suspect_vehicle_tire_another",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_shot_suspect_vehicle_tire_another_01",
+        "computed_wave_name": "dispatch_shot_suspect_vehicle_tire_another_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "cc4456ad",
+            "context_name": "dispatch_shot_suspect_vehicle_tire_another",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_shot_suspect_vehicle_tire_another_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 851,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报又击中嫌疑车辆一个轮胎",
+        "message_intent": "result_report",
+        "action_phase": "reported_result",
+        "context_base": "shot_suspect_vehicle_tire_another",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_0f13eb17",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "e0df6269",
+        "speech_context_name": "dispatch_shot_suspect_vehicle_tire",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_shot_suspect_vehicle_tire_01",
+        "computed_wave_name": "dispatch_shot_suspect_vehicle_tire_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "e0df6269",
+            "context_name": "dispatch_shot_suspect_vehicle_tire",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_shot_suspect_vehicle_tire_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 936,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报已击中嫌疑车辆轮胎",
+        "message_intent": "result_report",
+        "action_phase": "reported_result",
+        "context_base": "shot_suspect_vehicle_tire",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_0fbc6a2d",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "68576194",
+        "speech_context_name": "dispatch_request_ram_suspect_vehicle",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_request_ram_suspect_vehicle_01",
+        "computed_wave_name": "dispatch_request_ram_suspect_vehicle_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "68576194",
+            "context_name": "dispatch_request_ram_suspect_vehicle",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_request_ram_suspect_vehicle_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 420,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "请求撞击嫌疑车辆",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "request_ram_suspect_vehicle",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_11f9ee01",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "876018e0",
+        "speech_context_name": "dispatch_attempting_pit_suspect_vehicle_again",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_attempting_pit_suspect_vehicle_again_01",
+        "computed_wave_name": "dispatch_attempting_pit_suspect_vehicle_again_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "876018e0",
+            "context_name": "dispatch_attempting_pit_suspect_vehicle_again",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 2,
+            "expected_name": "dispatch_attempting_pit_suspect_vehicle_again_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 539,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报正在尝试对嫌疑车辆实施PIT机动（原始变体：again）",
+        "message_intent": "attempt_report",
+        "action_phase": "attempt_in_progress",
+        "context_base": "attempting_pit_suspect_vehicle",
+        "variant_tokens": [
+          "again"
+        ],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_1614a665",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "c1a188b9",
+        "speech_context_name": "dispatch_attempting_box_in_suspect_vehicle",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_attempting_box_in_suspect_vehicle_01",
+        "computed_wave_name": "dispatch_attempting_box_in_suspect_vehicle_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "c1a188b9",
+            "context_name": "dispatch_attempting_box_in_suspect_vehicle",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_attempting_box_in_suspect_vehicle_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 792,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报正在尝试夹堵嫌疑车辆",
+        "message_intent": "attempt_report",
+        "action_phase": "attempt_in_progress",
+        "context_base": "attempting_box_in_suspect_vehicle",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_19a07c04",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "9f12f0b1",
+        "speech_context_name": "dispatch_rammed_suspect_vehicle_overturned",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_rammed_suspect_vehicle_overturned_01",
+        "computed_wave_name": "dispatch_rammed_suspect_vehicle_overturned_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "9f12f0b1",
+            "context_name": "dispatch_rammed_suspect_vehicle_overturned",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_rammed_suspect_vehicle_overturned_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 637,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报撞击后嫌疑车辆翻覆",
+        "message_intent": "result_report",
+        "action_phase": "reported_result",
+        "context_base": "rammed_suspect_vehicle_overturned",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_1a722664",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "7bbf90e7",
+        "speech_context_name": "dispatch_rammed_suspect_vehicle_still_moving",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_rammed_suspect_vehicle_still_moving_01",
+        "computed_wave_name": "dispatch_rammed_suspect_vehicle_still_moving_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "7bbf90e7",
+            "context_name": "dispatch_rammed_suspect_vehicle_still_moving",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_rammed_suspect_vehicle_still_moving_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 494,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报撞击后嫌疑车辆仍在行驶",
+        "message_intent": "result_report",
+        "action_phase": "reported_result",
+        "context_base": "rammed_suspect_vehicle_still_moving",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_1b686dd8",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "351454a5",
+        "speech_context_name": "dispatch_rammed_suspect_vehicle_disabled",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_rammed_suspect_vehicle_disabled_01",
+        "computed_wave_name": "dispatch_rammed_suspect_vehicle_disabled_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "351454a5",
+            "context_name": "dispatch_rammed_suspect_vehicle_disabled",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_rammed_suspect_vehicle_disabled_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 221,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报撞击后嫌疑车辆失去行驶能力",
+        "message_intent": "result_report",
+        "action_phase": "reported_result",
+        "context_base": "rammed_suspect_vehicle_disabled",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_1d0b6f4b",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "546da2d6",
+        "speech_context_name": "dispatch_rammed_suspect_vehicle_damaged",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_rammed_suspect_vehicle_damaged_01",
+        "computed_wave_name": "dispatch_rammed_suspect_vehicle_damaged_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "546da2d6",
+            "context_name": "dispatch_rammed_suspect_vehicle_damaged",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_rammed_suspect_vehicle_damaged_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 338,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报撞击后嫌疑车辆受损",
+        "message_intent": "result_report",
+        "action_phase": "reported_result",
+        "context_base": "rammed_suspect_vehicle_damaged",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_1dde3047",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "3d28592e",
+        "speech_context_name": "dispatch_attempting_ram_suspect_vehicle",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_attempting_ram_suspect_vehicle_01",
+        "computed_wave_name": "dispatch_attempting_ram_suspect_vehicle_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "3d28592e",
+            "context_name": "dispatch_attempting_ram_suspect_vehicle",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_attempting_ram_suspect_vehicle_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 259,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报正在尝试撞击嫌疑车辆",
+        "message_intent": "attempt_report",
+        "action_phase": "attempt_in_progress",
+        "context_base": "attempting_ram_suspect_vehicle",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_1dfcc12c",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "f8b453df",
+        "speech_context_name": "dispatch_attempting_box_in_suspect_vehicle_again",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_attempting_box_in_suspect_vehicle_again_01",
+        "computed_wave_name": "dispatch_attempting_box_in_suspect_vehicle_again_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "f8b453df",
+            "context_name": "dispatch_attempting_box_in_suspect_vehicle_again",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_attempting_box_in_suspect_vehicle_again_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 1036,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报正在尝试夹堵嫌疑车辆（原始变体：again）",
+        "message_intent": "attempt_report",
+        "action_phase": "attempt_in_progress",
+        "context_base": "attempting_box_in_suspect_vehicle",
+        "variant_tokens": [
+          "again"
+        ],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_1e6c8d4e",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "19d1384b",
+        "speech_context_name": "dispatch_missed_ram_suspect_vehicle",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_missed_ram_suspect_vehicle_01",
+        "computed_wave_name": "dispatch_missed_ram_suspect_vehicle_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "19d1384b",
+            "context_name": "dispatch_missed_ram_suspect_vehicle",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_missed_ram_suspect_vehicle_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 116,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报撞击嫌疑车辆未成功",
+        "message_intent": "result_report",
+        "action_phase": "reported_failure",
+        "context_base": "missed_ram_suspect_vehicle",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_669422000_0025fa31",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "90b435e6",
+        "speech_context_name": "dispatch_missed_ram_suspect_vehicle_again",
+        "voice_hashes": [
+          "267fe31d"
+        ],
+        "container_hashes": [
+          "4cd6c297"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_missed_ram_suspect_vehicle_again_01",
+        "computed_wave_name": "dispatch_missed_ram_suspect_vehicle_again_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "267fe31d",
+            "context_hash": "90b435e6",
+            "context_name": "dispatch_missed_ram_suspect_vehicle_again",
+            "container_hash": "4cd6c297",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_missed_ram_suspect_vehicle_again_01",
+            "group_hash": "42231ebd",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 2723842,
+                "context_record": 120,
+                "bank_reference": 812
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报撞击嫌疑车辆未成功（原始变体：again）",
+        "message_intent": "result_report",
+        "action_phase": "reported_failure",
+        "context_base": "missed_ram_suspect_vehicle",
+        "variant_tokens": [
+          "again"
+        ],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.player",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.player",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_669422000_162913ca",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "e899eaf1",
+        "speech_context_name": "dispatch_attempting_ram_suspect_vehicle_head_on",
+        "voice_hashes": [
+          "267fe31d"
+        ],
+        "container_hashes": [
+          "4cd6c297"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_attempting_ram_suspect_vehicle_head_on_01",
+        "computed_wave_name": "dispatch_attempting_ram_suspect_vehicle_head_on_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "267fe31d",
+            "context_hash": "e899eaf1",
+            "context_name": "dispatch_attempting_ram_suspect_vehicle_head_on",
+            "container_hash": "4cd6c297",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_attempting_ram_suspect_vehicle_head_on_01",
+            "group_hash": "42231ebd",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 2723842,
+                "context_record": 192,
+                "bank_reference": 812
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报正在尝试迎面撞击嫌疑车辆",
+        "message_intent": "attempt_report",
+        "action_phase": "attempt_in_progress",
+        "context_base": "attempting_ram_suspect_vehicle_head_on",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.player",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.player",
+      "speaker_identity_status": "named_character_unresolved"
+    }
+  ]
+}

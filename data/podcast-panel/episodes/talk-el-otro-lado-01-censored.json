@@ -1,0 +1,184 @@
+{
+  "show": "../shows/talk-el-otro-lado-01.json",
+  "srt": "../../../outputs/电台谈话-电台面板成片/制作/025A-El-Otro-Lado-01/渲染副本-审查版.srt",
+  "wav": "../../../outputs/电台谈话Opus/El Otro Lado_第1集.opus",
+  "audio": "../../../outputs/电台谈话-电台面板成片/制作/025A-El-Otro-Lado-01/统一响度-审查版.m4a",
+  "roles_json": "../../../outputs/电台谈话-电台面板成片/制作/025A-El-Otro-Lado-01/roles.json",
+  "episode_code": "EP.01",
+  "title_en": "EL OTRO LADO #01",
+  "title_zh": "彼岸 · 第 1 集",
+  "slot_segments": [
+    {
+      "start": 193.32,
+      "end": 537.96,
+      "slot": "caller",
+      "name": "LENORE",
+      "channel_label": "LINE 1",
+      "initial": "L"
+    },
+    {
+      "start": 193.32,
+      "end": 589.78,
+      "slot": "guest2",
+      "name": "BILLY",
+      "channel_label": "LINE 1",
+      "initial": "B"
+    },
+    {
+      "start": 537.96,
+      "end": 551.88,
+      "slot": "caller",
+      "name": "CALLER 2",
+      "channel_label": "LINE 2",
+      "initial": "2"
+    },
+    {
+      "start": 551.88,
+      "end": 576.34,
+      "slot": "caller",
+      "name": "CALLER 3",
+      "channel_label": "LINE 3",
+      "initial": "3"
+    },
+    {
+      "start": 576.34,
+      "end": 589.78,
+      "slot": "caller",
+      "name": "LENORE",
+      "channel_label": "LINE 1",
+      "initial": "L"
+    },
+    {
+      "start": 633.354,
+      "end": 701.554,
+      "slot": "caller",
+      "name": "OFF. WITT",
+      "channel_label": "LINE 4",
+      "initial": "W"
+    },
+    {
+      "start": 708.874,
+      "end": 753.714,
+      "slot": "caller",
+      "name": "FACE RIPPER",
+      "channel_label": "LINE 5",
+      "initial": "F"
+    },
+    {
+      "start": 805.807,
+      "end": 894.707,
+      "slot": "caller",
+      "name": "NICOLAS",
+      "channel_label": "LINE 6",
+      "initial": "N"
+    },
+    {
+      "start": 894.707,
+      "end": 916.307,
+      "slot": "caller",
+      "name": "CALLER 7",
+      "channel_label": "LINE 7",
+      "initial": "7"
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "title": "开场：敞开心眼，步入彼岸"
+    },
+    {
+      "start": 72.8,
+      "title": "恩里克的爱情与信任"
+    },
+    {
+      "start": 193.32,
+      "title": "莱诺尔与比利：未来谁会出轨"
+    },
+    {
+      "start": 302.36,
+      "title": "灵界连线与鼓励仪式"
+    },
+    {
+      "start": 390.56,
+      "title": "赞助：大条牌天使O圈麦片"
+    },
+    {
+      "start": 422.39,
+      "title": "幻象揭晓与搜索记录"
+    },
+    {
+      "start": 532.2,
+      "title": "听众投票与灵气补给"
+    },
+    {
+      "start": 604.514,
+      "title": "威特警官：七车事故占卜"
+    },
+    {
+      "start": 708.874,
+      "title": "撕脸狂魔与彗星猎人座"
+    },
+    {
+      "start": 775.287,
+      "title": "尼古拉斯与彼岸热线收尾"
+    }
+  ],
+  "notes": [
+    {
+      "start": 28.96,
+      "end": 36.12,
+      "title": "玄谜 · El Enigma",
+      "text": "恩里克的西语绰号意为「谜团」，也用于热线号码。"
+    },
+    {
+      "start": 197.16,
+      "end": 204.6,
+      "title": "莱诺尔与比利",
+      "text": "两人争论的，是尚未发生的未来出轨。"
+    },
+    {
+      "start": 399.52,
+      "end": 410.96,
+      "title": "大条牌 · 天使O圈",
+      "text": "节目内的虚构麦片赞助，将通灵口播变成早餐广告。"
+    },
+    {
+      "start": 497.66,
+      "end": 502.66,
+      "title": "改词双关",
+      "text": "原句把「失读症」改造成近音词，用搜索记录反击比利。"
+    },
+    {
+      "start": 747.274,
+      "end": 753.714,
+      "title": "彗星猎人座",
+      "text": "Custos Messium 是历史旧星座，已不在现行八十八星座中。"
+    },
+    {
+      "start": 810.927,
+      "end": 818.687,
+      "title": "尼古拉斯 · Nicolas",
+      "text": "来自「时光之沙」养老院，接下最后一轮彼岸热线。"
+    }
+  ],
+  "preview_timestamps": [
+    31,
+    200,
+    493.5,
+    500.8,
+    682,
+    750,
+    908,
+    928
+  ],
+  "clip_segments": [
+    [
+      489,
+      504
+    ]
+  ],
+  "clip_frame_timestamps": [
+    493.5,
+    500.8
+  ]
+}

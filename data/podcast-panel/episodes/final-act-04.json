@@ -1,0 +1,33 @@
+{
+  "show": "../shows/final-act-04.json",
+  "srt": "../../../dist/GameSub-bilingual-subtitles-2026-12-01/01-播客/009 - Final Act · Meltdown/audio_1d6118000_00000000_06f38b9c.srt",
+  "wav": "../../../outputs/播客WAV/Final Act_Meltdown.wav",
+  "audio": "../../../outputs/Final-Act-电台面板成片/制作/009/统一响度.m4a",
+  "roles_json": "../../../outputs/Final-Act-电台面板成片/制作/009/roles.json",
+  "episode_code": "EP.04",
+  "title_en": "Meltdown",
+  "title_zh": "崩溃危机",
+  "chapters": [
+    {"start": 0.000, "title": "婴儿美妆与神秘来电"},
+    {"start": 83.380, "title": "前情回放"},
+    {"start": 113.080, "title": "莫莉之死与麦克的下落"},
+    {"start": 159.100, "title": "又找上利博维茨警官"},
+    {"start": 240.160, "title": "戴夫·诺顿指路"},
+    {"start": 413.980, "title": "《崩溃危机》的唯一拷贝"},
+    {"start": 511.660, "title": "挂着手袋去见所罗门"},
+    {"start": 654.690, "title": "录音中断后的说法"},
+    {"start": 702.080, "title": "播客收官，电影开拍"},
+    {"start": 808.120, "title": "黑龙广告与告别"}
+  ],
+  "notes": [
+    {"start": 89.140, "end": 93.450, "title": "《美好的一天》的反转", "text": "这里回放第 3 集：J.B. 用马粪糊钻石的倒霉事反转了歌名。"},
+    {"start": 184.820, "end": 191.550, "title": "第 1 集回扣 · 皮纳塔彩罐", "text": "第 1 集吊着的「可怜动物」，原来是成人礼上孩子们敲的彩罐。"},
+    {"start": 350.140, "end": 356.380, "title": "翻开新的一页 · New leaf", "text": "原意是改过自新。里根把比喻拆开，还把 leaves 说成 leafs。"},
+    {"start": 481.200, "end": 488.600, "title": "假发片与水果杯", "text": "戴夫还在心疼假发片，露易丝已经拿水果杯管起了他的脏话。"},
+    {"start": 526.480, "end": 533.880, "title": "先问试镜，再查命案", "text": "里根最先追问的是自己为什么没拿到角色，命案倒成了顺带一问。"},
+    {"start": 749.000, "end": 755.750, "title": "匈牙利会计师 · 卡佳·潘索夫", "text": "新角色呼应先前的匈牙利电话；Pantsov 谐音 pants off。"}
+  ],
+  "preview_timestamps": [73.0, 51.5, 90.50, 94.50, 185.50, 351.0, 478.67, 479.50, 483.20, 529.70, 634.30, 635.30, 751.20, 842.20],
+  "clip_segments": [[475.0, 491.0]],
+  "clip_frame_timestamps": [478.67, 479.50, 483.20]
+}

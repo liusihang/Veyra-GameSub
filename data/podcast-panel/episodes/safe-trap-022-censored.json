@@ -1,0 +1,101 @@
+{
+  "show": "../shows/safe-trap-022.json",
+  "srt": "../../../outputs/The-Safe-Trap-电台面板成片/制作/022/censored/渲染副本-审查版.srt",
+  "wav": "../../../outputs/播客WAV/The Safe Trap_Episode #022 - The Alchemist.wav",
+  "audio": "../../../outputs/The-Safe-Trap-电台面板成片/制作/022/censored/统一响度-审查版.m4a",
+  "roles_json": "../../../outputs/The-Safe-Trap-电台面板成片/制作/022/roles.json",
+  "episode_code": "EP.022",
+  "title_en": "THE ALCHEMIST",
+  "title_zh": "The Alchemist",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "地堡开播"
+    },
+    {
+      "start": 62.64,
+      "title": "末日清单"
+    },
+    {
+      "start": 176.08,
+      "title": "地堡特供"
+    },
+    {
+      "start": 231.55,
+      "title": "封门之后谁能出去"
+    },
+    {
+      "start": 317.66,
+      "title": "搭档为何躲进地堡"
+    },
+    {
+      "start": 447.8,
+      "title": "听众热线"
+    },
+    {
+      "start": 519.59,
+      "title": "The Alchemist 来电"
+    },
+    {
+      "start": 595.06,
+      "title": "节拍、录音室与巡演"
+    },
+    {
+      "start": 671.6,
+      "title": "末日视频与兔子洞"
+    },
+    {
+      "start": 787.03,
+      "title": "封门倒计时"
+    }
+  ],
+  "notes": [
+    {
+      "start": 78.8,
+      "end": 93.8,
+      "title": "从 A 到 Z",
+      "text": "小行星、外星人、人工智能和傻逼的英文都以 A 开头；丧尸 zombies 则以 Z 开头。"
+    },
+    {
+      "start": 178.8,
+      "end": 187.9,
+      "title": "淘金者 · Cazafortunas",
+      "text": "地堡里只喝这一款龙舌兰。前脚讲末日，后脚就开始打酒广告。"
+    },
+    {
+      "start": 567.12,
+      "end": 581.2,
+      "title": "同一句“忙活”",
+      "text": "The Alchemist 不愿为不可控的事瞎忙活；弗雷迪却催他赶紧为末日做准备。"
+    },
+    {
+      "start": 606.46,
+      "end": 614.95,
+      "title": "《Alfredo》",
+      "text": "The Alchemist 提起两人的合作专辑，想回去做音乐；弗雷迪一听就打断了他。"
+    },
+    {
+      "start": 644.94,
+      "end": 650.3,
+      "title": "回去“忙活起来”",
+      "text": "这回 The Alchemist 说 get busy，指的是进录音室做音乐。"
+    },
+    {
+      "start": 671.6,
+      "end": 682.8,
+      "title": "Eyestream",
+      "text": "弗雷迪用这个视频平台看末日影片；The Alchemist 说推荐会让他越看越陷进去。"
+    }
+  ],
+  "preview_timestamps": [
+    9,
+    30.82,
+    363,
+    388.9,
+    522.3,
+    608.05,
+    657.65,
+    735.9,
+    859.9
+  ]
+}

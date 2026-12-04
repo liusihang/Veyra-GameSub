@@ -1,0 +1,122 @@
+{
+  "show": "../shows/vice-city-true-stories-047.json",
+  "srt": "../../../outputs/Vice-City-True-Stories-电台面板成片/制作/047/censored-v2/渲染副本-审查版-v2.srt",
+  "wav": "../../../outputs/播客WAV/Vice City True Stories_Episode #047 - Camila Fuentes.wav",
+  "audio": "../../../outputs/Vice-City-True-Stories-电台面板成片/制作/047/censored/统一响度-审查版.m4a",
+  "roles_json": "../../../outputs/Vice-City-True-Stories-电台面板成片/制作/047/roles.json",
+  "episode_code": "EP.047",
+  "title_en": "CAMILA FUENTES",
+  "title_zh": "卡米拉·富恩特斯",
+  "chapters": [
+    {
+      "start": 0.16,
+      "title": "片头"
+    },
+    {
+      "start": 73.04,
+      "title": "家族传奇与夜场初登台"
+    },
+    {
+      "start": 162.5,
+      "title": "丹特·弗雷什与歌坛起步"
+    },
+    {
+      "start": 289.4,
+      "title": "中场秀与情色画册"
+    },
+    {
+      "start": 360.42,
+      "title": "赌场驻演与政商关系"
+    },
+    {
+      "start": 426.14,
+      "title": "好麦坞的连胜与失手"
+    },
+    {
+      "start": 476.26,
+      "title": "从演艺圈到参议院"
+    },
+    {
+      "start": 591.52,
+      "title": "移民立场与金塔纳传闻"
+    },
+    {
+      "start": 669.4,
+      "title": "党内挑战与奴工法案"
+    },
+    {
+      "start": 812.0,
+      "title": "尾声"
+    }
+  ],
+  "notes": [
+    {
+      "start": 88.4,
+      "end": 93.88,
+      "title": "烤乳猪湾",
+      "text": "把“猪湾入侵”换成“烤乳猪湾”，戏仿家族自述的反共资历。"
+    },
+    {
+      "start": 104.6,
+      "end": 110.8,
+      "title": "一“砖”一“砖”",
+      "text": "Brick 既是建筑砖，也可指块状毒品。"
+    },
+    {
+      "start": 131.3,
+      "end": 140.68,
+      "title": "杆位俱乐部",
+      "text": "脱衣舞俱乐部；“提前”的生日礼物戳破了“差不多十八岁”。"
+    },
+    {
+      "start": 215.02,
+      "end": 221.3,
+      "title": "《哈瓦那翘臀》",
+      "text": "Tuchus 是臀部的俚语，歌名点出录像里的独舞。"
+    },
+    {
+      "start": 326.8,
+      "end": 333.9,
+      "title": "《异域风情》与《骚货》",
+      "text": "前者是专辑，后者是随专辑宣传推出的情色画册。"
+    },
+    {
+      "start": 356.54,
+      "end": 363.4,
+      "title": "天使圈麦片",
+      "text": "品牌名里的“天使”，与凭道德条款解约的情节呼应。"
+    },
+    {
+      "start": 737.9,
+      "end": 745.38,
+      "title": "《奴工法案》· SLAVE",
+      "text": "法案全称的首字母拼成 SLAVE，正是英语的“奴隶”。"
+    }
+  ],
+  "preview_timestamps": [
+    45.4,
+    75.9,
+    78.8,
+    82.2,
+    107.8,
+    813.7
+  ],
+  "clip_segments": [
+    [
+      81.8,
+      95.8
+    ],
+    [
+      106.0,
+      112.0
+    ]
+  ],
+  "clip_frame_timestamps": [
+    85.5,
+    86.7,
+    89.3,
+    94.7,
+    107.75,
+    111.1
+  ]
+}

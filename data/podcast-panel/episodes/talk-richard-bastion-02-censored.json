@@ -1,0 +1,208 @@
+{
+  "show": "../shows/talk-richard-bastion-02.json",
+  "srt": "../../../outputs/电台谈话-电台面板成片/制作/402-Richard-Bastion-02/渲染副本-审查版.srt",
+  "wav": "../../../outputs/电台谈话Opus/The Richard Bastion Show_第2集.opus",
+  "audio": "../../../outputs/电台谈话-电台面板成片/制作/402-Richard-Bastion-02/统一响度-审查版.m4a",
+  "roles_json": "../../../outputs/电台谈话-电台面板成片/制作/402-Richard-Bastion-02/roles.json",
+  "episode_code": "EP.02",
+  "title_en": "THE RICHARD BASTION SHOW #02",
+  "title_zh": "理查德·巴斯汀秀 · 第 2 集",
+  "slot_segments": [
+    {
+      "start": 0.36,
+      "end": 10.24,
+      "slot": "caller",
+      "name": "BIRTH RATE",
+      "channel_label": "LINE 1",
+      "initial": "B"
+    },
+    {
+      "start": 20.12,
+      "end": 23.32,
+      "slot": "caller",
+      "name": "TAX CALLER",
+      "channel_label": "LINE 2",
+      "initial": "T"
+    },
+    {
+      "start": 41.56,
+      "end": 45.8,
+      "slot": "caller",
+      "name": "CRITIC",
+      "channel_label": "LINE 3",
+      "initial": "C"
+    },
+    {
+      "start": 156.174,
+      "end": 168.654,
+      "slot": "studio",
+      "name": "WKTT PROMO",
+      "channel_label": "ON AIR",
+      "initial": "W"
+    },
+    {
+      "start": 163.934,
+      "end": 165.854,
+      "slot": "caller",
+      "name": "CRITIC",
+      "channel_label": "LINE 4",
+      "initial": "C"
+    },
+    {
+      "start": 168.654,
+      "end": 317.544,
+      "slot": "caller",
+      "name": "DOUGIE",
+      "channel_label": "LINE 1",
+      "initial": "D"
+    },
+    {
+      "start": 326.947,
+      "end": 453.557,
+      "slot": "caller",
+      "name": "CHERYL",
+      "channel_label": "LINE 2",
+      "initial": "C"
+    },
+    {
+      "start": 453.641,
+      "end": 1059.471,
+      "slot": "caller",
+      "name": "BRYCE",
+      "channel_label": "GUEST",
+      "initial": "B"
+    },
+    {
+      "start": 1070.954,
+      "end": 1081.154,
+      "slot": "caller",
+      "name": "GUMBO",
+      "channel_label": "LINE 3",
+      "initial": "G"
+    },
+    {
+      "start": 1081.154,
+      "end": 1132.994,
+      "slot": "caller",
+      "name": "TANYA",
+      "channel_label": "LINE 4",
+      "initial": "T"
+    },
+    {
+      "start": 1222.588,
+      "end": 1225.388,
+      "slot": "caller",
+      "name": "BRYCE",
+      "channel_label": "GUEST",
+      "initial": "B"
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "title": "片花：热线怪论与摔跤兄弟"
+    },
+    {
+      "start": 84.274,
+      "title": "今日话题：男人何时最有气概"
+    },
+    {
+      "start": 168.654,
+      "title": "道吉热线：数字、手机与土豆"
+    },
+    {
+      "start": 326.947,
+      "title": "谢丽尔热线：西部骑手的启示"
+    },
+    {
+      "start": 453.641,
+      "title": "特邀嘉宾：麦克爆栗登场"
+    },
+    {
+      "start": 583.741,
+      "title": "新旧主播：事实与逻辑之争"
+    },
+    {
+      "start": 820.001,
+      "title": "网络传闻：房车与童年记忆"
+    },
+    {
+      "start": 971.001,
+      "title": "现场摔跤：谁才是硬汉"
+    },
+    {
+      "start": 1070.954,
+      "title": "重回热线：杂烩汤与塔尼娅"
+    },
+    {
+      "start": 1176.928,
+      "title": "尾声：巴斯汀老铁再会"
+    }
+  ],
+  "notes": [
+    {
+      "start": 84.274,
+      "end": 92.274,
+      "title": "老铁与铁哥们儿",
+      "text": "老铁指热线听众；铁哥们儿指身边的摔跤搭档。"
+    },
+    {
+      "start": 122.674,
+      "end": 130.674,
+      "title": "巴斯汀老铁大礼包",
+      "text": "主持人用听众昵称包装赠品，反复穿插自家产品广告。"
+    },
+    {
+      "start": 522.401,
+      "end": 530.401,
+      "title": "蹩脚比喻 · 故意说拧",
+      "text": "原话硬凑「男子气概走向胜利」，布莱斯随即吐槽。"
+    },
+    {
+      "start": 916.541,
+      "end": 924.541,
+      "title": "麦克爆栗与麦乐鸡块",
+      "text": "麦克爆栗是布莱斯外号；麦乐鸡块是他的粉丝自称。"
+    },
+    {
+      "start": 995.001,
+      "end": 1003.001,
+      "title": "Mano y boyo",
+      "text": "戏仿西语「单挑」说法，变成大老爷们单挑小屁孩。"
+    },
+    {
+      "start": 1102.184,
+      "end": 1110.184,
+      "title": "十九配五十 · 年龄差笑话",
+      "text": "约会对象被误认成孩子；他先说儿子，又改口女儿。"
+    }
+  ],
+  "preview_timestamps": [
+    2,
+    346.3,
+    524,
+    586,
+    731.5,
+    741,
+    995,
+    1105,
+    1224,
+    1226
+  ],
+  "clip_segments": [
+    [
+      520,
+      537
+    ],
+    [
+      989,
+      1006
+    ]
+  ],
+  "clip_frame_timestamps": [
+    524,
+    530,
+    995,
+    1003
+  ]
+}

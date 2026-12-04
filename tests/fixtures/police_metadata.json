@@ -1,0 +1,3018 @@
+{
+  "source": "/Volumes/sata12T/GTA6Video/outputs/警用无线电-音频元数据总对照-2026-12-04/音频元数据.sqlite",
+  "schema_version": 3,
+  "records": [
+    {
+      "schema_version": 1,
+      "asset_id": "audio_22842000_0fc22407",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 249,
+            "native_rule_hash": "04e66504",
+            "native_rule_name": "commentary: lost visual entered parking structure"
+          },
+          {
+            "event_id": 395,
+            "native_rule_hash": "04e66504",
+            "native_rule_name": "commentary: lost visual entered parking structure"
+          }
+        ],
+        "native_rule_hashes": [
+          "04e66504"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "04e66504",
+            "native_rule_name": "commentary: lost visual entered parking structure",
+            "native_line_index": 1,
+            "project_template_ids": [
+              "template_0777"
+            ],
+            "used_slot_hashes": [
+              "47f173ca",
+              "6aa75ec3",
+              "bc9b49f3"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "suspect",
+            "native_slot_hash": "bc9b49f3",
+            "value_en": "suspects",
+            "value_zh": "多名嫌犯",
+            "project_term_id": "term_5848",
+            "project_term_ids": [
+              "term_5848"
+            ],
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "parking structure",
+            "native_slot_hash": "47f173ca",
+            "value_en": "parking deck",
+            "value_zh": "立体停车场",
+            "project_term_id": "term_4845",
+            "project_term_ids": [
+              "term_4845"
+            ],
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "street",
+            "native_slot_hash": "6aa75ec3",
+            "value_en": "NW 6th Ave",
+            "value_zh": "西北6号大街",
+            "project_term_id": "term_4649",
+            "project_term_ids": [
+              "term_4649"
+            ],
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Pursuing units have lost visual on suspects entering the parking deck off of NW 6th Ave.",
+        "sentence_key64": "b487c1cbd2802524"
+      },
+      "source_interpretation": {
+        "canonical_en": "Pursuing units lost sight of the suspects as they entered the parking deck off NW 6th Ave.",
+        "meaning_zh": "多名嫌犯进入西北6号大街旁的立体停车场时，追捕单位失去了对他们的目视。",
+        "project_template_ids": [],
+        "source_only_parameters": [],
+        "event_contexts": [],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "existing_sol_information_version",
+        "source_round": "information_final_20261204"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": false,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      },
+      "audio": {
+        "asset_id": "audio_22842000_0fc22407",
+        "source_archive": "/Volumes/sata12T/GTA6Video/game/audio.rpf",
+        "voice_group": "dispatch_central",
+        "bank_sequence": 41,
+        "bank_offset_hex": "22842000",
+        "bank_file": "/Volumes/sata12T/GTA6Video/outputs/警用电台-原声资产-2026-12-03/原始音频包/dispatch_central/22842000.awc",
+        "stream_index": 898,
+        "stream_id_hex": "0fc22407",
+        "sample_count": 169600,
+        "sample_rate": 32000,
+        "channels": 1,
+        "codec": 11,
+        "data_offset_in_bank": 3671292,
+        "data_bytes": 4096,
+        "duration_seconds": 5.3,
+        "provenance": "original_audio_asset_index"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_7b360000_14bf6057",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 110,
+            "native_rule_hash": "cfff1be8",
+            "native_rule_name": "dispatch: roadblock on street and surround area"
+          }
+        ],
+        "native_rule_hashes": [
+          "cfff1be8"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "cfff1be8",
+            "native_rule_name": "dispatch: roadblock on street and surround area",
+            "native_line_index": 5,
+            "project_template_ids": [
+              "template_0902"
+            ],
+            "used_slot_hashes": [
+              "6aa75ec3"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "street",
+            "native_slot_hash": "6aa75ec3",
+            "value_en": "NW 1st St",
+            "value_zh": "西北1号街",
+            "project_term_id": "term_4612",
+            "project_term_ids": [
+              "term_4612"
+            ],
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Roadblock deployment in progress at NW 1st St, secondary coverage in surrounding vicinity.",
+        "sentence_key64": "264610efd4de9bd5"
+      },
+      "source_interpretation": {
+        "canonical_en": "Roadblock deployment is underway on NW 1st St, with secondary coverage in the surrounding area.",
+        "meaning_zh": "正在西北1号街部署路障，并在周边区域设置第二道封锁。",
+        "project_template_ids": [],
+        "source_only_parameters": [],
+        "event_contexts": [],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "existing_sol_information_version",
+        "source_round": "information_final_20261204"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": false,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      },
+      "audio": {
+        "asset_id": "audio_7b360000_14bf6057",
+        "source_archive": "/Volumes/sata12T/GTA6Video/game/audio.rpf",
+        "voice_group": "dispatch_central",
+        "bank_sequence": 229,
+        "bank_offset_hex": "7b360000",
+        "bank_file": "/Volumes/sata12T/GTA6Video/outputs/警用电台-原声资产-2026-12-03/原始音频包/dispatch_central/7b360000.awc",
+        "stream_index": 1280,
+        "stream_id_hex": "14bf6057",
+        "sample_count": 160640,
+        "sample_rate": 32000,
+        "channels": 1,
+        "codec": 11,
+        "data_offset_in_bank": 5217510,
+        "data_bytes": 4096,
+        "duration_seconds": 5.02,
+        "provenance": "original_audio_asset_index"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_89687000_0b930a3c",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 122,
+            "native_rule_hash": "e7d1b232",
+            "native_rule_name": "dispatch: transition from heat to wanted 5 stars"
+          }
+        ],
+        "native_rule_hashes": [
+          "e7d1b232"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "e7d1b232",
+            "native_rule_name": "dispatch: transition from heat to wanted 5 stars",
+            "native_line_index": 2,
+            "project_template_ids": [
+              "template_1364"
+            ],
+            "used_slot_hashes": [
+              "01693455",
+              "35c9ef28"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "crime suspect",
+            "native_slot_hash": "35c9ef28",
+            "value_en": "vandalism suspect",
+            "value_zh": "恶意破坏案嫌犯",
+            "project_term_id": "term_6270",
+            "project_term_ids": [
+              "term_6270"
+            ],
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "in area",
+            "native_slot_hash": "01693455",
+            "value_en": "in West Lummox County",
+            "value_zh": "在鲁莫科斯郡西部",
+            "project_term_id": "term_3709",
+            "project_term_ids": [
+              "term_3709"
+            ],
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Visual ID on our vandalism suspect in West Lummox County. Units use extreme caution, backup en route.",
+        "sentence_key64": "3e58f1c799b1e3f1"
+      },
+      "source_interpretation": {
+        "canonical_en": "Visual ID on our vandalism suspect in West Lummox County. Units use extreme caution. Backup is en route.",
+        "meaning_zh": "在鲁莫科斯郡西部目视确认了恶意破坏案嫌犯。各单位务必格外小心，支援正在赶来。",
+        "project_template_ids": [],
+        "source_only_parameters": [],
+        "event_contexts": [],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "offline_qa_source_name_validation",
+        "source_round": "information_final_20261204"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": false,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      },
+      "audio": {
+        "asset_id": "audio_89687000_0b930a3c",
+        "source_archive": "/Volumes/sata12T/GTA6Video/game/audio.rpf",
+        "voice_group": "dispatch_central",
+        "bank_sequence": 259,
+        "bank_offset_hex": "89687000",
+        "bank_file": "/Volumes/sata12T/GTA6Video/outputs/警用电台-原声资产-2026-12-03/原始音频包/dispatch_central/89687000.awc",
+        "stream_index": 670,
+        "stream_id_hex": "0b930a3c",
+        "sample_count": 204800,
+        "sample_rate": 32000,
+        "channels": 1,
+        "codec": 11,
+        "data_offset_in_bank": 2792530,
+        "data_bytes": 6144,
+        "duration_seconds": 6.4,
+        "provenance": "original_audio_asset_index"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_01e4e227",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "e1bcd2f0",
+        "speech_context_name": "dispatch_request_pit_suspect_vehicle",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_request_pit_suspect_vehicle_01",
+        "computed_wave_name": "dispatch_request_pit_suspect_vehicle_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "e1bcd2f0",
+            "context_name": "dispatch_request_pit_suspect_vehicle",
+            "container_hash": "d373d29a",
+            "take_number": 1,
+            "takes": 2,
+            "expected_name": "dispatch_request_pit_suspect_vehicle_01",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 939,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "请求对嫌疑车辆实施PIT机动",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "request_pit_suspect_vehicle",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved",
+      "audio": {
+        "asset_id": "audio_306966000_01e4e227",
+        "source_archive": "/Volumes/sata12T/GTA6Video/game/audio.rpf",
+        "bank_offset_hex": "306966000",
+        "stream_id_hex": "01e4e227",
+        "stream_index": 142,
+        "duration_seconds": 1.56667,
+        "layout": "blocks",
+        "voice_group": "speech.ped",
+        "provenance": "original_speech_context_and_raw_ADAT_verification"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_02d7b88d",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "f9672221",
+        "speech_context_name": "dispatch_attempting_pit_suspect_vehicle",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 2,
+        "stored_original_name": "dispatch_attempting_pit_suspect_vehicle_02",
+        "computed_wave_name": "dispatch_attempting_pit_suspect_vehicle_02",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "f9672221",
+            "context_name": "dispatch_attempting_pit_suspect_vehicle",
+            "container_hash": "d373d29a",
+            "take_number": 2,
+            "takes": 2,
+            "expected_name": "dispatch_attempting_pit_suspect_vehicle_02",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 1040,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报正在尝试对嫌疑车辆实施PIT机动",
+        "message_intent": "attempt_report",
+        "action_phase": "attempt_in_progress",
+        "context_base": "attempting_pit_suspect_vehicle",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved",
+      "audio": {
+        "asset_id": "audio_306966000_02d7b88d",
+        "source_archive": "/Volumes/sata12T/GTA6Video/game/audio.rpf",
+        "bank_offset_hex": "306966000",
+        "stream_id_hex": "02d7b88d",
+        "stream_index": 203,
+        "duration_seconds": 1.16521,
+        "layout": "blocks",
+        "voice_group": "speech.ped",
+        "provenance": "original_speech_context_and_raw_ADAT_verification"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_306966000_03aaa71d",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "63da49db",
+        "speech_context_name": "dispatch_pit_suspect_vehicle_spunout",
+        "voice_hashes": [
+          "1464f868"
+        ],
+        "container_hashes": [
+          "d373d29a"
+        ],
+        "take_number": 2,
+        "stored_original_name": "dispatch_pit_suspect_vehicle_spunout_02",
+        "computed_wave_name": "dispatch_pit_suspect_vehicle_spunout_02",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "1464f868",
+            "context_hash": "63da49db",
+            "context_name": "dispatch_pit_suspect_vehicle_spunout",
+            "container_hash": "d373d29a",
+            "take_number": 2,
+            "takes": 2,
+            "expected_name": "dispatch_pit_suspect_vehicle_spunout_02",
+            "group_hash": "23d1d81c",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 98178,
+                "context_record": 408,
+                "bank_reference": 30
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报PIT机动后嫌疑车辆甩尾失控",
+        "message_intent": "result_report",
+        "action_phase": "reported_result",
+        "context_base": "pit_suspect_vehicle_spunout",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.ped",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.ped",
+      "speaker_identity_status": "named_character_unresolved",
+      "audio": {
+        "asset_id": "audio_306966000_03aaa71d",
+        "source_archive": "/Volumes/sata12T/GTA6Video/game/audio.rpf",
+        "bank_offset_hex": "306966000",
+        "stream_id_hex": "03aaa71d",
+        "stream_index": 278,
+        "duration_seconds": 2.39588,
+        "layout": "blocks",
+        "voice_group": "speech.ped",
+        "provenance": "original_speech_context_and_raw_ADAT_verification"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_07227356",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "unresolved",
+      "confirmed": {
+        "events": [],
+        "native_rule_hashes": [],
+        "grammar_expansions": [],
+        "parameters": [],
+        "parameter_status": "unresolved",
+        "utterance_en": null,
+        "sentence_key64": null
+      },
+      "source_interpretation": {
+        "canonical_en": "The suspect has passed Dankworth and Sons.",
+        "meaning_zh": "嫌犯已经过 Dankworth and Sons。",
+        "project_template_ids": [],
+        "source_only_parameters": [],
+        "event_contexts": [],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "existing_sol_information_version",
+        "source_round": "information_final_20261204"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": false,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "未建立事件对应"
+      },
+      "audio": {
+        "asset_id": "audio_100417000_07227356",
+        "source_archive": "/Volumes/sata12T/GTA6Video/game/audio.rpf",
+        "voice_group": "dispatch_central",
+        "bank_sequence": 510,
+        "bank_offset_hex": "100417000",
+        "bank_file": "/Volumes/sata12T/GTA6Video/outputs/警用电台-原声资产-2026-12-03/原始音频包/dispatch_central/100417000.awc",
+        "stream_index": 469,
+        "stream_id_hex": "07227356",
+        "sample_count": 71040,
+        "sample_rate": 32000,
+        "channels": 1,
+        "codec": 11,
+        "data_offset_in_bank": 1973986,
+        "data_bytes": 2048,
+        "duration_seconds": 2.22,
+        "provenance": "original_audio_asset_index"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_669422000_01e4e227",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "e1bcd2f0",
+        "speech_context_name": "dispatch_request_pit_suspect_vehicle",
+        "voice_hashes": [
+          "267fe31d"
+        ],
+        "container_hashes": [
+          "4cd6c297"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_request_pit_suspect_vehicle_01",
+        "computed_wave_name": "dispatch_request_pit_suspect_vehicle_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "267fe31d",
+            "context_hash": "e1bcd2f0",
+            "context_name": "dispatch_request_pit_suspect_vehicle",
+            "container_hash": "4cd6c297",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_request_pit_suspect_vehicle_01",
+            "group_hash": "42231ebd",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 2723842,
+                "context_record": 186,
+                "bank_reference": 812
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "请求对嫌疑车辆实施PIT机动",
+        "message_intent": "request",
+        "action_phase": "requested",
+        "context_base": "request_pit_suspect_vehicle",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.player",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.player",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_669422000_1ffaf338",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "f9672221",
+        "speech_context_name": "dispatch_attempting_pit_suspect_vehicle",
+        "voice_hashes": [
+          "267fe31d"
+        ],
+        "container_hashes": [
+          "4cd6c297"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_attempting_pit_suspect_vehicle_01",
+        "computed_wave_name": "dispatch_attempting_pit_suspect_vehicle_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "267fe31d",
+            "context_hash": "f9672221",
+            "context_name": "dispatch_attempting_pit_suspect_vehicle",
+            "container_hash": "4cd6c297",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_attempting_pit_suspect_vehicle_01",
+            "group_hash": "42231ebd",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 2723842,
+                "context_record": 209,
+                "bank_reference": 812
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报正在尝试对嫌疑车辆实施PIT机动",
+        "message_intent": "attempt_report",
+        "action_phase": "attempt_in_progress",
+        "context_base": "attempting_pit_suspect_vehicle",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.player",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.player",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_669422000_10f301ae",
+      "category": "police_radio",
+      "category_zh": "警用无线电汇报/回复",
+      "event_system": "SpeechContext",
+      "metadata_status": "verified_speech_context",
+      "confirmed": {
+        "speech_context_hash": "63da49db",
+        "speech_context_name": "dispatch_pit_suspect_vehicle_spunout",
+        "voice_hashes": [
+          "267fe31d"
+        ],
+        "container_hashes": [
+          "4cd6c297"
+        ],
+        "take_number": 1,
+        "stored_original_name": "dispatch_pit_suspect_vehicle_spunout_01",
+        "computed_wave_name": "dispatch_pit_suspect_vehicle_spunout_01",
+        "original_voice_context_references": [
+          {
+            "voice_hash": "267fe31d",
+            "context_hash": "63da49db",
+            "context_name": "dispatch_pit_suspect_vehicle_spunout",
+            "container_hash": "4cd6c297",
+            "take_number": 1,
+            "takes": 1,
+            "expected_name": "dispatch_pit_suspect_vehicle_spunout_01",
+            "group_hash": "42231ebd",
+            "original_voice_context_references": [
+              {
+                "source": "audio.rpf@1089000",
+                "voice_object_offset": 2723842,
+                "context_record": 86,
+                "bank_reference": 812
+              }
+            ]
+          }
+        ]
+      },
+      "semantic_annotation": {
+        "meaning_zh": "汇报PIT机动后嫌疑车辆甩尾失控",
+        "message_intent": "result_report",
+        "action_phase": "reported_result",
+        "context_base": "pit_suspect_vehicle_spunout",
+        "variant_tokens": [],
+        "basis": "human_interpretation_of_original_context_name",
+        "is_verbatim_transcript": false,
+        "is_runtime_state_assertion": false
+      },
+      "verification": {
+        "original_voice_context_verified": true,
+        "raw_stream_verified": true,
+        "computed_wave_hash_verified": true,
+        "raw_name_tag_verified": true,
+        "name_source": "original_name_tag"
+      },
+      "provenance": {
+        "radio_source": "original_radio_speech_verification",
+        "audio_group": "speech.player",
+        "main_collection_inclusion": "policing_radio_context; all original speech groups included"
+      },
+      "audio_group": "speech.player",
+      "speaker_identity_status": "named_character_unresolved"
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_1ce0f000_03634655",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 75,
+            "native_rule_hash": "efe05569",
+            "native_rule_name": "dispatch: all units stand down"
+          }
+        ],
+        "native_rule_hashes": [
+          "efe05569"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "efe05569",
+            "native_rule_name": "dispatch: all units stand down",
+            "native_line_index": 5,
+            "project_template_ids": [
+              "template_0089"
+            ],
+            "used_slot_hashes": []
+          }
+        ],
+        "parameters": [],
+        "parameter_status": "verified_no_dynamic_slots",
+        "utterance_en": "All responding units stand down.",
+        "sentence_key64": "cb515525631a2319"
+      },
+      "source_interpretation": {
+        "canonical_en": "All responding units stand down.",
+        "meaning_zh": "所有出警单位撤回。",
+        "project_template_ids": [
+          "template_0089"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: all units stand down"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_0087b363",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 431,
+            "native_rule_hash": "a85464fb",
+            "native_rule_name": "dispatch: suspect automobile description pt 1 - direction"
+          }
+        ],
+        "native_rule_hashes": [
+          "a85464fb"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "a85464fb",
+            "native_rule_name": "dispatch: suspect automobile description pt 1 - direction",
+            "native_line_index": 4,
+            "project_template_ids": [
+              "template_0843"
+            ],
+            "used_slot_hashes": [
+              "0786e786",
+              "61d219fe",
+              "bc9b49f3",
+              "e54ef257"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "suspect",
+            "native_slot_hash": "bc9b49f3",
+            "value_en": "suspect",
+            "value_zh": "嫌犯",
+            "project_term_id": "term_5841",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "a color",
+            "native_slot_hash": "61d219fe",
+            "value_en": "a pink",
+            "value_zh": "粉色",
+            "project_term_id": "term_0520",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "automobile class",
+            "native_slot_hash": "e54ef257",
+            "value_en": "van",
+            "value_zh": "厢型车",
+            "project_term_id": "term_6266",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "direction bound",
+            "native_slot_hash": "0786e786",
+            "value_en": "Northbound",
+            "value_zh": "向北",
+            "project_term_id": "term_4554",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Reports have our suspect driving a pink van traveling Northbound.",
+        "sentence_key64": "fb86832cd621d0fe"
+      },
+      "source_interpretation": {
+        "canonical_en": "Reports have our suspect driving a pink van traveling Northbound.",
+        "meaning_zh": "接报嫌犯驾驶粉色厢型车，向北行驶。",
+        "project_template_ids": [
+          "template_0843"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: suspect automobile description pt 1 - direction"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_1272c000_05955661",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 308,
+            "native_rule_hash": "b54e6961",
+            "native_rule_name": "dispatch: suspect may be armed"
+          }
+        ],
+        "native_rule_hashes": [
+          "b54e6961"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "b54e6961",
+            "native_rule_name": "dispatch: suspect may be armed",
+            "native_line_index": 9,
+            "project_template_ids": [
+              "template_2375"
+            ],
+            "used_slot_hashes": [
+              "bc9b49f3"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "suspect",
+            "native_slot_hash": "bc9b49f3",
+            "value_en": "suspect",
+            "value_zh": "嫌犯",
+            "project_term_id": "term_5841",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Suspect may be armed. Standby for confirmation.",
+        "sentence_key64": "a5c26591d706f304"
+      },
+      "source_interpretation": {
+        "canonical_en": "suspect may be armed. Standby for confirmation.",
+        "meaning_zh": "嫌犯可能持械，确认结果稍后通报。",
+        "project_template_ids": [
+          "template_2375"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: suspect may be armed"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_15520000_0af41f74",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 433,
+            "native_rule_hash": "a470f395",
+            "native_rule_name": "dispatch: lost tracker ping"
+          }
+        ],
+        "native_rule_hashes": [
+          "a470f395"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "a470f395",
+            "native_rule_name": "dispatch: lost tracker ping",
+            "native_line_index": 2,
+            "project_template_ids": [
+              "template_0282"
+            ],
+            "used_slot_hashes": []
+          }
+        ],
+        "parameters": [],
+        "parameter_status": "verified_no_dynamic_slots",
+        "utterance_en": "Be advised, we've lost tracker signal on the stolen vehicle.",
+        "sentence_key64": "6f44f97d3776dd0a"
+      },
+      "source_interpretation": {
+        "canonical_en": "Be advised, we've lost tracker signal on the stolen vehicle.",
+        "meaning_zh": "请注意，已失去被盗车辆的追踪器信号。",
+        "project_template_ids": [
+          "template_0282"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: lost tracker ping"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_750e8000_0e8501d0",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 432,
+            "native_rule_hash": "95fa13f5",
+            "native_rule_name": "dispatch: suspect automobile description pt 2"
+          }
+        ],
+        "native_rule_hashes": [
+          "95fa13f5"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "95fa13f5",
+            "native_rule_name": "dispatch: suspect automobile description pt 2",
+            "native_line_index": 2,
+            "project_template_ids": [
+              "template_1094"
+            ],
+            "used_slot_hashes": [
+              "9c3d672b"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "a automobile model",
+            "native_slot_hash": "9c3d672b",
+            "value_en": "a Bravado Banshee",
+            "value_zh": "一辆冒险家女妖",
+            "project_term_id": "term_0280",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Suspect's vehicle is a Bravado Banshee.",
+        "sentence_key64": "6ea83461bda69dc9"
+      },
+      "source_interpretation": {
+        "canonical_en": "Suspect's vehicle is a Bravado Banshee.",
+        "meaning_zh": "嫌犯车辆为一辆冒险家女妖。",
+        "project_template_ids": [
+          "template_1094"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: suspect automobile description pt 2"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "data_fuzzy_round"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_557f1000_0b10bfa1",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 432,
+            "native_rule_hash": "95fa13f5",
+            "native_rule_name": "dispatch: suspect automobile description pt 2"
+          }
+        ],
+        "native_rule_hashes": [
+          "95fa13f5"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "95fa13f5",
+            "native_rule_name": "dispatch: suspect automobile description pt 2",
+            "native_line_index": 2,
+            "project_template_ids": [
+              "template_1094"
+            ],
+            "used_slot_hashes": [
+              "9c3d672b"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "a automobile model",
+            "native_slot_hash": "9c3d672b",
+            "value_en": "a Benefactor Dubsta",
+            "value_zh": "一辆贝飞特迪布达",
+            "project_term_id": "term_0247",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Suspect's vehicle is a Benefactor Dubsta.",
+        "sentence_key64": "2c5ba1dcf5b3758a"
+      },
+      "source_interpretation": {
+        "canonical_en": "Suspect's vehicle is a Benefactor Dubsta.",
+        "meaning_zh": "嫌犯车辆为一辆贝飞特迪布达。",
+        "project_template_ids": [
+          "template_1094"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: suspect automobile description pt 2"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_15601731",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 414,
+            "native_rule_hash": "1e3d3512",
+            "native_rule_name": "dispatch: heat reminder suspect last seen driving"
+          }
+        ],
+        "native_rule_hashes": [
+          "1e3d3512"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "1e3d3512",
+            "native_rule_name": "dispatch: heat reminder suspect last seen driving",
+            "native_line_index": 0,
+            "project_template_ids": [
+              "template_0835"
+            ],
+            "used_slot_hashes": [
+              "09de9322",
+              "61d219fe",
+              "bc9b49f3"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "suspect",
+            "native_slot_hash": "bc9b49f3",
+            "value_en": "suspects",
+            "value_zh": "多名嫌犯",
+            "project_term_id": "term_5848",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "a color",
+            "native_slot_hash": "61d219fe",
+            "value_en": "a grey",
+            "value_zh": "灰色",
+            "project_term_id": "term_0425",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "automobile model",
+            "native_slot_hash": "09de9322",
+            "value_en": "Bravado Banshee",
+            "value_zh": "冒险家女妖",
+            "project_term_id": "term_1493",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Reminder, suspects last seen driving a grey Bravado Banshee.",
+        "sentence_key64": "71f19938f5bd66fe"
+      },
+      "source_interpretation": {
+        "canonical_en": "Reminder, suspects last seen driving a grey Bravado Banshee.",
+        "meaning_zh": "再次提醒，最后看见多名嫌犯时，其正驾驶灰色冒险家女妖。",
+        "project_template_ids": [
+          "template_0835"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: heat reminder suspect last seen driving"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_11835000_1e64e392",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 414,
+            "native_rule_hash": "1e3d3512",
+            "native_rule_name": "dispatch: heat reminder suspect last seen driving"
+          }
+        ],
+        "native_rule_hashes": [
+          "1e3d3512"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "1e3d3512",
+            "native_rule_name": "dispatch: heat reminder suspect last seen driving",
+            "native_line_index": 0,
+            "project_template_ids": [
+              "template_0835"
+            ],
+            "used_slot_hashes": [
+              "09de9322",
+              "61d219fe",
+              "bc9b49f3"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "suspect",
+            "native_slot_hash": "bc9b49f3",
+            "value_en": "suspect",
+            "value_zh": "嫌犯",
+            "project_term_id": "term_5841",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "a color",
+            "native_slot_hash": "61d219fe",
+            "value_en": "a brightly colored",
+            "value_zh": "鲜艳的",
+            "project_term_id": "term_0307",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "automobile model",
+            "native_slot_hash": "09de9322",
+            "value_en": "Benefactor Dubsta",
+            "value_zh": "贝飞特迪布达",
+            "project_term_id": "term_1321",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Reminder, suspect last seen driving a brightly colored Benefactor Dubsta.",
+        "sentence_key64": "89ba66cb9bb3a102"
+      },
+      "source_interpretation": {
+        "canonical_en": "Reminder, suspect last seen driving a brightly colored Benefactor Dubsta.",
+        "meaning_zh": "再次提醒，最后看见嫌犯时，其正驾驶鲜艳的贝飞特迪布达。",
+        "project_template_ids": [
+          "template_0835"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: heat reminder suspect last seen driving"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_00b9d653",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 390,
+            "native_rule_hash": "83cb0576",
+            "native_rule_name": "commentary: update - found suspect in a new vehicle"
+          }
+        ],
+        "native_rule_hashes": [
+          "83cb0576"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "83cb0576",
+            "native_rule_name": "commentary: update - found suspect in a new vehicle",
+            "native_line_index": 2,
+            "project_template_ids": [
+              "template_0109"
+            ],
+            "used_slot_hashes": [
+              "61d219fe",
+              "b7b1b5de",
+              "f47f0815"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "suspect is",
+            "native_slot_hash": "b7b1b5de",
+            "value_en": "suspect is",
+            "value_zh": "嫌犯",
+            "project_term_id": "term_5845",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "a color",
+            "native_slot_hash": "61d219fe",
+            "value_en": "a red",
+            "value_zh": "红色",
+            "project_term_id": "term_0536",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "road vehicle class",
+            "native_slot_hash": "f47f0815",
+            "value_en": "classic sports car",
+            "value_zh": "经典跑车",
+            "project_term_id": "template_1590",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": [
+              {
+                "slot_name": "automobile class",
+                "native_slot_hash": "e54ef257",
+                "value_en": "classic sports car",
+                "value_zh": "经典跑车",
+                "project_term_id": "term_2040",
+                "project_reference_exists": true,
+                "value_basis": "existing_information_table",
+                "children": []
+              }
+            ]
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "All units be on the lookout, our suspect is now driving a red classic sports car.",
+        "sentence_key64": "17927bfa06f250fe"
+      },
+      "source_interpretation": {
+        "canonical_en": "All units be on the lookout, our suspect is now driving a red classic sports car.",
+        "meaning_zh": "各单位留意，嫌犯现正驾驶红色经典跑车。",
+        "project_template_ids": [
+          "template_0109"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "commentary: update - found suspect in a new vehicle"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_0140a0d3",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 55,
+            "native_rule_hash": "a6fa5433",
+            "native_rule_name": "dispatch: suspect driving a special vehicle"
+          }
+        ],
+        "native_rule_hashes": [
+          "a6fa5433"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "a6fa5433",
+            "native_rule_name": "dispatch: suspect driving a special vehicle",
+            "native_line_index": 1,
+            "project_template_ids": [
+              "template_1903"
+            ],
+            "used_slot_hashes": [
+              "01693455",
+              "42d111c4",
+              "b7b1b5de"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "suspect is",
+            "native_slot_hash": "b7b1b5de",
+            "value_en": "suspects are",
+            "value_zh": "多名嫌犯",
+            "project_term_id": "term_5849",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "a special vehicle",
+            "native_slot_hash": "42d111c4",
+            "value_en": "a military vehicle",
+            "value_zh": "一辆军用车辆",
+            "project_term_id": "term_0486",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "in area",
+            "native_slot_hash": "01693455",
+            "value_en": "in Tequesta",
+            "value_zh": "在特科斯塔",
+            "project_term_id": "term_3693",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Suspects are driving a military vehicle in Tequesta.",
+        "sentence_key64": "dd7b31ee07a9fafe"
+      },
+      "source_interpretation": {
+        "canonical_en": "suspects are driving a military vehicle in Tequesta.",
+        "meaning_zh": "多名嫌犯在特科斯塔驾驶一辆军用车辆。",
+        "project_template_ids": [
+          "template_1903"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: suspect driving a special vehicle"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "data_fuzzy_round"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_1174fc5d",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 53,
+            "native_rule_hash": "9909dc29",
+            "native_rule_name": "dispatch: suspect on motorcycle"
+          }
+        ],
+        "native_rule_hashes": [
+          "9909dc29"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "9909dc29",
+            "native_rule_name": "dispatch: suspect on motorcycle",
+            "native_line_index": 3,
+            "project_template_ids": [
+              "template_1976"
+            ],
+            "used_slot_hashes": [
+              "0786e786",
+              "1d3821ca",
+              "61d219fe",
+              "b7b1b5de"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "suspect is",
+            "native_slot_hash": "b7b1b5de",
+            "value_en": "suspect is",
+            "value_zh": "嫌犯",
+            "project_term_id": "term_5845",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "a color",
+            "native_slot_hash": "61d219fe",
+            "value_en": "a blue",
+            "value_zh": "蓝色",
+            "project_term_id": "term_0271",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "motorcycle class",
+            "native_slot_hash": "1d3821ca",
+            "value_en": "four wheeler",
+            "value_zh": "四轮全地形车",
+            "project_term_id": "term_2968",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "direction bound",
+            "native_slot_hash": "0786e786",
+            "value_en": "Eastbound",
+            "value_zh": "向东",
+            "project_term_id": "term_2620",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Suspect is on a blue four wheeler going Eastbound.",
+        "sentence_key64": "49cd7b349aa97cfe"
+      },
+      "source_interpretation": {
+        "canonical_en": "suspect is on a blue four wheeler going Eastbound.",
+        "meaning_zh": "嫌犯骑着蓝色四轮全地形车，向东行驶。",
+        "project_template_ids": [
+          "template_1976"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: suspect on motorcycle"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_10947000_1bd74e28",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 54,
+            "native_rule_hash": "2c338333",
+            "native_rule_name": "dispatch: suspect on bicycle"
+          }
+        ],
+        "native_rule_hashes": [
+          "2c338333"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "2c338333",
+            "native_rule_name": "dispatch: suspect on bicycle",
+            "native_line_index": 0,
+            "project_template_ids": [
+              "template_1974"
+            ],
+            "used_slot_hashes": [
+              "0786e786",
+              "563de8ab",
+              "b7b1b5de"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "suspect is",
+            "native_slot_hash": "b7b1b5de",
+            "value_en": "suspects are",
+            "value_zh": "多名嫌犯",
+            "project_term_id": "term_5849",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "a bicycle class",
+            "native_slot_hash": "563de8ab",
+            "value_en": "a scooter",
+            "value_zh": "一辆踏板车",
+            "project_term_id": "term_0548",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "direction bound",
+            "native_slot_hash": "0786e786",
+            "value_en": "Eastbound",
+            "value_zh": "向东",
+            "project_term_id": "term_2620",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Suspects are on a scooter going Eastbound.",
+        "sentence_key64": "7d5fb7a48e469f00"
+      },
+      "source_interpretation": {
+        "canonical_en": "suspects are on a scooter going Eastbound.",
+        "meaning_zh": "多名嫌犯骑着一辆踏板车，向东行驶。",
+        "project_template_ids": [
+          "template_1974",
+          "template_1978"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: suspect on bicycle"
+          },
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: suspect on motorcycle"
+          }
+        ],
+        "candidate_events": [
+          {
+            "event_id": 53,
+            "native_rule_hash": "9909dc29",
+            "native_rule_name": "dispatch: suspect on motorcycle"
+          }
+        ],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "accepted_scooter_display"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_10947000_0e943ea5",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 51,
+            "native_rule_hash": "1eb31ca0",
+            "native_rule_name": "dispatch: suspect in aircraft"
+          }
+        ],
+        "native_rule_hashes": [
+          "1eb31ca0"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "1eb31ca0",
+            "native_rule_name": "dispatch: suspect in aircraft",
+            "native_line_index": 3,
+            "project_template_ids": [
+              "template_1664"
+            ],
+            "used_slot_hashes": [
+              "5c017360",
+              "bdbc7605"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "subject is",
+            "native_slot_hash": "bdbc7605",
+            "value_en": "subjects are",
+            "value_zh": "多名涉事者",
+            "project_term_id": "term_5791",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "a aircraft class",
+            "native_slot_hash": "5c017360",
+            "value_en": "a seaplane",
+            "value_zh": "一架水上飞机",
+            "project_term_id": "term_0550",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Subjects are aboard a seaplane.",
+        "sentence_key64": "2a6020eb561a3b00"
+      },
+      "source_interpretation": {
+        "canonical_en": "subjects are aboard a seaplane.",
+        "meaning_zh": "多名涉事者乘坐一架水上飞机。",
+        "project_template_ids": [
+          "template_1664"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: suspect in aircraft"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_1014af000_04cfd104",
+      "category": "dispatch_heli",
+      "category_zh": "航空调度（直升机）",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 56,
+            "native_rule_hash": "0e5065f7",
+            "native_rule_name": "commentary: suspect in boat"
+          },
+          {
+            "event_id": 460,
+            "native_rule_hash": "0e5065f7",
+            "native_rule_name": "commentary: suspect in boat"
+          }
+        ],
+        "native_rule_hashes": [
+          "0e5065f7"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad85000",
+            "native_rule_hash": "0e5065f7",
+            "native_rule_name": "commentary: suspect in boat",
+            "native_line_index": 1,
+            "project_template_ids": [
+              "template_1665"
+            ],
+            "used_slot_hashes": [
+              "bdbc7605",
+              "f9068d73"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "subject is",
+            "native_slot_hash": "bdbc7605",
+            "value_en": "subject is",
+            "value_zh": "涉事者",
+            "project_term_id": "term_5788",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "a boat class",
+            "native_slot_hash": "f9068d73",
+            "value_en": "an airboat",
+            "value_zh": "一艘风扇推进平底船",
+            "project_term_id": "term_0813",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Subject is aboard an airboat.",
+        "sentence_key64": "4a8a5010202c8900"
+      },
+      "source_interpretation": {
+        "canonical_en": "subject is aboard an airboat.",
+        "meaning_zh": "涉事者乘坐一艘风扇推进平底船。",
+        "project_template_ids": [
+          "template_1665"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad85000",
+            "rule": "commentary: suspect in boat"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_heli_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_10947000_076ce909",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 430,
+            "native_rule_hash": "0bddd2d7",
+            "native_rule_name": "dispatch: suspect automobile description pt 1 no location"
+          }
+        ],
+        "native_rule_hashes": [
+          "0bddd2d7"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "0bddd2d7",
+            "native_rule_name": "dispatch: suspect automobile description pt 1 no location",
+            "native_line_index": 0,
+            "project_template_ids": [
+              "template_2398"
+            ],
+            "used_slot_hashes": [
+              "61d219fe",
+              "bc9b49f3",
+              "e54ef257"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "suspect",
+            "native_slot_hash": "bc9b49f3",
+            "value_en": "suspect",
+            "value_zh": "嫌犯",
+            "project_term_id": "term_5841",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "a color",
+            "native_slot_hash": "61d219fe",
+            "value_en": "a red",
+            "value_zh": "红色",
+            "project_term_id": "term_0536",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "automobile class",
+            "native_slot_hash": "e54ef257",
+            "value_en": "truck",
+            "value_zh": "卡车",
+            "project_term_id": "term_6220",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Suspect reported to be driving a red truck.",
+        "sentence_key64": "8aa0752dce842d00"
+      },
+      "source_interpretation": {
+        "canonical_en": "suspect reported to be driving a red truck.",
+        "meaning_zh": "据报嫌犯驾驶红色卡车。",
+        "project_template_ids": [
+          "template_2398"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: suspect automobile description pt 1 no location"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_101f9000_0a3e31ab",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 430,
+            "native_rule_hash": "0bddd2d7",
+            "native_rule_name": "dispatch: suspect automobile description pt 1 no location"
+          }
+        ],
+        "native_rule_hashes": [
+          "0bddd2d7"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "0bddd2d7",
+            "native_rule_name": "dispatch: suspect automobile description pt 1 no location",
+            "native_line_index": 4,
+            "project_template_ids": [
+              "template_0844"
+            ],
+            "used_slot_hashes": [
+              "61d219fe",
+              "bc9b49f3",
+              "e54ef257"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "suspect",
+            "native_slot_hash": "bc9b49f3",
+            "value_en": "suspect",
+            "value_zh": "嫌犯",
+            "project_term_id": "term_5841",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "a color",
+            "native_slot_hash": "61d219fe",
+            "value_en": "a black",
+            "value_zh": "黑色",
+            "project_term_id": "term_0264",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "automobile class",
+            "native_slot_hash": "e54ef257",
+            "value_en": "pickup",
+            "value_zh": "皮卡",
+            "project_term_id": "term_4950",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Reports have our suspect driving a black pickup.",
+        "sentence_key64": "7d24fcfab70ac610"
+      },
+      "source_interpretation": {
+        "canonical_en": "Reports have our suspect driving a black pickup.",
+        "meaning_zh": "接报嫌犯驾驶黑色皮卡。",
+        "project_template_ids": [
+          "template_0844"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: suspect automobile description pt 1 no location"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_01759ec0",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 430,
+            "native_rule_hash": "0bddd2d7",
+            "native_rule_name": "dispatch: suspect automobile description pt 1 no location"
+          }
+        ],
+        "native_rule_hashes": [
+          "0bddd2d7"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "0bddd2d7",
+            "native_rule_name": "dispatch: suspect automobile description pt 1 no location",
+            "native_line_index": 0,
+            "project_template_ids": [
+              "template_2398"
+            ],
+            "used_slot_hashes": [
+              "61d219fe",
+              "bc9b49f3",
+              "e54ef257"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "suspect",
+            "native_slot_hash": "bc9b49f3",
+            "value_en": "suspects",
+            "value_zh": "多名嫌犯",
+            "project_term_id": "term_5848",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "a color",
+            "native_slot_hash": "61d219fe",
+            "value_en": "a blue",
+            "value_zh": "蓝色",
+            "project_term_id": "term_0271",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "automobile class",
+            "native_slot_hash": "e54ef257",
+            "value_en": "race car",
+            "value_zh": "赛车",
+            "project_term_id": "term_5088",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Suspects reported to be driving a blue race car.",
+        "sentence_key64": "0bb65caf6f5aa6fe"
+      },
+      "source_interpretation": {
+        "canonical_en": "suspects reported to be driving a blue race car.",
+        "meaning_zh": "据报多名嫌犯驾驶蓝色赛车。",
+        "project_template_ids": [
+          "template_2398"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: suspect automobile description pt 1 no location"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_18278000_04d64fcc",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 430,
+            "native_rule_hash": "0bddd2d7",
+            "native_rule_name": "dispatch: suspect automobile description pt 1 no location"
+          }
+        ],
+        "native_rule_hashes": [
+          "0bddd2d7"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "0bddd2d7",
+            "native_rule_name": "dispatch: suspect automobile description pt 1 no location",
+            "native_line_index": 0,
+            "project_template_ids": [
+              "template_2398"
+            ],
+            "used_slot_hashes": [
+              "61d219fe",
+              "bc9b49f3",
+              "e54ef257"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "suspect",
+            "native_slot_hash": "bc9b49f3",
+            "value_en": "suspects",
+            "value_zh": "多名嫌犯",
+            "project_term_id": "term_5848",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "a color",
+            "native_slot_hash": "61d219fe",
+            "value_en": "a multi-colored",
+            "value_zh": "多色",
+            "project_term_id": "term_0501",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "automobile class",
+            "native_slot_hash": "e54ef257",
+            "value_en": "station wagon",
+            "value_zh": "旅行车",
+            "project_term_id": "term_5595",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Suspects reported to be driving a multi-colored station wagon.",
+        "sentence_key64": "cb317c5906fece11"
+      },
+      "source_interpretation": {
+        "canonical_en": "suspects reported to be driving a multi-colored station wagon.",
+        "meaning_zh": "据报多名嫌犯驾驶多色旅行车。",
+        "project_template_ids": [
+          "template_2398"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: suspect automobile description pt 1 no location"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_18a3f000_19df2c62",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 432,
+            "native_rule_hash": "95fa13f5",
+            "native_rule_name": "dispatch: suspect automobile description pt 2"
+          }
+        ],
+        "native_rule_hashes": [
+          "95fa13f5"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "95fa13f5",
+            "native_rule_name": "dispatch: suspect automobile description pt 2",
+            "native_line_index": 1,
+            "project_template_ids": [
+              "template_0847"
+            ],
+            "used_slot_hashes": [
+              "09de9322",
+              "372d69fa"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "vehicle era",
+            "native_slot_hash": "372d69fa",
+            "value_en": "1980s",
+            "value_zh": "1980年代",
+            "project_term_id": "term_0031",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "automobile model",
+            "native_slot_hash": "09de9322",
+            "value_en": "Declasse Declasse 500",
+            "value_zh": "绝致Declasse 500",
+            "project_term_id": "term_2329",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Reports indicate the vehicle is a 1980s Declasse Declasse 500.",
+        "sentence_key64": "359f42858c113d10"
+      },
+      "source_interpretation": {
+        "canonical_en": "Reports indicate the vehicle is a 1980s Declasse Declasse 500.",
+        "meaning_zh": "报告表明，车辆为1980年代绝致Declasse 500。",
+        "project_template_ids": [
+          "template_0847"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: suspect automobile description pt 2"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "data_fuzzy_round"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_1026a3000_08d545d6",
+      "category": "dispatch_heli",
+      "category_zh": "航空调度（直升机）",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 105,
+            "native_rule_hash": "75bfcf46",
+            "native_rule_name": "commentary: suspect abandoned vehicle"
+          }
+        ],
+        "native_rule_hashes": [
+          "75bfcf46"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad85000",
+            "native_rule_hash": "75bfcf46",
+            "native_rule_name": "commentary: suspect abandoned vehicle",
+            "native_line_index": 4,
+            "project_template_ids": [
+              "template_2160"
+            ],
+            "used_slot_hashes": [
+              "ae1f760c"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "suspect pronoun is",
+            "native_slot_hash": "ae1f760c",
+            "value_en": "they're",
+            "value_zh": "他们",
+            "project_term_id": "term_6156",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "They're out of the vehicle, now on foot.",
+        "sentence_key64": "bed5aa9e0bce0928"
+      },
+      "source_interpretation": {
+        "canonical_en": "they're out of the vehicle, now on foot.",
+        "meaning_zh": "他们已下车，现在步行。",
+        "project_template_ids": [
+          "template_2160"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad85000",
+            "rule": "commentary: suspect abandoned vehicle"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_heli_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_10947000_06045881",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 403,
+            "native_rule_hash": "65f80c1f",
+            "native_rule_name": "dispatch: crime outside location"
+          }
+        ],
+        "native_rule_hashes": [
+          "65f80c1f"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "65f80c1f",
+            "native_rule_name": "dispatch: crime outside location",
+            "native_line_index": 1,
+            "project_template_ids": [
+              "template_0481"
+            ],
+            "used_slot_hashes": [
+              "b27dfda3",
+              "d5f8957a"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "a crime",
+            "native_slot_hash": "d5f8957a",
+            "value_en": "intimidation",
+            "value_zh": "恐吓",
+            "project_term_id": "term_3734",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          },
+          {
+            "slot_name": "specific building with address - enterable only",
+            "native_slot_hash": "b27dfda3",
+            "value_en": "Powell's Construction and Lumber Supply on Chickweed St",
+            "value_zh": "繁缕街上的Powell's Construction and Lumber用品供应",
+            "project_term_id": "term_5031",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Getting reports of intimidation outside of Powell's Construction and Lumber Supply on Chickweed St.",
+        "sentence_key64": "f07c2ab516850d00"
+      },
+      "source_interpretation": {
+        "canonical_en": "Getting reports of intimidation outside of Powell's Construction and Lumber Supply on Chickweed St.",
+        "meaning_zh": "接报繁缕街上的Powell's Construction and Lumber用品供应外发生恐吓。",
+        "project_template_ids": [
+          "template_0481"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: crime outside location"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_02764ec9",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 21,
+            "native_rule_hash": "da5e833c",
+            "native_rule_name": "dispatch: officer down"
+          }
+        ],
+        "native_rule_hashes": [
+          "da5e833c"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "da5e833c",
+            "native_rule_name": "dispatch: officer down",
+            "native_line_index": 5,
+            "project_template_ids": [
+              "template_0190"
+            ],
+            "used_slot_hashes": [
+              "01693455"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "in area",
+            "native_slot_hash": "01693455",
+            "value_en": "in South Kelly County",
+            "value_zh": "在南凯莉郡",
+            "project_term_id": "term_3686",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "All units, we have an officer down in South Kelly County. Scene remains active, proceed with caution.",
+        "sentence_key64": "0c4f1482a9193efe"
+      },
+      "source_interpretation": {
+        "canonical_en": "All units, we have an officer down in South Kelly County. Scene remains active, proceed with caution.",
+        "meaning_zh": "各单位注意，在南凯莉郡有警员倒地。现场仍有危险，谨慎行动。",
+        "project_template_ids": [
+          "template_0190"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: officer down"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_100417000_1e84924b",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 147,
+            "native_rule_hash": "04e24135",
+            "native_rule_name": "suspect vehicle found abandoned"
+          }
+        ],
+        "native_rule_hashes": [
+          "04e24135"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "04e24135",
+            "native_rule_name": "suspect vehicle found abandoned",
+            "native_line_index": 1,
+            "project_template_ids": [
+              "template_1088"
+            ],
+            "used_slot_hashes": [
+              "6aa75ec3"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "street",
+            "native_slot_hash": "6aa75ec3",
+            "value_en": "SE 2nd Ave",
+            "value_zh": "东南2号大街",
+            "project_term_id": "term_5399",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "Suspect's vehicle found on SE 2nd Ave, no sign of suspect.",
+        "sentence_key64": "72afc0a51c78fefe"
+      },
+      "source_interpretation": {
+        "canonical_en": "Suspect's vehicle found on SE 2nd Ave, no sign of suspect.",
+        "meaning_zh": "在东南2号大街发现嫌犯车辆，未见嫌犯踪迹。",
+        "project_template_ids": [
+          "template_1088"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "suspect vehicle found abandoned"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    },
+    {
+      "schema_version": 1,
+      "asset_id": "audio_101f9000_0936963a",
+      "category": "dispatch_central",
+      "category_zh": "中央调度",
+      "event_system": "DispatchEvent",
+      "metadata_status": "verified_event",
+      "confirmed": {
+        "events": [
+          {
+            "event_id": 457,
+            "native_rule_hash": "509de175",
+            "native_rule_name": "dispatch: suspect vehicle destroyed"
+          }
+        ],
+        "native_rule_hashes": [
+          "509de175"
+        ],
+        "grammar_expansions": [
+          {
+            "grammar_entry": "data.rpf@1ad43000",
+            "native_rule_hash": "509de175",
+            "native_rule_name": "dispatch: suspect vehicle destroyed",
+            "native_line_index": 6,
+            "project_template_ids": [
+              "template_1715"
+            ],
+            "used_slot_hashes": [
+              "ae103ea6"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "slot_name": "suspect dependent possessive pronoun",
+            "native_slot_hash": "ae103ea6",
+            "value_en": "his",
+            "value_zh": "他",
+            "project_term_id": "term_3502",
+            "project_reference_exists": true,
+            "value_basis": "verified_original_grammar_expansion",
+            "children": []
+          }
+        ],
+        "parameter_status": "verified_top_level_values",
+        "utterance_en": "His vehicle is completely disabled.",
+        "sentence_key64": "b5af7cf7a6212c10"
+      },
+      "source_interpretation": {
+        "canonical_en": "his vehicle is completely disabled.",
+        "meaning_zh": "他的车辆已完全无法行驶。",
+        "project_template_ids": [
+          "template_1715"
+        ],
+        "source_only_parameters": [],
+        "event_contexts": [
+          {
+            "grammar": "data.rpf@1ad43000",
+            "rule": "dispatch: suspect vehicle destroyed"
+          }
+        ],
+        "candidate_events": [],
+        "information_scope": "full",
+        "uncertain_fields": [],
+        "verification_method": "previously_accepted",
+        "source_round": "previous_verified"
+      },
+      "provenance": {
+        "physical_index": "dispatch_central_physical_index",
+        "information_source": "current_information_table",
+        "event_mapping_source": "previous_original_event_audio_verification"
+      },
+      "verification": {
+        "original_audio_identity_verified": true,
+        "canonical_source_sentence_key_verified": true,
+        "duplicate_stream_id": false,
+        "original_mapping_status": "原档计算已核验"
+      }
+    }
+  ]
+}

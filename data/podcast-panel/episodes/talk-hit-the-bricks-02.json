@@ -1,0 +1,156 @@
+{
+  "show": "../shows/talk-hit-the-bricks-02.json",
+  "srt": "../../../outputs/电台谈话Opus/Hit the Bricks_第2集.srt",
+  "wav": "../../../outputs/电台谈话Opus/Hit the Bricks_第2集.opus",
+  "audio": "../../../outputs/电台谈话-电台面板成片/制作/031-Hit-the-Bricks-02/统一响度-原版.m4a",
+  "roles_json": "../../../outputs/电台谈话-电台面板成片/制作/031-Hit-the-Bricks-02/roles.json",
+  "episode_code": "EP.02",
+  "title_en": "HIT THE BRICKS #02",
+  "title_zh": "铁砖秀 · 第 2 集",
+  "slot_segments": [
+    {
+      "start": 339.67,
+      "end": 345.71,
+      "slot": "studio",
+      "name": "JOHNNY",
+      "channel_label": "PRODUCER",
+      "initial": "J"
+    },
+    {
+      "start": 406.594,
+      "end": 648.704,
+      "slot": "caller",
+      "name": "CALLER 1",
+      "channel_label": "LINE 1",
+      "initial": "C"
+    },
+    {
+      "start": 649.284,
+      "end": 709.954,
+      "slot": "caller",
+      "name": "EMIL",
+      "channel_label": "LINE 2",
+      "initial": "E"
+    },
+    {
+      "start": 709.954,
+      "end": 862.064,
+      "slot": "caller",
+      "name": "MARIE",
+      "channel_label": "LINE 3",
+      "initial": "M"
+    },
+    {
+      "start": 871.694,
+      "end": 1043.334,
+      "slot": "caller",
+      "name": "CTE CALLER",
+      "channel_label": "LINE 4",
+      "initial": "C"
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "海牛队风波：多姆的辩护"
+    },
+    {
+      "start": 148.9,
+      "title": "按摩旧事与工作边界"
+    },
+    {
+      "start": 257.26,
+      "title": "可可往事与约翰尼救场"
+    },
+    {
+      "start": 399.194,
+      "title": "热线一：体育与竞技"
+    },
+    {
+      "start": 501.894,
+      "title": "多姆自述：女生体育与善举"
+    },
+    {
+      "start": 649.284,
+      "title": "热线二：埃米尔的反问"
+    },
+    {
+      "start": 709.954,
+      "title": "热线三：玛丽登场"
+    },
+    {
+      "start": 871.694,
+      "title": "热线四：脑损伤争论"
+    },
+    {
+      "start": 927.354,
+      "title": "家人的担忧与多姆的回忆"
+    },
+    {
+      "start": 1044.294,
+      "title": "铁砖荐彩与赞助商"
+    }
+  ],
+  "notes": [
+    {
+      "start": 15.7,
+      "end": 23.0,
+      "title": "罪恶城海牛队",
+      "text": "Manatees 沿用官中「海牛队」，本集风波围绕球队球员展开。"
+    },
+    {
+      "start": 342.0,
+      "end": 350.0,
+      "title": "约翰尼 · 制作人",
+      "text": "Johnny 是节目制作人，在多姆越说越远时把话题拉回现场。"
+    },
+    {
+      "start": 679.4,
+      "end": 686.8,
+      "title": "D.N.A. · 暂用称呼",
+      "text": "原声逐字母念出 D.N.A.，所指人物的全名与球队尚未确认。"
+    },
+    {
+      "start": 834.6,
+      "end": 842.0,
+      "title": "孟乔森 → 猛嚼森",
+      "text": "多姆把 Munchausen 改造成吃东西的谐音，接着嘲讽玛丽吃千层面。"
+    },
+    {
+      "start": 877.0,
+      "end": 884.6,
+      "title": "CTE · 争论线索",
+      "text": "这一通来电提起 CTE；多姆随后把家人的担忧也说成针对自己的阴谋。"
+    },
+    {
+      "start": 1072.2,
+      "end": 1079.2,
+      "title": "铁砖荐彩 · 小于盘口",
+      "text": "under 指押低于给定数值；本次推荐把两项球员数据串在一起下注。"
+    }
+  ],
+  "preview_timestamps": [
+    18.2,
+    202.4,
+    343.0,
+    650.5,
+    681.0,
+    836.0,
+    856.4,
+    857.4,
+    879.0,
+    1092.2
+  ],
+  "clip_segments": [
+    [
+      852.5,
+      862.0
+    ]
+  ],
+  "clip_frame_timestamps": [
+    854.5,
+    856.4,
+    857.4,
+    860.2
+  ]
+}

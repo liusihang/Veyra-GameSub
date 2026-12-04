@@ -1,0 +1,120 @@
+{
+  "show": "../shows/talk-she-got-assets-01.json",
+  "srt": "../../../outputs/电台谈话Opus/She Got Assets_第1集.srt",
+  "wav": "../../../outputs/电台谈话Opus/She Got Assets_第1集.opus",
+  "audio": "../../../outputs/电台谈话-电台面板成片/制作/026-She-Got-Assets-01/统一响度-原版.m4a",
+  "roles_json": "../../../outputs/电台谈话-电台面板成片/制作/026-She-Got-Assets-01/roles.json",
+  "episode_code": "EP.01",
+  "title_en": "SHE GOT ASSETS #01",
+  "title_zh": "婀娜多“资” · 第 1 集",
+  "slot_segments": [
+    {
+      "start": 145.58,
+      "end": 313.2,
+      "slot": "guest",
+      "name": "DR.RAFFERTY",
+      "channel_label": "GUEST 1",
+      "initial": "R"
+    },
+    {
+      "start": 395.924,
+      "end": 796.334,
+      "slot": "guest",
+      "name": "JONATHAN",
+      "channel_label": "GUEST 2",
+      "initial": "J"
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "title": "开场：恋爱看收入档次"
+    },
+    {
+      "start": 78.08,
+      "title": "多层次营销与禁足链"
+    },
+    {
+      "start": 119.18,
+      "title": "把男人的钱搞到手"
+    },
+    {
+      "start": 145.58,
+      "title": "拉弗蒂医生：焕新套餐"
+    },
+    {
+      "start": 225.56,
+      "title": "医美定价与投资回报"
+    },
+    {
+      "start": 313.88,
+      "title": "蒂什的经费妙招"
+    },
+    {
+      "start": 351.654,
+      "title": "男人为什么还在说话"
+    },
+    {
+      "start": 395.924,
+      "title": "乔纳森：永生与生物黑客"
+    },
+    {
+      "start": 511.114,
+      "title": "惊人的改造与健康宣言"
+    },
+    {
+      "start": 686.534,
+      "title": "直视太阳与后宫理论"
+    }
+  ],
+  "notes": [
+    {
+      "start": 95.66,
+      "end": 103.0,
+      "title": "塞西莉娅 · 塞勒丽卡",
+      "text": "品牌创始人标准名为理查森，节目英文称 Richards。"
+    },
+    {
+      "start": 108.38,
+      "end": 116.3,
+      "title": "禁足链 · Lockdown Links",
+      "text": "监禁脚环复刻成首饰，假释官泰还成了头号投资人。"
+    },
+    {
+      "start": 153.0,
+      "end": 160.0,
+      "title": "拉弗蒂医生 · Dr. Rafferty",
+      "text": "用医美话术包装高价套餐，蒂什听到的却全是商机。"
+    },
+    {
+      "start": 403.0,
+      "end": 411.0,
+      "title": "乔纳森 · Jonathan",
+      "text": "这位嘉宾只报名字，节目用他调侃网红养生与永生承诺。"
+    },
+    {
+      "start": 788.0,
+      "end": 794.0,
+      "title": "Let’s go! · 成了！",
+      "text": "乔纳森兴奋起哄，蒂什接着补充理想型，并非叫人离开。"
+    }
+  ],
+  "preview_timestamps": [
+    10.5,
+    110.0,
+    155.0,
+    404.0,
+    533.0,
+    788.5
+  ],
+  "clip_segments": [
+    [
+      787.8,
+      798.0
+    ]
+  ],
+  "clip_frame_timestamps": [
+    788.5,
+    790.5
+  ]
+}

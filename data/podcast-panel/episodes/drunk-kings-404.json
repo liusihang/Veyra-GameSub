@@ -1,0 +1,114 @@
+{
+  "show": "../shows/drunk-kings-404.json",
+  "source_srt": "../../../outputs/播客WAV/Drunk Kings_Episode #404 - DWNPLY.srt",
+  "srt": "../../../outputs/Drunk-Kings-电台面板成片/制作/404/渲染字幕.srt",
+  "wav": "../../../outputs/播客WAV/Drunk Kings_Episode #404 - DWNPLY.wav",
+  "audio": "../../../outputs/Drunk-Kings-电台面板成片/制作/404/统一响度.m4a",
+  "roles_json": "../../../outputs/Drunk-Kings-电台面板成片/制作/404/roles.json",
+  "episode_code": "EP.404",
+  "title_en": "DWNPLY",
+  "title_zh": "D调",
+  "chapters": [
+    {
+      "start": 0.16,
+      "title": "片头"
+    },
+    {
+      "start": 17.96,
+      "title": "主持人开场"
+    },
+    {
+      "start": 56.76,
+      "title": "D 调登场"
+    },
+    {
+      "start": 100.8,
+      "title": "售罄与出卖"
+    },
+    {
+      "start": 130.08,
+      "title": "MV 里的车"
+    },
+    {
+      "start": 228.17,
+      "title": "《防弹头套》怎么写成"
+    },
+    {
+      "start": 311.4,
+      "title": "丹特·弗雷什视频风波"
+    },
+    {
+      "start": 481.04,
+      "title": "兄弟快问快答"
+    },
+    {
+      "start": 579.4,
+      "title": "尾声"
+    }
+  ],
+  "notes": [
+    {
+      "start": 100.8,
+      "end": 110.48,
+      "title": "Sold out · 售罄与出卖",
+      "text": "球鞋卖光是 sold out；D调借这个词指美金多姿出卖了自己。"
+    },
+    {
+      "start": 192.04,
+      "end": 199.96,
+      "title": "26.2 · 马拉松",
+      "text": "全程马拉松约 26.2 英里，主持人拿这个数字当杯数。"
+    },
+    {
+      "start": 239.12,
+      "end": 246.84,
+      "title": "《防弹头套》",
+      "text": "英文全名为 Bulletproof Ski Mask，D调在这里说了简称 Bulletproof Ski。"
+    },
+    {
+      "start": 472.28,
+      "end": 478.24,
+      "title": "强西 · 馋西施",
+      "text": "D调把 Chacey's（馋西施）说成 Chauncies（强西），DJ EFN 随即纠正。"
+    },
+    {
+      "start": 595.96,
+      "end": 600.68,
+      "title": "卡迪魁 · Cardiaque",
+      "text": "两位主持人最后一起向节目里喝的卡迪魁酒致意。"
+    }
+  ],
+  "preview_timestamps": [
+    9.9,
+    21.6,
+    61.1,
+    113.8,
+    115.4,
+    194.0,
+    346.0,
+    396.0,
+    429.25,
+    429.9,
+    475.5,
+    597.2,
+    605.0
+  ],
+  "clip_segments": [
+    [
+      110.0,
+      119.0
+    ],
+    [
+      425.0,
+      434.0
+    ]
+  ],
+  "clip_frame_timestamps": [
+    113.6,
+    114.466666667,
+    115.4,
+    428.7,
+    429.4,
+    429.9
+  ]
+}

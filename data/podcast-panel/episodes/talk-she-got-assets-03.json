@@ -1,0 +1,146 @@
+{
+  "show": "../shows/talk-she-got-assets-03.json",
+  "srt": "../../../outputs/电台谈话Opus/She Got Assets_第3集.srt",
+  "wav": "../../../outputs/电台谈话Opus/She Got Assets_第3集.opus",
+  "audio": "../../../outputs/电台谈话-电台面板成片/制作/028-She-Got-Assets-03/统一响度-原版.m4a",
+  "roles_json": "../../../outputs/电台谈话-电台面板成片/制作/028-She-Got-Assets-03/roles.json",
+  "episode_code": "EP.03",
+  "title_en": "SHE GOT ASSETS #03",
+  "title_zh": "婀娜多“资” · 第 3 集",
+  "slot_segments": [
+    {
+      "start": 140.66,
+      "end": 364.02,
+      "slot": "guest",
+      "name": "KENDRA",
+      "channel_label": "GUEST",
+      "initial": "K",
+      "dialogue_label": "GUEST · KENDRA"
+    },
+    {
+      "start": 454.434,
+      "end": 536.534,
+      "slot": "tish",
+      "name": "TISH",
+      "channel_label": "AUNTIE",
+      "initial": "T",
+      "dialogue_label": "AUNTIE · TISH"
+    },
+    {
+      "start": 564.267,
+      "end": 750.467,
+      "slot": "guest",
+      "name": "VANESSA",
+      "channel_label": "REPORT",
+      "initial": "V",
+      "dialogue_label": "REPORT · VANESSA"
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "开场：战士阶段与策略局"
+    },
+    {
+      "start": 66.92,
+      "title": "赚那个男人的钱：雄风蜂蜜"
+    },
+    {
+      "start": 140.66,
+      "title": "肯德拉做客：独家配方"
+    },
+    {
+      "start": 209.12,
+      "title": "营销包装与武器双关"
+    },
+    {
+      "start": 266.32,
+      "title": "临床测试与八位数增长"
+    },
+    {
+      "start": 378.554,
+      "title": "毒姨妈：应对已读不回"
+    },
+    {
+      "start": 471.354,
+      "title": "谜语动态与三小时十三分钟"
+    },
+    {
+      "start": 543.187,
+      "title": "男人太疯了：游艇上的意外"
+    },
+    {
+      "start": 674.517,
+      "title": "瓦妮莎解读小腿假体"
+    },
+    {
+      "start": 750.467,
+      "title": "尾声：把钱赚到手"
+    }
+  ],
+  "notes": [
+    {
+      "start": 84.55,
+      "end": 93.0,
+      "title": "雄风蜂蜜 · Virility Honey",
+      "text": "虚构保健品，一包七十九美元；蒂什还投了六成积蓄。"
+    },
+    {
+      "start": 193.8,
+      "end": 202.8,
+      "title": "适应原 · Adaptogenic",
+      "text": "肯德拉用成分术语搪塞，蒂什立刻把含糊回答当成科学。"
+    },
+    {
+      "start": 223.2,
+      "end": 230.5,
+      "title": "导弹与飞弹",
+      "text": "同一个英语单词换种读法，两人硬说这是两种武器。"
+    },
+    {
+      "start": 385.1,
+      "end": 393.5,
+      "title": "毒姨妈 · Aunt Arlene",
+      "text": "蒂什借亡故姨妈的口吻，给出越来越离谱的感情建议。"
+    },
+    {
+      "start": 639.607,
+      "end": 646.6,
+      "title": "西语 · niñitas",
+      "text": "带指小语气的“小姑娘们”，这里指奔着财富来的年轻女孩。"
+    },
+    {
+      "start": 654.0,
+      "end": 663.0,
+      "title": "小腿汁 · Calf Juice",
+      "text": "节目对假体破裂喷溅物的夸张叫法，下一句还特意复述。"
+    }
+  ],
+  "preview_timestamps": [
+    10.2,
+    151.5,
+    172.0,
+    197.2,
+    227.0,
+    388.0,
+    640.4,
+    655.0,
+    778.7
+  ],
+  "clip_segments": [
+    [
+      169.0,
+      179.0
+    ],
+    [
+      637.0,
+      647.0
+    ]
+  ],
+  "clip_frame_timestamps": [
+    171.8,
+    172.8,
+    640.4,
+    643.0
+  ]
+}

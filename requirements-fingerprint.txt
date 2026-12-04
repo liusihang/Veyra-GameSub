@@ -1,0 +1,4 @@
+-r requirements.txt
+# Preparation acceleration only; SQLite library needs no Numba at runtime.
+numba>=0.61,<1
+# Also install libopus on the preparation machine (e.g. brew install opus).

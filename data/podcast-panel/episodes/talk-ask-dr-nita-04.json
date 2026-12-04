@@ -1,0 +1,144 @@
+{
+  "show": "../shows/talk-ask-dr-nita-04.json",
+  "srt": "../../../outputs/电台谈话Opus/Ask Dr. Nita_第4集.srt",
+  "wav": "../../../outputs/电台谈话Opus/Ask Dr. Nita_第4集.opus",
+  "audio": "../../../outputs/电台谈话-电台面板成片/制作/024-Ask-Dr-Nita-04/统一响度-原版.m4a",
+  "roles_json": "../../../outputs/电台谈话-电台面板成片/制作/024-Ask-Dr-Nita-04/roles.json",
+  "episode_code": "EP.04",
+  "title_en": "ASK DR. NITA #04",
+  "title_zh": "妮塔医生问诊 · 第 4 集",
+  "slot_segments": [
+    {
+      "start": 68.04,
+      "end": 274.64,
+      "slot": "caller",
+      "name": "JASMINE",
+      "channel_label": "LINE 1",
+      "initial": "J",
+      "dialogue_label": "贾丝敏·虾波"
+    },
+    {
+      "start": 292.234,
+      "end": 464.394,
+      "slot": "caller",
+      "name": "CALLER 2",
+      "channel_label": "LINE 2",
+      "initial": "2",
+      "dialogue_label": "二号来电"
+    },
+    {
+      "start": 502.927,
+      "end": 747.587,
+      "slot": "caller",
+      "name": "FABRICIO",
+      "channel_label": "GUEST",
+      "initial": "F",
+      "dialogue_label": "法布里西奥"
+    }
+  ],
+  "chapters": [
+    {
+      "start": 0,
+      "title": "片头：妮塔医生热线"
+    },
+    {
+      "start": 33.88,
+      "title": "小古巴酒吧见闻"
+    },
+    {
+      "start": 68.04,
+      "title": "一号来电：贾丝敏的假名"
+    },
+    {
+      "start": 111.24,
+      "title": "切西餐厅与梦中三明治"
+    },
+    {
+      "start": 222.02,
+      "title": "角色扮演与鸡尾酒虾"
+    },
+    {
+      "start": 281.794,
+      "title": "二号来电：布鲁斯·斯佩德电影"
+    },
+    {
+      "start": 400.934,
+      "title": "故事结构与安全感"
+    },
+    {
+      "start": 470.487,
+      "title": "前任打卡点：法布里西奥"
+    },
+    {
+      "start": 545.227,
+      "title": "球员淋浴与更衣室往事"
+    },
+    {
+      "start": 748.267,
+      "title": "本集回顾与告别"
+    }
+  ],
+  "notes": [
+    {
+      "start": 90.51,
+      "end": 97.5,
+      "title": "贾丝敏·虾波",
+      "text": "先脱口说 Shrimp，再添上 o，假名的临场改口。"
+    },
+    {
+      "start": 132.0,
+      "end": 139.0,
+      "title": "切西餐厅 · Chasey’s",
+      "text": "贾丝敏梦中那块长着手脚的三明治，就来自这家餐厅。"
+    },
+    {
+      "start": 191.66,
+      "end": 198.18,
+      "title": "色饿 · horngry",
+      "text": "把 horny 与 hungry 拼在一起，两种饥渴合为一词。"
+    },
+    {
+      "start": 337.0,
+      "end": 344.0,
+      "title": "布鲁斯·斯佩德",
+      "text": "来电者沉迷的演员；侦探电影是这通热线的包袱。"
+    },
+    {
+      "start": 491.087,
+      "end": 498.2,
+      "title": "前任打卡点",
+      "text": "足球球星法布里西奥也是妮塔的前任。"
+    },
+    {
+      "start": 533.747,
+      "end": 539.067,
+      "title": "葡语调情",
+      "text": "coisa gostosa 是亲昵夸赞，本场译作「真是个尤物」。"
+    }
+  ],
+  "preview_timestamps": [
+    10.5,
+    91.2,
+    193.7,
+    302.8,
+    462.0,
+    505.1,
+    535.0,
+    746.6,
+    776.5
+  ],
+  "clip_segments": [
+    [
+      458,
+      465
+    ],
+    [
+      530,
+      537
+    ]
+  ],
+  "clip_frame_timestamps": [
+    462,
+    535
+  ]
+}

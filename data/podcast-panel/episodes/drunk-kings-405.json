@@ -1,0 +1,92 @@
+{
+  "show": "../shows/drunk-kings-405.json",
+  "srt": "../../../outputs/Drunk-Kings-电台面板成片/制作/405/仅渲染用.srt",
+  "wav": "../../../outputs/播客WAV/Drunk Kings_Episode #405 - Wax.wav",
+  "audio": "../../../outputs/Drunk-Kings-电台面板成片/制作/405/统一响度.m4a",
+  "roles_json": "../../../outputs/Drunk-Kings-电台面板成片/制作/405/roles.json",
+  "episode_code": "EP.405",
+  "title_en": "WAX",
+  "title_zh": "韦克斯",
+  "chapters": [
+    {
+      "start": 0.16,
+      "title": "片头"
+    },
+    {
+      "start": 18.56,
+      "title": "制作人登场"
+    },
+    {
+      "start": 94.4,
+      "title": "美金多姿与《脏病传播》"
+    },
+    {
+      "start": 160.16,
+      "title": "红心杰克的录音室"
+    },
+    {
+      "start": 238.12,
+      "title": "兄弟快问快答"
+    },
+    {
+      "start": 335.32,
+      "title": "从 DJ 到制作人"
+    },
+    {
+      "start": 380.54,
+      "title": "住在录音室？"
+    },
+    {
+      "start": 405.42,
+      "title": "尾声"
+    }
+  ],
+  "notes": [
+    {
+      "start": 94.4,
+      "end": 101.64,
+      "title": "美金多姿 · Real Dimez",
+      "text": "韦克斯合作的双人组合：贝拉克斯与柔茜。"
+    },
+    {
+      "start": 144.48,
+      "end": 150.2,
+      "title": "《脏病传播》 · Cooties",
+      "text": "主持人把歌名当成普通词，追问是不是碰一下就会染上的“脏病”。"
+    },
+    {
+      "start": 190.6,
+      "end": 197.88,
+      "title": "斧头唱片 · AXXXE Records",
+      "text": "旧录音室名拼作 AXXXE；韦克斯拿 axe 和 ass 的近音打趣。"
+    },
+    {
+      "start": 241.88,
+      "end": 246.32,
+      "title": "卡迪魁 · Cardiaque",
+      "text": "酒名听起来像 cardiac，接出 cardiac arrest（心脏骤停）的玩笑。"
+    }
+  ],
+  "preview_timestamps": [
+    9.7,
+    24.65,
+    107.85,
+    145.9,
+    242.65,
+    356.25,
+    406.15
+  ],
+  "clip_segments": [
+    [
+      137.5,
+      153.5
+    ]
+  ],
+  "clip_frame_timestamps": [
+    140.3,
+    141.5,
+    144.633333333,
+    145.0,
+    145.9
+  ]
+}

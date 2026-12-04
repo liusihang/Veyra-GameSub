@@ -1,0 +1,6 @@
+-r requirements.txt
+ijson>=3.3,<4
+dashscope==2.1.2
+lingua-language-detector==2.2.0
+# Used only for the local Silero speech-presence quality check. No Whisper ASR is invoked.
+faster-whisper>=1.2,<2

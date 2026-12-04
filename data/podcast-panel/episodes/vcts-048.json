@@ -1,0 +1,29 @@
+{
+  "show": "../shows/vice-city-true-stories-048.json",
+  "srt": "../../../outputs/gta6-translate/safe-vcts-user-review-2026-12-01/delivery/020 - Vice City True Stories - Episode #048 - The Last Frontier.srt",
+  "wav": "../../../outputs/播客WAV/Vice City True Stories_Episode #048 - The Last Frontier.wav",
+  "audio": "../../../outputs/Vice-City-True-Stories-电台面板成片/制作/048/统一响度.m4a",
+  "roles_json": "../../../outputs/Vice-City-True-Stories-电台面板成片/制作/048/roles.json",
+  "episode_code": "EP.048",
+  "title_en": "THE LAST FRONTIER",
+  "title_zh": "最后的飞地",
+  "chapters": [
+    {"start": 0.28, "title": "片头"},
+    {"start": 51.40, "title": "驶入大草泽"},
+    {"start": 93.64, "title": "渔民如何谋生"},
+    {"start": 180.14, "title": "祖传的走私生意"},
+    {"start": 241.96, "title": "从捕蟹到国际进口"},
+    {"start": 397.18, "title": "一夜暴富"},
+    {"start": 458.04, "title": "陌生人与大草泽行动"},
+    {"start": 533.96, "title": "沉寂与臭猿"},
+    {"start": 571.60, "title": "尾声"}
+  ],
+  "notes": [
+    {"start": 160.58, "end": 167.14, "title": "拜特酒馆", "text": "“饮水点”也是酒馆的俗称，所以下一句特意说这儿不供水。"},
+    {"start": 202.94, "end": 210.02, "title": "臭猿 · Skunk Ape", "text": "节目把臭猿说成雷奥奈达沼泽里的大脚怪，罗比还拿它招揽游客。"},
+    {"start": 294.24, "end": 300.00, "title": "福斯特谷", "text": "旁白借供应链和物流术语，把沼泽走私说得像科技产业。"},
+    {"start": 406.30, "end": 410.06, "title": "大草泽的“草”", "text": "英语 grass 既是草，也是大麻的俚语，正好扣住大草泽的地名。"},
+    {"start": 527.12, "end": 533.96, "title": "闭紧嘴", "text": "鱼张嘴会上钩，人开口可能被抓，两种“被逮住”都叫 caught。"}
+  ],
+  "preview_timestamps": [45.70, 61.20, 101.40, 297.90, 589.50]
+}
