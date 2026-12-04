@@ -1,0 +1,43 @@
+# Multiple subtitle resources
+
+The sidecar accepts `--resources GameSub/resources.json --language zh-Hans veyra-worker`. GameSubController selects this manifest when present and retains legacy single-library selection otherwise. See resources.example.json for independent radio and NPC packs and the disabled optional police_target adapter.
+
+Each resource owns its library connection, tracker, presentation state and one pending window. Compatible PCM/landmarks share a window cache; specialized target enhancement remains local. Same-source duplicates are suppressed without comparing scores across algorithms. The event includes channels[] plus newline-composed legacy source/translation fields; the existing single subtitle region remains in use.
+
+Publish new files into versioned directories, validate their resource_id/audio_revision, then atomically replace the manifest with revised paths/revision. Only changed modules restart. Disabled modules need no files. Optional failures emit resource_error and healthy channels continue. All-module failure emits error. Manifest reload is checked once per second.
+
+Subtitle packs use subtitle_cue(audio_id,a,b,src,zh,speaker). Fingerprint metadata and language metadata must agree on resource_id/audio_revision. No language conversion is performed at runtime. The example has explicit simplified fallback.
+
+NPC resources can additionally bind `conversations`, a small versioned JSON catalog with the same resource_id/audio_revision. The catalog derives numbered topic/role slots from decoded game configuration and maps existing audio IDs to context and voice. Analysis playlist pairings and their artificial splice gaps are not runtime timing evidence. Publish the catalog in a new directory and change only the NPC revision/path; fingerprint and subtitle files stay reusable.
+
+Both NPC modes share conversation_completion.py for global/scoped matching, role/voice constraints, and bounded same-text short-response completion. An established scene may complete one known short reply even when its own acoustic observations are missing. Ambiguous text, missing scene context and same-role setup variations are not guessed.
+
+Precision (the default) additionally gates current mixed-audio level and verifies time-aligned target fingerprints before seeding or updating a scene. The current level thresholds are -42 dBFS to acquire and -48 dBFS to continue, requiring 60 ms of consecutive 20 ms AC-energy frames in the latest 0.5 s. These are audibility thresholds, not source separation, distance or calibrated error probabilities. A quieter known reply may still be completed; sound below the continuation threshold clears it.
+
+Both modes permit bounded same-recording continuation up to 2 s and a single predicted reply up to 4 s under the existing script constraints. Precision prediction leases also expire 0.6 s after the most recent submitted audio window, bounded by the reply end. Newly received quiet audio stops visible text. Reset/gap/interruption clears state. Roles remain internal and never prefix subtitle text. Radio presentation is unchanged.
+
+Changed Python modules need a sidecar restart; resource-manifest hot reload does not reload code. Existing conversation JSON, fingerprints and subtitles stay reusable. Current validation includes masked real replies, gain/masking controls, a 71 s original gameplay mix, and an actual one-process VASR mode roundtrip. No Windows build/install was performed in this correction. See GTA6Sub/reports/npc-dual-completion-2026-12-04.md; earlier reports describe historical policies, including the superseded no-prediction interpretation.
+
+The landmark path needs only existing runtime dependencies. compact and police_target additionally need Numba and a compatible compact index. police_target requires reference assets and soundfile/libopus. These remain opt-in and have not been included in a newly built Windows package in this task.
+
+The root project contains scripts/split_resource_pack.py, scripts/smoke_multi_resources.py and tests/test_multi_resources.py. Existing embedded worker/OBS tests still cover current appearance, future-PCM, cue-end and replay behavior. Full change/acceptance report: GTA6Sub/reports/multi-resource-subtitles-2026-12-04.md.
+
+## Selectable NPC policy (2026-12-04)
+
+The current source adds a persistent NPC mode under Settings → Playback → Subtitles, plus a rebindable Shift+F8 toggle. Both modes perform conversation completion; precision is the default and adds conservative current-sound admission. Only one policy runs, sharing the same open audio/subtitle databases. Mode changes invalidate NPC in-flight results and presentation without resetting radio recognition or capture.
+
+VASR Config accepts npc_mode (precision or completion) and npc_mode_revision (nonnegative integer); caption events echo both. Receivers reject stale revisions, including rapid A→B→A. Partial configuration and RESET/GAP preserve selection. Resource reloads inherit it. A UI-capable update requires rebuilding the player and deploying its QML and Python together; this source update has not been built/installed on Windows. See GTA6Sub/reports/npc-dual-completion-2026-12-04.md for the corrected semantics and current acceptance.
+
+## Native audio and per-channel enhancement (2026-12-04)
+
+The worker keeps `ready.protocol=1` for shipped hosts and advertises `audio_protocols:[1,2]`. A new host selects PCM protocol 2 in Config with `sample_rate`, `channels`, `channel_mask` (WAVE speaker mask) and `sample_format:"f32le"`. The current Veyra tap supplies 48 kHz interleaved float PCM before output gain/mute. GameSubController sends these samples without its ASR downmix when protocol 2 is advertised. Older workers retain the existing 16 kHz mono transfer; ordinary ASR continues to use that original path.
+
+Protocol 2 supports 1–8 channels, up to 16,384 payload bytes per frame. Frame counts, scheduling, warmup and retained history use PCM frames at the declared sample rate, not the number of interleaved floats. Credits still refund consumed bytes independently of matching, with the host retaining 128 ms of format-dependent credit. RESET, gaps and format changes invalidate in-flight recognition. Speaker masks and original timestamps travel with the capture window; legacy resources derive the previous front/center-weighted mono mix.
+
+`police_target` keeps the multichannel window through resampling to the index rate. Each queried channel has its own raw, target-enhanced and high-density rescue extraction. A verified mid discovery keeps the fast path; otherwise individual channels are queried, sharing bounded posting/reference caches. Identical views are not recomputed. Different IDs or incompatible source positions across rescue views are ambiguous; no new identity is elected. Channel hash counts are not added and Tracker receives only one Evidence per timestamp, preserving ordinary temporal confirmation and switching rules.
+
+Native wire and per-channel software checks are in the root `tests/test_stereo_audio.py`. Windows host compilation, real capture and runtime dependencies still require validation in the target Windows package; these source changes do not update an installed player.
+
+## Police metadata after recognition (2026-12-04)
+
+An optional `police_metadata` path binds the schema-3 audio metadata database read-only. Confirmed asset IDs resolve dispatch event sets or native speech contexts; candidate matches never change police status. The shared state reducer retains each fact's own timestamp, reports conflicting rule/PCM associations conservatively, and clears with RESET/GAP. `event:"police"` carries the status independently of subtitle availability. The native host's new `gameSubPolice` bridge supplies it to the existing HUD; this source change requires a rebuilt host. See HUD.md and GTA6Sub/reports/police-metadata-ui-2026-12-04.md for the post-recognition API and actual validation.

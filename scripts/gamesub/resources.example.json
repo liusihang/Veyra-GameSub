@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "resources": [
+    {
+      "id": "radio",
+      "enabled": true,
+      "revision": "2026-12-04",
+      "backend": "landmark",
+      "priority": 10,
+      "database": "radio/2026-12-04/fingerprints.sqlite",
+      "subtitles": {
+        "zh-Hans": "radio/2026-12-04/subtitles.zh-Hans.sqlite",
+        "default": "radio/2026-12-04/subtitles.zh-Hans.sqlite"
+      }
+    },
+    {
+      "id": "npc",
+      "enabled": true,
+      "revision": "2026-12-04-conversation-v1",
+      "backend": "landmark",
+      "priority": 20,
+      "database": "npc/2026-12-04/fingerprints.sqlite",
+      "conversations": "npc/2026-12-04-conversation-v1/conversations.json",
+      "subtitles": {
+        "zh-Hans": "npc/2026-12-04/subtitles.zh-Hans.sqlite",
+        "default": "npc/2026-12-04/subtitles.zh-Hans.sqlite"
+      }
+    },
+    {
+      "id": "police",
+      "police_metadata": "police/音频元数据.sqlite",
+      "enabled": false,
+      "revision": "prototype",
+      "backend": "police_target",
+      "priority": 30,
+      "database": "police/fingerprints.sqlite",
+      "subtitles": {
+        "zh-Hans": "police/subtitles.zh-Hans.sqlite",
+        "default": "police/subtitles.zh-Hans.sqlite"
+      },
+      "config": {
+        "max_postings": 1000
+      },
+      "index": "police/compact-postings",
+      "references": "police/reference-assets"
+    }
+  ]
+}

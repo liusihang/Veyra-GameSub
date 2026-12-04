@@ -84,3 +84,10 @@ class Tracker:
             else:
                 self.line=Timeline('SWITCHING' if relocating or old.state in ('LOCKED','SWITCHING') else old.state)
         return self.line
+
+    def accept_verified(self,match,now):
+        """Adopt a candidate independently verified against current captured audio."""
+        expected=self.expected(now)
+        if expected is None or expected[0]!=match.audio_id or abs(expected[1]-match.offset_seconds)>=self.cfg.jump:
+            self.revision+=1
+        self._lock(match,match.offset_seconds,now)

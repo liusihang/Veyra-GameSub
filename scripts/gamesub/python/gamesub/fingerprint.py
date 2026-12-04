@@ -11,9 +11,17 @@ from .overlap import verify_position
 
 HOP=256
 
-def mono(y, rate, target):
+def mono(y, rate, target, channel_mask=0):
     y=np.asarray(y,dtype='float32')
-    if y.ndim==2: y=y.mean(axis=1)
+    if y.ndim==2:
+        if channel_mask and y.shape[1]>2:
+            speakers=[1<<bit for bit in range(18) if channel_mask & (1<<bit)]
+            if len(speakers)!=y.shape[1]:raise ValueError('PCM channel mask differs from channel count')
+            center=bool(channel_mask & 4)
+            weights=np.array([.625 if s==4 else ((.1875 if center else .5) if s in (1,2) else 0.)
+                              for s in speakers],dtype='float32')
+            y=y@weights
+        else:y=y.mean(axis=1)
     if rate != target:
         g=gcd(rate,target)
         y=resample_poly(y,target//g,rate//g)
@@ -72,7 +80,40 @@ class Library:
 
     def _hashes(self,y,an):
         if len(y)<512 or not np.any(y): return []
+        cache = getattr(self, 'query_cache', None)
+        if cache is not None:
+            return cache.hashes(y, self.cfg, an)
         return landmarks2hashes(an.peaks2landmarks(an.find_peaks(y,self.cfg.rate)))
+
+    def cues(self, audio_id):
+        subtitles = getattr(self, 'subtitle_db', None)
+        if subtitles is not None:
+            return subtitles.execute('SELECT a,b,src,zh,speaker FROM subtitle_cue WHERE audio_id=? ORDER BY a',
+                                     (audio_id,)).fetchall()
+        return self.db.execute('SELECT a,b,src,zh,speaker FROM cue WHERE n=? ORDER BY a',
+                               (self.by_id[audio_id],)).fetchall()
+
+    def close(self):
+        if getattr(self, 'police_metadata', None) is not None:
+            self.police_metadata.close()
+        if getattr(self, 'subtitle_db', None) is not None:
+            self.subtitle_db.close()
+        self.db.close()
+
+    def _postings(self,h):
+        rows=self.db.execute('SELECT n,t FROM fp WHERE h=? LIMIT ?', (h,self.cfg.max_postings+1)).fetchall()
+        return () if len(rows)>self.cfg.max_postings else rows
+
+    def _votes(self,query):
+        votes=defaultdict(list)
+        for h,ts in query.items():
+            for n,rt in self._postings(h):
+                for qt in ts:
+                    votes[n,rt-qt].append((h,qt))
+        scores=Counter()
+        for (n,d),hits in votes.items():
+            for b in (d-1,d,d+1): scores[n,b]+=len(hits)
+        return votes,scores
 
     def add(self,path,id,title=None,info=None):
         import soundfile as sf
@@ -142,19 +183,10 @@ class Library:
             for t,h in hashes(y[shift:]):
                 query[int(h)].add(int(t))  # phase difference <= half a frame
         if not query: return Evidence()
-        votes=defaultdict(list)
         # Bound popular-hash fanout deterministically, with the B-tree's prefix lookup.
-        for h,ts in query.items():
-            rows=self.db.execute('SELECT n,t FROM fp WHERE h=? LIMIT ?', (h,c.max_postings+1)).fetchall()
-            if len(rows)>c.max_postings: continue
-            for n,rt in rows:
-                for qt in ts:
-                    votes[n,rt-qt].append((h,qt))
+        votes,scores=self._votes(query)
         if not votes: return Evidence()
         # Combine ±1 frame, then compare independent positions INCLUDING positions within a track.
-        scores=Counter()
-        for (n,d),hits in votes.items():
-            for b in (d-1,d,d+1): scores[n,b]+=len(hits)
         ranked=[]
         # Multiple hashes may share one endpoint. A stray recent hit must not
         # renew a position supported almost entirely by the previous audio.

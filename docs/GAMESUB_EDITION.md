@@ -1,5 +1,7 @@
 # Veyra GameSub Edition（基于 v2.2.2）
 
+**2026-12-04 当前源码：** 我们的电台、播客、NPC、警频字幕与增强 HUD 共用可选的 Qt Quick 显示包，入口为 `GameSub/ui/Hud.qml`。后端、显示包和资源分别更新；主程序只保留音频/时钟接入、画面几何和小型加载器。详见 [独立显示包与接口](../scripts/gamesub/HUD.md)。本次完成源码与本机验证，尚未构建新的 Windows 播放器；以下发行链接仍指向原有版本，旧 EXE 不具备新的加载入口。
+
 [2.2.2-GameSub.2 Windows x64 便携版](https://github.com/liusihang/Veyra-GameSub/releases/tag/v2.2.2-GameSub.2)：解压后，把单独维护的字幕库放到 `GameSub/library.sqlite`，再运行 `veyra_qml_ui.exe`。
 
 本版改进了路人对白盖过电台时的识别：已锁定节目时，用预计位置的原始指纹核对仍然可听见的声音；首次查找时，只有在常规匹配没有结果、也没有明显歧义时才追加查询。两种查询不合并票数。字幕库格式不变；未将实验性的多候选跨窗口识别加入此版本。

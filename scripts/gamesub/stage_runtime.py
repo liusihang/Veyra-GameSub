@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 import urllib.request
 import zipfile
+from package_hud import stage_hud
 
 SOURCE = Path(__file__).resolve().parent
 
@@ -85,6 +86,7 @@ def stage(player_dir, runtime, libs):
         shutil.copytree(SOURCE / 'python' / 'gamesub', layout / 'app' / 'gamesub',
                         ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
         shutil.copy2(SOURCE / 'engine.json', layout)
+        stage_hud(layout / 'ui')
         layout.rename(dest)
     return dest
 

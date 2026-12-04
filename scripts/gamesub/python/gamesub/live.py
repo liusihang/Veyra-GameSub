@@ -2,6 +2,8 @@ import collections, json, threading, time, math
 import numpy as np
 from .fingerprint import Evidence,Library,mono
 from .tracker import Timeline,Tracker
+from .music import song_metadata, song_snapshot
+from .police_metadata import PoliceState
 
 def devices():
     import sounddevice as sd
@@ -43,6 +45,10 @@ def track_source_kind(info):
     refs = metadata.get('refs')
     if isinstance(refs, list):
         categories.update(r['category'] for r in refs if isinstance(r, dict) and isinstance(r.get('category'), str))
+    if metadata.get('source_kind') == 'police' or 'police' in categories:
+        return 'police'
+    if 'music' in categories:
+        return 'music'
     if 'podcast' in categories:
         return 'podcast'
     if categories.intersection(('speech', 'ident', 'banter', 'talk', 'advert', 'news', 'show', 'mixed_radio')):
@@ -55,6 +61,9 @@ class Display:
         self.line=Timeline()
         self.level=-100.
         self.title=''
+        self.music=None
+        self.police_status=None
+        self.police_report=None
         self.source_kind=''
         self.duration=0.
         self.cues=[]
@@ -83,6 +92,8 @@ class Display:
                 matched_hash_count=l.match.matched_hash_count if active else 0,source_text=src if self.bilingual else '',
                 translated_text=zh,speaker=sp,cue_start_seconds=cue_start,cue_end_seconds=cue_end,
                 source_kind=self.source_kind if cue else '',
+                music=song_snapshot(self.music,self.cues,l,self.duration,self.offset,now),
+                police_status=self.police_status,
                 level_db=round(self.level,1),dropped_blocks=self.drops,
                 match_ms=round(self.work_ms,1),diagnostic=self.error,running=self.running)
 
@@ -92,11 +103,20 @@ class Engine:
         self.d=display
         self.tracker=Tracker(lib.cfg)
         self.loaded=None
+        self.police=PoliceState()
+        self.police_origin=None
+        self.police_occurrence=0
         self.last_step=None
+        self.last_evidence=Evidence()
     def reset(self):
         self.tracker=Tracker(self.lib.cfg)
         self.last_step=None
-        with self.d.lock: self.d.line=Timeline()
+        self.last_evidence=Evidence()
+        self.police=PoliceState()
+        self.police_origin=None
+        with self.d.lock:
+            self.d.line=Timeline()
+            self.d.police_status=self.d.police_report=None
     def step(self,y,end):
         c=self.lib.cfg
         start=time.perf_counter()
@@ -106,6 +126,7 @@ class Engine:
         elapsed=None if self.last_step is None else end-self.last_step
         self.last_step=end
         evidence=Evidence() if silent else self.lib.evidence(y,end,self.tracker.expected(end),elapsed)
+        self.last_evidence=evidence
         line=self.tracker.update(evidence,end,silent)
         with self.d.lock:
             self.d.level=level
@@ -114,8 +135,25 @@ class Engine:
                 _,self.d.title,self.d.duration=self.lib.tracks[n]
                 info,=self.lib.db.execute('SELECT info FROM tracks WHERE n=?',(n,)).fetchone() or (None,)
                 self.d.source_kind=track_source_kind(info)
-                self.d.cues=self.lib.db.execute('SELECT a,b,src,zh,speaker FROM cue WHERE n=? ORDER BY a',(n,)).fetchall()
+                self.d.music=song_metadata(info)
+                self.d.cues=self.lib.cues(line.audio_id)
                 self.loaded=line.audio_id
+            catalog=getattr(self.lib,'police_metadata',None)
+            if catalog and line.state=='LOCKED' and line.match and line.match.capture_timestamp==end:
+                origin=end-line.pos
+                previous=self.police_origin
+                occurrence=(previous is None or line.audio_id!=previous[0] or abs(origin-previous[1])>=c.jump)
+                if occurrence:
+                    self.police_origin=(line.audio_id,origin)
+                    self.police_occurrence+=1
+                    report=catalog.for_track(self.lib,line.audio_id)
+                    if report:
+                        report=dict(report,updatedAt=end,occurrence=self.police_occurrence)
+                        self.d.police_report=report
+                        self.police.apply(report)
+                        self.d.police_status=self.police.snapshot()
+                        if hasattr(self.d,'source_kind'):
+                            self.d.source_kind='police'
             self.d.line=line
             self.d.work_ms=(time.perf_counter()-start)*1000
         return evidence.discovery

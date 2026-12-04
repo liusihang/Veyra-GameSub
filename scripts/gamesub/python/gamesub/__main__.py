@@ -6,6 +6,8 @@ from .config import Config
 def main(argv=None):
     p=argparse.ArgumentParser(prog='GameSub')
     p.add_argument('--db',default='library.sqlite'); p.add_argument('--config')
+    p.add_argument('--resources',help='Independent recognition-resource manifest')
+    p.add_argument('--language',default='zh-Hans',choices=('zh-Hans','zh-Hant'))
     sub=p.add_subparsers(dest='cmd',required=True)
     sub.add_parser('devices'); sub.add_parser('list')
     sub.add_parser('veyra-worker', help='从 Veyra 管道读取 PCM 并输出字幕状态')
@@ -29,7 +31,9 @@ def main(argv=None):
     a=p.parse_args(argv)
     if a.cmd=='veyra-worker':
         from .veyra_worker import run
-        return run(a.db,a.config)
+        return run(a.db,a.config,a.resources,a.language)
+    if a.resources:
+        p.error('--resources is currently supported by veyra-worker')
     c=Config.load(a.config)
     if a.cmd in ('listen','replay'):
         if not 0<=a.port<=65535: p.error('--port 应为 0–65535')

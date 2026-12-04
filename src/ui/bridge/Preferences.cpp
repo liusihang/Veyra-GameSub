@@ -318,6 +318,8 @@ bool QmlPlayerBridge::setPreference(const QString& key, const QVariant& value) {
         {"subtitleMargin", {0, 240}}, {"subtitleLines", {0, 8}},
         {"gameSubOffsetMs", {-gameSubOffsetLimitMs, gameSubOffsetLimitMs}}, {"gameSubDisplayMode", {0, 2}},
         {"gameSubSize", {0, 2}}, {"gameSubPosition", {0, 2}},
+        {"gameSubNpcMode", {0, 1}},
+        {"gameSubLyricsEnabled", {0, 1}}, {"gameSubLyricsPosition", {0, 3}},
         {"liveSubtitlePosition", {0, 1}}, {"liveSubtitleX", {0, 100}}, {"liveSubtitleY", {0, 100}},
         {"liveSubtitleSize", {0, 56}}, {"liveSubtitleShadow", {-1, 8}}, {"liveSubtitleLines", {0, 3}},
         // 列表模式 parameter panel width (ProPage splitter); QML clamps it to the window.
@@ -468,6 +470,10 @@ bool QmlPlayerBridge::setPreference(const QString& key, const QVariant& value) {
     return true;
 }
 void QmlPlayerBridge::applyPreference(const QString& key) {
+    if (key == QLatin1String("gameSubNpcMode")) {
+        gameSub_->setNpcMode(gameSubNpcMode());
+        return;
+    }
     if (key == QLatin1String("gameSubOffsetMs")) {
         gameSub_->setOffsetMs(gameSubOffsetMs());
         return;
@@ -674,6 +680,7 @@ const QVariantMap& shortcutDefaults() {
     static const QVariantMap d{{"playPause", "Space"}, {"fullscreen", "F"}, {"lock", "Ctrl+L"},
                                {"hold", "V"}, {"screenshot", "F7"}, {"record", "F8"}, {"replay", "F9"},
                                {"fullscreenStats", "F10"}, {"toggleGameSub", "Shift+F7"},
+                               {"toggleNpcMode", "Shift+F8"},
                                {"playlist", "Ctrl+P"}, {"toggleMode", "Tab"}};
     return d;
 }

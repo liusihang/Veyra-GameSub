@@ -40,6 +40,17 @@ def clock_us():
 
 
 class WorkerProtocolTest(unittest.TestCase):
+    def test_independent_backend_versions_and_legacy_config(self):
+        stream = worker._Stream(Config())
+        for settings in ({'offset_ms': 50}, {'protocol': 1, 'offset_ms': 70, 'future_optional_field': True}):
+            stream._accept(worker.FrameType.CONFIG, 0, 0, json.dumps(settings).encode())
+            self.assertEqual(stream.offset_ms, settings['offset_ms'])
+        for incompatible in (0, 2, None, True, '1', 1.5):
+            with self.subTest(version=incompatible), self.assertRaises(worker.ProtocolError):
+                stream._accept(worker.FrameType.CONFIG, 0, 0,
+                               json.dumps({'protocol': incompatible, 'offset_ms': 99}).encode())
+            self.assertEqual(stream.offset_ms, 70)
+
     def test_all_database_filenames_open_without_renaming_or_writing(self):
         import tempfile
         from gamesub.fingerprint import Library
@@ -58,7 +69,8 @@ class WorkerProtocolTest(unittest.TestCase):
                                              env=dict(os.environ, GAMESUB_OBS_PORT='0'))
                     self.assertEqual(process.returncode, 0, process.stderr)
                     events = [json.loads(line) for line in process.stdout.splitlines()]
-                    self.assertEqual(events[0], {'event': 'ready'})
+                    self.assertEqual(events[0]['event'], 'ready')
+                    self.assertEqual(events[0]['protocol'], 1)
                     self.assertEqual(db.read_bytes(), original, 'live recognition must leave the library untouched')
                     self.assertEqual(list(Path(tmp).glob(name+'-*')), [])
 
@@ -148,7 +160,7 @@ class WorkerProtocolTest(unittest.TestCase):
             p = subprocess.run(args, input=b'x'*HEADER.size, capture_output=True, cwd=ROOT, timeout=12)
         self.assertEqual(p.returncode, 2, p.stderr)
         events = [json.loads(line) for line in p.stdout.splitlines()]
-        self.assertEqual(events[0], {'event':'ready'})
+        self.assertEqual(events[0], {'event':'ready', 'protocol':1, 'audio_protocols':[1,2]})
         self.assertEqual((events[-1]['event'], events[-1]['message']), ('error', 'invalid VASR header'))
 
     def test_subtitle_and_translation_use_same_playout_deadline(self):
@@ -248,6 +260,8 @@ class WorkerProtocolTest(unittest.TestCase):
 
         lib = SimpleNamespace(cfg=cfg, db=db, by_id={'radio': 1, 'podcast': 2},
                               tracks={1: ('radio', 'Radio', 30), 2: ('podcast', 'Podcast', 60)})
+        lib.cues = lambda aid: db.execute('SELECT a,b,src,zh,speaker FROM cue WHERE n=? ORDER BY a',
+                                         (lib.by_id[aid],)).fetchall()
         engine = worker.Engine(lib, display)
         pcm = np.ones(2000, dtype=np.float32)
 
@@ -345,6 +359,86 @@ class WorkerProtocolTest(unittest.TestCase):
             self.assertTrue(all(event.kwargs['valid_until_us'] == 17_500_000 for event in emit.call_args_list))
             stream.publish(display, 17_150_000)
             self.assertEqual(emit.call_count, 3)
+
+    def police_display(self, text='嫌犯穿深灰色上衣，衣物有染料标记。', audio='police', stamp=17.):
+        display = worker.Display()
+        display.duration = 120
+        display.source_kind = 'police'
+        display.cues = [(10, 10.2, 'Suspect description.', text, None)]
+        display.line = Timeline('LOCKED', audio, 10, stamp, stamp+20,
+                                Match(audio, 10, stamp, .9, 24, 0, 0))
+        return display
+
+    def test_police_reading_hold_survives_cue_end_without_renewal(self):
+        stream = worker._Stream(Config()); stream.epoch = 3
+        display = self.police_display()
+        with patch.object(worker, '_write') as emit:
+            stream.publish(display, 17_100_000)
+            first = emit.call_args.kwargs
+            self.assertGreater(first['valid_until_us'], 21_000_000)
+            self.assertTrue(first['presentation_id'])
+            stream.publish(display, 17_400_000)
+            stream.publish(display, first['valid_until_us']-1)
+            self.assertEqual(emit.call_args.kwargs, first)
+            stream.publish(display, first['valid_until_us'])
+            self.assertEqual(emit.call_args.kwargs['source'], '')
+            stream.publish(display, first['valid_until_us']+1)
+            self.assertEqual(emit.call_args.kwargs['source'], '')
+
+    def test_new_police_broadcast_immediately_preempts_reading_hold(self):
+        stream = worker._Stream(Config()); stream.epoch = 3
+        with patch.object(worker, '_write') as emit:
+            stream.publish(self.police_display(), 17_100_000)
+            previous = emit.call_args.kwargs
+            stream.publish(self.police_display('空中单位已到场。', 'air', 17.15), 17_160_000)
+            current = emit.call_args.kwargs
+            self.assertEqual(current['translation'], '空中单位已到场。')
+            self.assertNotEqual(current['presentation_id'], previous['presentation_id'])
+            self.assertLess(17_160_000, previous['valid_until_us'])
+
+    def test_police_hold_is_cleared_by_reset_gap_and_offset(self):
+        for kind,payload in [(worker.FrameType.RESET,b''),(worker.FrameType.GAP,b''),
+                             (worker.FrameType.CONFIG,b'{"offset_ms":100}')]:
+            with self.subTest(kind=kind), patch.object(worker, '_write'):
+                stream = worker._Stream(Config()); stream.epoch = 3
+                stream.publish(self.police_display(), 17_100_000)
+                self.assertIsNotNone(stream.presented_police)
+                stream._accept(kind,3,0,payload)
+                self.assertIsNone(stream.presented_police)
+                self.assertIsNone(stream.presented_cue)
+
+    def test_police_source_is_explicit_and_reading_hold_is_bounded(self):
+        from gamesub.live import track_source_kind
+        self.assertEqual(track_source_kind('{"categories":["police"]}'),'police')
+        self.assertEqual(track_source_kind('{"source_kind":"police"}'),'police')
+        self.assertEqual(track_source_kind('{"title":"police radio"}'),'')
+        self.assertEqual(worker._police_reading_us('', '短句'),4_000_000)
+        self.assertEqual(worker._police_reading_us('', '长'*1000),60_000_000)
+
+    def test_multi_channel_presenter_keeps_the_police_reading_deadline(self):
+        from gamesub.multi import channel_presentation
+        presenter = channel_presentation(Config())
+        display = self.police_display()
+        presenter.publish(display,17_100_000)
+        first = dict(presenter.caption)
+        presenter.publish(display,17_500_000)
+        self.assertEqual(presenter.caption,first)
+        presenter._clear('gap')
+        self.assertIsNone(presenter.caption)
+
+    def test_same_police_text_in_a_new_presentation_is_emitted_with_other_channels(self):
+        from types import SimpleNamespace
+        stream = worker._Stream(Config()); stream.epoch = 3
+        captions = [dict(channel='radio',capture_timestamp=17.,valid_until_us=20_000_000),
+                    dict(channel='police',capture_timestamp=17.,valid_until_us=25_000_000,presentation_id='first')]
+        display = SimpleNamespace(snapshot=lambda now:dict(captions=captions,source_text='same source',
+            translated_text='同一译文',audio_id='same recording',state='LOCKED',valid_until_us=20_000_000))
+        with patch.object(worker, '_write') as emit:
+            stream.publish(display,17_100_000)
+            captions[1]=dict(captions[1],presentation_id='second',valid_until_us=26_000_000)
+            stream.publish(display,17_200_000)
+            self.assertEqual(emit.call_count,2)
+            self.assertEqual(emit.call_args.kwargs['channels'][1]['presentation_id'],'second')
 
     def test_config_rejects_out_of_range_or_noninteger_offsets(self):
         stream = worker._Stream(Config())
