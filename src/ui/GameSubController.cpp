@@ -28,7 +28,6 @@ namespace veyra::ui {
 namespace {
 constexpr int stopTimeoutMs = 1000;
 constexpr int audioIdleMs = 750;
-constexpr int idleNoticeMs = 1500;
 constexpr int creditTimeoutMs = 3000;
 constexpr qint64 discontinuityUs = 150000;
 constexpr qsizetype maxOutputBytes = 256 * 1024;
@@ -91,7 +90,7 @@ struct GameSubController::Impl {
         enabled = value;
         failed = false;
         if (enabled) {
-            setStatus(q.tr("正在启动电台/播客字幕…"));
+            setStatus(q.tr("正在加载字幕资源…"));
             timer.start();
         } else {
             detachTap();
@@ -109,7 +108,6 @@ struct GameSubController::Impl {
         detachTap();
         resetStream();
         if (active && ready) attachTap();
-        if (enabled && ready) setWaitingStatus();
     }
 
     void setOffsetMs(int value) {
@@ -130,7 +128,7 @@ struct GameSubController::Impl {
         detachTap();
         resetStream();
         stopWorker();
-        setStatus(q.tr("正在启动电台/播客字幕…"));
+        setStatus(q.tr("正在加载字幕资源…"));
     }
 
     void setNpcMode(int value) {
@@ -152,9 +150,15 @@ struct GameSubController::Impl {
         const auto resources = QString::fromStdWString(findGameSubResources(root.filesystemPath()).wstring());
         const bool multiResource = !resources.isEmpty();
         const auto config = root.absoluteFilePath(QStringLiteral("engine.json"));
-        if (!QFileInfo(python).isFile() || (!multiResource &&
-                (!QFileInfo(database).isFile() || !QFileInfo(config).isFile()))) {
-            fail(q.tr("电台/播客字幕未就绪：请检查 GameSub 文件夹中的运行时、字幕库和 engine.json"));
+        QStringList missing;
+        if (!QFileInfo(python).isFile())
+            missing << q.tr("缺少字幕运行时（GameSub/runtime/python.exe）");
+        if (!multiResource && database.isEmpty())
+            missing << q.tr("缺少字幕资源清单（GameSub/resources.json）或电台/播客字幕库（Radio_library_CHS.sqlite、Radio_library_CHT.sqlite、library.sqlite）");
+        else if (!multiResource && !QFileInfo(config).isFile())
+            missing << q.tr("缺少电台/播客识别配置（GameSub/engine.json）");
+        if (!missing.isEmpty()) {
+            fail(missing.join(u'\n'));
             return;
         }
         auto environment = QProcessEnvironment::systemEnvironment();
@@ -167,6 +171,9 @@ struct GameSubController::Impl {
         stdoutLines.clear();
         stderrTail.clear();
         ready = false;
+        reportsResourceStatus = false;
+        firstResourceLoaded = false;
+        legacyResourceIssues.clear();
         nativePcm = false;
         startupMs = -1;
         resetPending = true;
@@ -231,8 +238,45 @@ struct GameSubController::Impl {
         emit q.changed();
     }
 
-    void setWaitingStatus() {
-        setStatus(active ? q.tr("正在等待 Veyra 音频…") : q.tr("播放或连接片源后开始匹配"));
+    QString resourceIssue(const QJsonObject& issue) {
+        const auto id = issue.value("channel").toString();
+        const auto part = issue.value("part").toString();
+        const auto path = issue.value("path").toString();
+        auto name = id == QLatin1String("radio") ? q.tr("电台/播客") :
+                    id == QLatin1String("npc") ? q.tr("路人 NPC") :
+                    id == QLatin1String("music") ? q.tr("电台音乐") :
+                    id == QLatin1String("police") ? q.tr("警用电台") :
+                    id == QLatin1String("manifest") ? q.tr("字幕资源清单（resources.json）") : id;
+        if (name.isEmpty()) name = q.tr("字幕资源");
+        if (!part.isEmpty()) {
+            const auto item = part == QLatin1String("database") ? q.tr("指纹库") :
+                              part == QLatin1String("subtitles") ? q.tr("字幕库") :
+                              part == QLatin1String("index") ? q.tr("指纹索引") :
+                              part == QLatin1String("config") ? q.tr("识别配置") :
+                              part == QLatin1String("conversations") ? q.tr("对话目录") :
+                              part == QLatin1String("references") ? q.tr("参考音频目录") :
+                              part == QLatin1String("police_metadata") ? q.tr("警情资料库") : q.tr("资源文件");
+            return path.isEmpty() ? q.tr("%1：缺少%2").arg(name, item)
+                                  : q.tr("%1：缺少%2（%3）").arg(name, item, path);
+        }
+        return q.tr("%1：无法加载，%2").arg(name, issue.value("message").toString().simplified().left(240));
+    }
+
+    QStringList resourceIssues(const QJsonValue& value) {
+        QStringList lines;
+        for (const auto& issue : value.toArray())
+            if (issue.isObject()) lines << resourceIssue(issue.toObject());
+        return lines;
+    }
+
+    void updateResourceStatus(int loaded, int loading, const QStringList& issues) {
+        QStringList lines;
+        if (loading > 0) lines << q.tr("正在加载字幕资源…");
+        else if (loaded > 0)
+            lines << (issues.isEmpty() ? q.tr("字幕加载完毕，监听中")
+                                       : q.tr("已加载的字幕正在监听，以下资源未就绪"));
+        lines << issues;
+        setStatus(lines.join(u'\n'));
     }
 
     void setCaption(QString original, QString translation, QString id, qint64 untilUs, GameSubSource kind = GameSubSource::Unknown,
@@ -392,13 +436,14 @@ struct GameSubController::Impl {
             startWorker();
             return;
         }
-        if (!ready) {
+        if (!ready || (reportsResourceStatus && !firstResourceLoaded)) {
             if (now - startedAtMs >= GameSubController::workerStartupTimeoutMs) {
                 log::warn("gamesub", "caption worker ready timeout startup_ms=" + std::to_string(now - startedAtMs));
-                fail(q.tr("电台/播客字幕库加载超时"));
+                fail(q.tr("字幕资源加载超时"));
+                return;
             }
-            return;
         }
+        if (!ready) return;
         if (inFlightBytes && now - lastCreditAtMs >= creditTimeoutMs) {
             fail(q.tr("字幕进程未能及时处理音频，已停止匹配"));
             return;
@@ -460,9 +505,6 @@ struct GameSubController::Impl {
             if (!writeFrame(asr::FrameType::Audio, block.playoutUs, payload)) return;
         }
         if (renderer && now - lastPcmAtMs >= audioIdleMs) invalidateGap();
-        if (now - lastPcmAtMs >= idleNoticeMs)
-            setStatus(q.tr("当前片源没有可匹配的 PCM 音频"));
-        else if (renderer) setStatus(q.tr("正在匹配 Veyra 音频…"));
     }
 
     void readError() {
@@ -490,12 +532,38 @@ struct GameSubController::Impl {
             const auto event = doc.object();
             const auto type = event.value("event").toString();
             if (type == QLatin1String("error")) {
-                fail(q.tr("电台/播客字幕：%1").arg(event.value("message").toString().simplified().left(240)));
+                auto issues = resourceIssues(event.value("issues"));
+                if (!issues.isEmpty()) {
+                    issues.prepend(q.tr("字幕未能加载"));
+                    fail(issues.join(u'\n'));
+                } else {
+                    fail(q.tr("字幕：%1").arg(event.value("message").toString().simplified().left(240)));
+                }
                 return;
             }
             if (type == QLatin1String("resource_error")) {
                 log::warn("gamesub", "resource=" + event.value("channel").toString().toStdString()
                           + " error=" + event.value("message").toString().simplified().left(240).toStdString());
+                if (!reportsResourceStatus) {
+                    const auto issue = resourceIssue(event);
+                    if (!legacyResourceIssues.contains(issue)) legacyResourceIssues << issue;
+                    updateResourceStatus(ready ? 1 : 0, ready ? 0 : 1, legacyResourceIssues);
+                }
+                continue;
+            }
+            if (type == QLatin1String("resource_status")) {
+                if (ready && reportsResourceStatus) {
+                    const auto loaded = event.value("loaded").toInt();
+                    firstResourceLoaded |= loaded > 0;
+                    updateResourceStatus(loaded, event.value("loading").toInt(), resourceIssues(event.value("issues")));
+                }
+                continue;
+            }
+            if (type == QLatin1String("resources_reloaded")) {
+                if (ready && !reportsResourceStatus) {
+                    legacyResourceIssues.clear();
+                    updateResourceStatus(1, 0, {});
+                }
                 continue;
             }
             if (type == QLatin1String("ready") && !ready) {
@@ -509,11 +577,12 @@ struct GameSubController::Impl {
                     if (capability.isDouble() && capability.toDouble() == asr::nativePcmProtocolVersion)
                         nativePcm = true;
                 }
+                reportsResourceStatus = event.value("reports_resource_status").toBool();
                 configPending = true;
                 ready = true;
                 startupMs = clock.elapsed() - startedAtMs;
                 if (active) attachTap();
-                setWaitingStatus();
+                updateResourceStatus(reportsResourceStatus ? 0 : 1, reportsResourceStatus ? 1 : 0, legacyResourceIssues);
                 log::info("gamesub", "caption worker ready startup_ms=" + std::to_string(startupMs));
                 continue;
             }
@@ -604,6 +673,7 @@ struct GameSubController::Impl {
     QElapsedTimer clock;
     QByteArray stdoutLines, stderrTail;
     QString source, translated, audioId, status;
+    QStringList legacyResourceIssues;
     QVariantList captions;
     QVariantMap musicState;
     QVariantMap policeState;
@@ -614,6 +684,8 @@ struct GameSubController::Impl {
     bool resetPending = true, gapPending = false, waitingForGap = false;
     bool configPending = true;
     bool nativePcm = false;
+    bool reportsResourceStatus = false;
+    bool firstResourceLoaded = false;
     bool appearancePending = false;  // Browser presentation changes do not invalidate pending matches.
     GameSubAppearance appearance;
     int offsetMs = 0;

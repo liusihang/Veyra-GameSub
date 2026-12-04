@@ -680,8 +680,11 @@ VPage {
                             }
                         }
                         VRow {
-                            label: qsTr("电台/播客字幕")
-                            hint: veyra.gameSubStatus || qsTr("使用本地音频索引匹配电台和播客")
+                            objectName: "gamesub-status-row"
+                            label: qsTr("游戏字幕（GameSub）")
+                            hint: veyra.gameSubStatus || qsTr("识别电台/播客、路人对话、电台音乐和警用电台")
+                            hintColor: veyra.gameSubStatus ? Theme.t2 : Theme.t3
+                            hintBelow: hint.includes("\n")
                             VSwitch {
                                 objectName: "set-gamesub-subtitles"
                                 checked: veyra.gameSubEnabled === true

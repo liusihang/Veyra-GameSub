@@ -1,3 +1,4 @@
+from contextlib import closing
 import json
 from pathlib import Path
 import os
@@ -6,6 +7,7 @@ import sqlite3
 import struct
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import unittest
@@ -14,7 +16,7 @@ from unittest.mock import patch
 import numpy as np
 
 from gamesub.config import Config
-from gamesub.fingerprint import Evidence, Match
+from gamesub.fingerprint import Evidence, Library, Match
 from gamesub.tracker import Timeline, Tracker
 from gamesub import veyra_worker as worker
 
@@ -40,6 +42,106 @@ def clock_us():
 
 
 class WorkerProtocolTest(unittest.TestCase):
+    def test_multi_status_keeps_healthy_library_and_recovers_when_missing_files_arrive(self):
+        with tempfile.TemporaryDirectory(prefix='gamesub-resource-status-') as tmp:
+            root = Path(tmp)
+            lib = Library(root/'radio.sqlite', Config())
+            with lib.db:
+                lib.db.execute("INSERT INTO tracks(id,title,duration,info) VALUES ('clip','clip',1,'{}')")
+                lib.db.executemany("INSERT INTO meta VALUES (?,?)",
+                                   [('resource_id', 'npc'), ('audio_revision', 'v1')])
+            lib.close()
+            manifest = root/'resources.json'
+            manifest.write_text(json.dumps(dict(version=1, resources=[
+                dict(id='radio', database='radio.sqlite'),
+                dict(id='npc', database='npc.sqlite', subtitles={'zh-Hans': 'npc-subs.sqlite'}),
+                dict(id='police', enabled=False, database='unused.sqlite'),
+            ])), encoding='utf-8')
+            args = [sys.executable, '-m', 'gamesub', '--resources', str(manifest), 'veyra-worker']
+            with subprocess.Popen(args, cwd=ROOT, env=dict(os.environ, GAMESUB_OBS_PORT='0'),
+                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as p:
+                events = queue.Queue()
+                def read_events():
+                    for line in p.stdout:
+                        events.put(json.loads(line))
+                threading.Thread(target=read_events, daemon=True).start()
+                def next_matching(predicate):
+                    deadline = time.monotonic() + 8
+                    while time.monotonic() < deadline:
+                        event = events.get(timeout=max(.001, deadline-time.monotonic()))
+                        if predicate(event):
+                            return event
+                    self.fail('resource status did not arrive')
+
+                try:
+                    ready = events.get(timeout=8)
+                    self.assertEqual(ready['event'], 'ready')
+                    self.assertTrue(ready['reports_resource_status'])
+                    self.assertEqual(ready['channels'], ['radio'])
+                    missing = next_matching(lambda e: e['event']=='resource_status' and e['loaded']==1)
+                    self.assertEqual(missing['issues'], [
+                        dict(channel='npc', part='database', path='npc.sqlite'),
+                        dict(channel='npc', part='subtitles', path='npc-subs.sqlite'),
+                    ])
+                    # The files arrive without changing the running manifest.
+                    (root/'npc.sqlite').write_bytes((root/'radio.sqlite').read_bytes())
+                    incoming = root/'incoming.sqlite'
+                    with closing(sqlite3.connect(incoming)) as sub, sub:
+                        sub.executescript("""
+                        CREATE TABLE meta(key TEXT PRIMARY KEY,value TEXT);
+                        INSERT INTO meta VALUES ('resource_id','npc'),('audio_revision','v1');
+                        CREATE TABLE subtitle_cue(audio_id TEXT,a REAL,b REAL,src TEXT,zh TEXT,speaker TEXT);
+                        """)
+                    incoming.rename(root/'npc-subs.sqlite')
+                    complete = next_matching(lambda e: e['event']=='resource_status' and e['loaded']==2)
+                    self.assertEqual((complete['loading'], complete['issues']), (0, []))
+                    p.stdin.write(frame(QUIT))
+                    p.stdin.flush()
+                    self.assertEqual(p.wait(timeout=8), 0)
+                finally:
+                    if p.poll() is None:
+                        p.kill()
+                        p.wait(timeout=8)
+
+    def test_multi_status_does_not_report_success_for_unusable_subtitle_db(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            lib = Library(root/'tracks.sqlite', Config())
+            with lib.db:
+                lib.db.execute("INSERT INTO tracks(id,title,duration,info) VALUES ('clip','clip',1,'{}')")
+                lib.db.executemany("INSERT INTO meta VALUES (?,?)",
+                                   [('resource_id', 'radio'), ('audio_revision', 'v1')])
+            lib.close()
+            with closing(sqlite3.connect(root/'subs.sqlite')) as sub, sub:
+                sub.executescript("""
+                CREATE TABLE meta(key TEXT PRIMARY KEY,value TEXT);
+                INSERT INTO meta VALUES ('resource_id','radio'),('audio_revision','v1');
+                """)
+            manifest = root/'resources.json'
+            manifest.write_text(json.dumps(dict(version=1, resources=[
+                dict(id='radio', database='tracks.sqlite', subtitles='subs.sqlite'),
+            ])), encoding='utf-8')
+            # Keep stdin open: closing it would ask the worker to exit before the
+            # background resource has reported its actual open result.
+            args = [sys.executable, '-m', 'gamesub', '--resources', str(manifest), 'veyra-worker']
+            with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+                with subprocess.Popen(args, cwd=ROOT, env=dict(os.environ, GAMESUB_OBS_PORT='0'),
+                                      stdin=subprocess.PIPE, stdout=stdout, stderr=stderr) as p:
+                    try:
+                        self.assertEqual(p.wait(timeout=8), 1)
+                    finally:
+                        if p.poll() is None:
+                            p.kill()
+                            p.wait(timeout=8)
+                stdout.seek(0)
+                events = [json.loads(line) for line in stdout]
+            self.assertFalse(any(e.get('loaded', 0) > 0 for e in events))
+            self.assertEqual(events[-1]['event'], 'error')
+            issue, = events[-1]['issues']
+            self.assertEqual(issue['channel'], 'radio')
+            self.assertIn('subs.sqlite', issue['message'])
+            self.assertIn('subtitle_cue', issue['message'])
+
     def test_independent_backend_versions_and_legacy_config(self):
         stream = worker._Stream(Config())
         for settings in ({'offset_ms': 50}, {'protocol': 1, 'offset_ms': 70, 'future_optional_field': True}):

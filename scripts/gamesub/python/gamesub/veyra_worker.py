@@ -420,6 +420,11 @@ class _Stream:
                           channels=captions)
             return
         line = display.line
+        if (not (snapshot['source_text'] or snapshot['translated_text'])
+                and getattr(display, 'source_kind', '') == 'police'
+                and line.state == 'LOCKED' and line.match is not None
+                and 0 <= now-line.match.capture_timestamp <= MAX_AUDIO_AGE_US/1e6):
+            snapshot = display.snapshot(line.match.capture_timestamp)
         cue = ((line.revision, line.audio_id, snapshot['cue_start_seconds'], snapshot['cue_end_seconds'])
                if snapshot['source_text'] or snapshot['translated_text'] else None)
         old_cue, old_end = self.presented_cue or (None, 0)
@@ -503,7 +508,7 @@ def _serve_stream(lib, fd, obs):
                 stream.publish(display, _clock_us())
 
 
-def _serve_resources(resources, fd, manifest=None, language='zh-Hans'):
+def _serve_resources(resources, fd, manifest=None, language='zh-Hans', path_issues=None):
     from .multi import MultiEngine
     from .resources import capture_config, load_resources
     obs = _ObsView()
@@ -512,29 +517,37 @@ def _serve_resources(resources, fd, manifest=None, language='zh-Hans'):
     stream = _Stream(capture_config(resources), obs if server else None)
     try:
         _write('ready', protocol=PROTOCOL_VERSION, audio_protocols=[PROTOCOL_VERSION, AUDIO_PROTOCOL_VERSION],
-               channels=[r.id for r in resources], npc_modes=['precision', 'completion'])
+               channels=[r.id for r in resources], npc_modes=['precision', 'completion'],
+               reports_resource_status=True)
         threading.Thread(target=stream.read, args=(fd,), daemon=True).start()
         generation = consumed = 0
         errors = {}
+        reported_status = None
         last_check = 0.
         manifest_stamp = manifest.stat().st_mtime_ns if manifest else None
+        path_issues = path_issues or []
         while True:
             if manifest and time.monotonic()-last_check >= 1:
                 last_check = time.monotonic()
                 try:
                     stamp = manifest.stat().st_mtime_ns
-                    if stamp != manifest_stamp:
-                        revised = load_resources(manifest, language)
-                        engine.reconfigure(revised)
-                        cfg = capture_config(revised)
-                        with stream.cv:
-                            stream.configure_window(cfg)
+                    if stamp != manifest_stamp or path_issues:
+                        revised_issues = []
+                        revised = load_resources(manifest, language, issues=revised_issues)
+                        changed = bool(revised) and revised != [c.resource for c in engine.channels]
+                        if changed:
+                            engine.reconfigure(revised)
+                            with stream.cv:
+                                stream.configure_window(capture_config(revised))
+                        if revised and (changed or stamp != manifest_stamp):
+                            _write('resources_reloaded', channels=[r.id for r in revised])
                         manifest_stamp = stamp
-                        _write('resources_reloaded', channels=[r.id for r in revised])
+                        path_issues = revised_issues
                 except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
-                    if errors.get('manifest') != str(exc):
-                        errors['manifest'] = str(exc)
-                        _write('resource_error', channel='manifest', message=str(exc))
+                    issue = dict(channel='manifest', message=str(exc))
+                    if path_issues != [issue]:
+                        _write('resource_error', **issue)
+                    path_issues = [issue]
             with stream.cv:
                 if stream.closed:
                     if stream.error:
@@ -551,12 +564,27 @@ def _serve_resources(resources, fd, manifest=None, language='zh-Hans'):
                     parts, end_us, consumed = window
                     engine.submit(np.concatenate(parts[::-1]), stream.rate, end_us/1e6, stream.channel_mask)
                 stream.publish(engine, now_us)
+                channel_issues = []
+                loaded = loading = 0
                 for channel in engine.channels:
-                    if channel.error and errors.get(channel.resource.id) != channel.error:
-                        errors[channel.resource.id] = channel.error
-                        _write('resource_error', channel=channel.resource.id, message=channel.error)
-                if all(c.error for c in engine.channels):
-                    raise RuntimeError('All recognition resources failed to load or query')
+                    opened = channel.ready.is_set()
+                    issue = channel.error
+                    if issue:
+                        channel_issues.append(dict(channel=channel.resource.id, message=issue))
+                        if errors.get(channel.resource.id) != issue:
+                            errors[channel.resource.id] = issue
+                            _write('resource_error', **channel_issues[-1])
+                    elif opened:
+                        loaded += 1
+                    else:
+                        loading += 1
+                status = dict(loaded=loaded, loading=loading, issues=path_issues + channel_issues)
+                if not (loaded or loading):
+                    _write('error', message='All recognition resources failed to load or query', issues=status['issues'])
+                    return 1
+                if status != reported_status:
+                    _write('resource_status', **status)
+                    reported_status = status
                 stream.cv.wait(timeout=.025)
     finally:
         engine.close()
@@ -575,11 +603,21 @@ def run(db, config_path, resources_path=None, language='zh-Hans'):
         if resources_path:
             from .resources import load_resources
             from pathlib import Path
-            _serve_resources(load_resources(resources_path, language), fd, Path(resources_path), language)
+            issues = []
+            try:
+                resources = load_resources(resources_path, language, issues=issues)
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                _write('error', message=str(exc), issues=[dict(channel='manifest', message=str(exc))])
+                return 1
+            if not resources:
+                _write('error', message='No recognition resources available', issues=issues)
+                return 1
+            return _serve_resources(resources, fd, Path(resources_path), language, issues) or 0
         else:
             lib = Library(db, Config.load(config_path), readonly=True)
             if not lib.tracks:
                 raise ValueError('empty GameSub library')
+            lib.db.execute('SELECT n,a,b,src,zh,speaker FROM cue LIMIT 0')
             _serve(lib, fd)
     except BrokenPipeError:
         return 0
