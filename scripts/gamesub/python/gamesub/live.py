@@ -5,12 +5,7 @@ from .tracker import Timeline,Tracker
 from .music import song_metadata, song_snapshot
 from .police_metadata import PoliceState
 
-def devices():
-    import sounddevice as sd
-
-    hosts=sd.query_hostapis()
-    return [(i,d['name'],hosts[d['hostapi']]['name'],int(d['default_samplerate']),int(d['max_input_channels']))
-            for i,d in enumerate(sd.query_devices()) if d['max_input_channels']>0]
+from .audio import AudioInput, devices
 
 def replay_windows(f,c):
     """Use cumulative sample boundaries so fractional blocks cannot skew replay."""
@@ -194,12 +189,12 @@ class Session:
             with d.lock: d.running=False; d.line=Timeline(); d.level=-100.
 
     def _capture(self,eng,device):
-        import sounddevice as sd
+        with AudioInput(device) as stream:
+            self._capture_stream(eng,stream)
 
+    def _capture_stream(self,eng,stream):
         c=self.cfg
-        prop=sd.query_devices(device,'input')
-        rate=int(prop['default_samplerate'])
-        ch=min(2,int(prop['max_input_channels']))
+        rate=stream.rate
         # Store only the last window; callback never fingerprints or accesses SQLite.
         blocks=collections.deque()
         cond=threading.Condition()
@@ -217,14 +212,14 @@ class Session:
                 blocks.append(data.mean(axis=1)); ns+=n
                 while blocks and ns-len(blocks[0])>=window: ns-=len(blocks.popleft())
                 cond.notify()
-        with sd.InputStream(device=device,samplerate=rate,channels=ch,dtype='float32',callback=cb,blocksize=0) as stream:
-            consumed=0; old_epoch=0
-            while not self.stop.is_set():
-                with cond:
-                    cond.wait_for(lambda: self.stop.is_set() or epoch!=old_epoch or (seq-consumed>=interval and ns>=warmup),timeout=.4)
-                    if self.stop.is_set(): break
-                    if epoch!=old_epoch: eng.reset(); old_epoch=epoch
-                    if not stream.active: raise RuntimeError('音频设备已停止，请重新选择输入')
-                    if seq-consumed<interval or ns<warmup: continue
-                    parts=list(blocks); end=last; consumed=seq
-                eng.step(mono(np.concatenate(parts)[-window:],rate,c.rate),end)
+        stream.start(cb)
+        consumed=0; old_epoch=0
+        while not self.stop.is_set():
+            with cond:
+                cond.wait_for(lambda: self.stop.is_set() or epoch!=old_epoch or (seq-consumed>=interval and ns>=warmup),timeout=.4)
+                if self.stop.is_set(): break
+                if epoch!=old_epoch: eng.reset(); old_epoch=epoch
+                if not stream.active: raise RuntimeError('音频设备已停止，请重新选择输入')
+                if seq-consumed<interval or ns<warmup: continue
+                parts=list(blocks); end=last; consumed=seq
+            eng.step(mono(np.concatenate(parts)[-window:],rate,c.rate),end)

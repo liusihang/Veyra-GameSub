@@ -18,12 +18,14 @@ WHEELS = {
     'cffi': '2.1.1', 'numpy': '2.5.5', 'psutil': '7.2.2', 'pycparser': '3.12',
     'scipy': '1.18.1', 'sounddevice': '0.5.6', 'soundfile': '0.14.0',
     'srt': '3.5.3', 'typing-extensions': '4.16.0', 'webvtt-py': '0.8.0',
+    'pyaudiowpatch': '0.2.12.9',
 }
 MODULES = {
     'cffi', 'numpy', 'numpy.libs', 'psutil', 'pycparser', 'scipy', 'scipy.libs',
     '_sounddevice.py', '_sounddevice_data', 'sounddevice.py', '_soundfile.py',
     '_soundfile_data', 'soundfile.py', 'srt.py', 'srt_tools', 'typing_extensions.py',
     'webvtt', '_cffi_backend.cp312-win_amd64.pyd', 'licensing',
+    'pyaudiowpatch', '_portaudiowpatch.cp312-win_amd64.pyd',
 }
 
 

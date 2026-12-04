@@ -2393,3 +2393,12 @@ e68c597e 缩减稠密光流搜索的粗排采样，保留完整颜色验证。�
 Windows Release 使用 `build-local.py` 和 `-j2`，授权与性能测试使用独立配置。节点预设初次适配误用了主线已删除的字段，修正为保全现有 VFG 后端、档位及倍数。更新 PS5 会话指针后同步修复产品边界测试的旧字段名。最终 `build-20261127-014724` 的 11 个目标通过，3,568 条文案九语无缺失。 [构建日志](<E:/项目/Veyra/logs/codex-github-fixes-20261126/build-20261127-014724/compile.log>) · [预设、回环与 UI 回归](<E:/项目/Veyra/tests/codex-github-completion-20261127/candidate-cpu-20261127-014815/result.json>)
 
 4K60 文件截图四轮的预览跳帧 16 → 0，PNG 后台完成中位 121.4 → 146.0 ms。GTA 1440p29.97 加 VFG 2× 的最终 A–B–B–A 均约 59.67 FPS，候选 1% Low 58.66–58.83 FPS，无超过 50 ms 的送显间隔。CFR 30/60、F9、32 位/64 位虚拟摄像机、D3D11VA、PS5 静音 WASAPI、Whisper/Parakeet 全模型都有原始验收记录。实体采集卡、主机、Arc、管理员安装和缺现场证据的报告保留复测。 [最终实片与 HDR 截图](<E:/项目/Veyra/logs/codex-github-fixes-20261126/final-abba-20261127-014913>)
+
+
+## 2026-12-04 字幕监听端支持扬声器回环（仅源码）
+
+为 GameSub 独立监听和内嵌 Python 后端同步 Windows WASAPI 扬声器回环输入，使用 PyAudioWPatch 0.2.12.9；设备列表新增 loopback:编号，保留原 sounddevice 数字录音编号。回环沿用输出端点原生采样率/声道、ADC 时间戳和既有采集缓冲/断流处理，送入现有字幕匹配流程。GUI 同步设备选择；Windows requirements、stage_runtime 和根打包脚本加入依赖及原生模块。Veyra C++ 采集选择和 PCM 管道不变。
+
+根项目新增采集 11 项、原识别 10 项通过；同样 21 项在内嵌后端通过。根 worker/原始声道回归合并运行有 41 项通过，1 项真实双语管道因 NAS 库时效超时；复制原库到本任务本地私有目录后，同一真实管道用例完整通过（7.552 秒），未放宽时效。CLI 和 PCM worker 在禁止导入 sounddevice/soundfile/pyaudiowpatch 的独立进程中导入通过；根/内嵌 audio 一致、内嵌 Engine AST 未变、Python 语法与 diff whitespace 通过。新增测试同步 scripts/gamesub/tests/test_audio_capture.py。
+
+按用户要求只更新源码，未构建、重新打包或安装，未做 Windows 虚拟扬声器实机采集验收。保留工作区其他既有改动；本轮前快照和测试库在 GTA6Sub/local/audio-loopback-20261204/。

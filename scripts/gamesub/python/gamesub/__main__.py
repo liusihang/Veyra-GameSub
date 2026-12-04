@@ -2,6 +2,7 @@ import argparse,json
 from pathlib import Path
 from dataclasses import asdict
 from .config import Config
+from .audio import device_id
 
 def main(argv=None):
     p=argparse.ArgumentParser(prog='GameSub')
@@ -12,7 +13,7 @@ def main(argv=None):
     sub.add_parser('devices'); sub.add_parser('list')
     sub.add_parser('veyra-worker', help='从 Veyra 管道读取 PCM 并输出字幕状态')
     listen=sub.add_parser('listen', help='从音频输入实时识别并显示字幕')
-    listen.add_argument('--device',type=int,required=True,help='devices 列出的指定录音端点编号')
+    listen.add_argument('--device',type=device_id,required=True,help='devices 列出的录音编号或扬声器回环 ID（loopback:编号）')
     replay=sub.add_parser('replay', help='按实时速度读取录音并显示字幕')
     replay.add_argument('--file',required=True,help='包含游戏混音或测试信号的录音')
     for cmd in (listen,replay):
