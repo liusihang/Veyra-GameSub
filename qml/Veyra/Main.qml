@@ -290,8 +290,11 @@ Window {
                 caption: veyra.gameSubCaption,
                 music: veyra.gameSubMusic,
                 policeStatus: veyra.gameSubPolice.status || null,
+                policeEnabled: Number(veyra.preferences.gameSubPoliceEnabled ?? 1) !== 0,
                 policeDisplayMode: Number(veyra.preferences.gameSubPoliceDisplayMode ?? 1),
                 timeSeconds: veyra.gameSubPolice.timeSeconds || 0,
+                radioEnabled: Number(veyra.preferences.gameSubRadioEnabled ?? 1) !== 0,
+                npcEnabled: Number(veyra.preferences.gameSubNpcEnabled ?? 1) !== 0,
                 musicSize: Number(veyra.preferences.gameSubLyricsSize ?? 1),
                 musicEnabled: Number(veyra.preferences.gameSubLyricsEnabled ?? 1) !== 0,
                 musicPosition: ["right","left","top","bottom"][Number(veyra.preferences.gameSubLyricsPosition ?? 0)] || "right",
@@ -1070,7 +1073,7 @@ Window {
         && !root.fullLocked && !root.ps5InputLocked && !veyra.moonlightCaptured
     function toggleGameSub() {
         veyra.gameSubEnabled = !veyra.gameSubEnabled
-        toast.show(qsTr("电台/播客字幕") + " · " + (veyra.gameSubEnabled ? qsTr("已开启") : qsTr("已关闭")), false)
+        toast.show(qsTr("游戏字幕增强") + " · " + (veyra.gameSubEnabled ? qsTr("已开启") : qsTr("已关闭")), false)
     }
     function toggleNpcMode() {
         veyra.gameSubNpcMode = veyra.gameSubNpcMode === 1 ? 0 : 1
