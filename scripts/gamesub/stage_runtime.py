@@ -79,7 +79,7 @@ def copy_libs(source, dest, *, compact=False):
             path.unlink()
 
 
-def stage(player_dir, runtime, libs, *, opus_dll=None, opus_license=None, resources=None, compact=False):
+def stage(player_dir, runtime, libs, *, opus_dll=None, opus_license=None, resources=None, compact=False, native_dir=None):
     player_dir = player_dir.resolve(strict=True)
     if (opus_dll is None) != (opus_license is None):
         raise ValueError('Supply both --opus-dll and --opus-license for police audio decoding')
@@ -97,6 +97,12 @@ def stage(player_dir, runtime, libs, *, opus_dll=None, opus_license=None, resour
         raise FileNotFoundError(f'Expected a Veyra portable root or veyra_qml_ui.exe under {player_dir}')
     if compact and (resources is None or not portable_root(player_dir)):
         raise ValueError('Compact resources require a resource manifest and the portable launcher')
+    native_files = []
+    if native_dir is not None:
+        for name in ('gamesub_compat.dll', 'gs_stream_native.dll'):
+            path = Path(native_dir)/name
+            if not path.is_file(): raise FileNotFoundError(path)
+            native_files.append(path)
     dest = player_dir / 'GameSub'
     if dest.exists():
         raise FileExistsError(f'{dest} already exists; keep a backup or choose a fresh player directory')
@@ -112,6 +118,8 @@ def stage(player_dir, runtime, libs, *, opus_dll=None, opus_license=None, resour
             shutil.copy2(opus_license, layout / 'licenses' / 'Opus-LICENSE.txt')
         shutil.copytree(SOURCE / 'python' / 'gamesub', layout / 'app' / 'gamesub',
                         ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
+        for path in native_files:
+            shutil.copy2(path, layout / 'app' / 'gamesub' / path.name)
         shutil.copy2(SOURCE / 'engine.json', layout)
         stage_hud(layout / 'ui')
         if resources is not None:
@@ -134,6 +142,7 @@ def main():
                    help='License from the exact Opus source used for --opus-dll')
     p.add_argument('--resources', type=Path,
                    help='Stage the source manifest as flat police/music/npc/radio resource directories')
+    p.add_argument('--native-dir', type=Path, help='Optional install directory from the native recognition CMake build')
     p.add_argument('--compact-resources', action='store_true',
                    help='Distribute one index and prepare byte-exact resources on first launch')
     args = p.parse_args()
@@ -143,7 +152,7 @@ def main():
         if args.prepare:
             prepare(runtime, libs, compact=args.compact_resources)
         dest = stage(args.player_dir, runtime, libs,
-                     opus_dll=args.opus_dll, opus_license=args.opus_license, resources=args.resources, compact=args.compact_resources)
+                     opus_dll=args.opus_dll, opus_license=args.opus_license, resources=args.resources, compact=args.compact_resources, native_dir=args.native_dir)
     except (OSError, ValueError, subprocess.CalledProcessError, zipfile.BadZipFile) as exc:
         p.exit(1, f'{exc}\n')
     if args.resources is not None:
