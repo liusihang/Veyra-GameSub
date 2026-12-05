@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -79,7 +80,7 @@ def copy_libs(source, dest, *, compact=False):
             path.unlink()
 
 
-def stage(player_dir, runtime, libs, *, opus_dll=None, opus_license=None, resources=None, compact=False, native_dir=None):
+def stage(player_dir, runtime, libs, *, opus_dll=None, opus_license=None, resources=None, compact=False, native_dir=None, unified_police=None):
     player_dir = player_dir.resolve(strict=True)
     if (opus_dll is None) != (opus_license is None):
         raise ValueError('Supply both --opus-dll and --opus-license for police audio decoding')
@@ -97,6 +98,13 @@ def stage(player_dir, runtime, libs, *, opus_dll=None, opus_license=None, resour
         raise FileNotFoundError(f'Expected a Veyra portable root or veyra_qml_ui.exe under {player_dir}')
     if compact and (resources is None or not portable_root(player_dir)):
         raise ValueError('Compact resources require a resource manifest and the portable launcher')
+    if unified_police is not None and resources is None:
+        raise ValueError('--unified-police requires the base player --resources manifest')
+    if resources is not None and native_dir is None:
+        manifest = json.loads(Path(resources).read_text('utf-8-sig'))
+        if unified_police is not None or any(row.get('enabled', True) and row.get('backend') == 'police_unified'
+                                             for row in manifest['resources']):
+            raise ValueError('The unified Windows police matcher requires --native-dir')
     native_files = []
     if native_dir is not None:
         for name in ('gamesub_compat.dll', 'gs_stream_native.dll'):
@@ -124,7 +132,7 @@ def stage(player_dir, runtime, libs, *, opus_dll=None, opus_license=None, resour
         stage_hud(layout / 'ui')
         if resources is not None:
             from stage_gamesub_resources import stage_resources
-            stage_resources(resources, layout, compact=compact)
+            stage_resources(resources, layout, compact=compact, unified_police=unified_police)
         layout.rename(dest)
     return dest
 
@@ -142,6 +150,7 @@ def main():
                    help='License from the exact Opus source used for --opus-dll')
     p.add_argument('--resources', type=Path,
                    help='Stage the source manifest as flat police/music/npc/radio resource directories')
+    p.add_argument('--unified-police', type=Path, help='Replace legacy police with the restored unified resource manifest')
     p.add_argument('--native-dir', type=Path, help='Optional install directory from the native recognition CMake build')
     p.add_argument('--compact-resources', action='store_true',
                    help='Distribute one index and prepare byte-exact resources on first launch')
@@ -152,7 +161,7 @@ def main():
         if args.prepare:
             prepare(runtime, libs, compact=args.compact_resources)
         dest = stage(args.player_dir, runtime, libs,
-                     opus_dll=args.opus_dll, opus_license=args.opus_license, resources=args.resources, compact=args.compact_resources, native_dir=args.native_dir)
+                     opus_dll=args.opus_dll, opus_license=args.opus_license, resources=args.resources, compact=args.compact_resources, native_dir=args.native_dir, unified_police=args.unified_police)
     except (OSError, ValueError, subprocess.CalledProcessError, zipfile.BadZipFile) as exc:
         p.exit(1, f'{exc}\n')
     if args.resources is not None:
