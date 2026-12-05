@@ -1,10 +1,10 @@
-name: Veyra NVIDIA full-component installer
-run-name: Veyra ${{ github.ref_name }} full NVIDIA installer
+name: Veyra full-component installers
+run-name: Veyra ${{ github.ref_name }} full NVIDIA and AMD installers
 on: workflow_dispatch
 permissions:
   contents: read
 concurrency:
-  group: full-nvidia-installer-${{ github.ref }}
+  group: full-gpu-installers-${{ github.ref }}
   cancel-in-progress: false
 env:
   VCPKG_COMMIT: 30ef65cad98f08e7197c9a1656fbd871bcb72f2d
@@ -18,7 +18,7 @@ env:
 jobs:
   installer:
     runs-on: windows-2022
-    timeout-minutes: 105
+    timeout-minutes: 125
     defaults:
       run:
         shell: pwsh -NoProfile -Command "$ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true; . '{0}'"
@@ -165,18 +165,20 @@ jobs:
           python -m unittest discover -s scripts/gamesub/tests -p "test_unified_police.py" -v
           python -m unittest discover -s scripts/gamesub/tests -p "test_compat_group.py" -v
 
-      - name: Build the official-style installer with GameSub runtime
+      - name: Build the NVIDIA installer with GameSub runtime
         env:
+          GPU_PACKAGE: NVIDIA
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/ci/full-nvidia-installer.py build
+        run: python scripts/ci/full-installer.py build
 
-      - name: Verify silent install, launch and compact GameSub preparation
+      - name: Verify NVIDIA silent install, launch and compact GameSub preparation
         env:
+          GPU_PACKAGE: NVIDIA
           OPENBLAS_NUM_THREADS: '1'
           OMP_NUM_THREADS: '1'
-        run: python scripts/ci/full-nvidia-installer.py smoke
+        run: python scripts/ci/full-installer.py smoke
 
-      - name: Upload validated installer and corresponding application source
+      - name: Upload validated NVIDIA installer and corresponding application source
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: Veyra-${{ env.VEYRA_FULL_VERSION }}-NVIDIA-full-Setup
@@ -184,11 +186,38 @@ jobs:
           if-no-files-found: error
           retention-days: 14
           path: |
-            C:/out/*-setup.exe
-            C:/out/*-source.zip
-            C:/out/SHA256SUMS.txt
-            C:/out/BUILD-INFO.json
-            C:/out/installer-smoke.json
+            C:/out/NVIDIA/*-setup.exe
+            C:/out/NVIDIA/*-source.zip
+            C:/out/NVIDIA/SHA256SUMS.txt
+            C:/out/NVIDIA/BUILD-INFO.json
+            C:/out/NVIDIA/installer-smoke.json
+
+      - name: Build the AMD installer with GameSub runtime
+        env:
+          GPU_PACKAGE: AMD
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/ci/full-installer.py build
+
+      - name: Verify AMD silent install, launch and compact GameSub preparation
+        env:
+          GPU_PACKAGE: AMD
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python scripts/ci/full-installer.py smoke
+
+      - name: Upload validated AMD installer and corresponding application source
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Veyra-${{ env.VEYRA_FULL_VERSION }}-AMD-full-Setup
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            C:/out/AMD/*-setup.exe
+            C:/out/AMD/*-source.zip
+            C:/out/AMD/SHA256SUMS.txt
+            C:/out/AMD/BUILD-INFO.json
+            C:/out/AMD/installer-smoke.json
 
       - name: Keep installer diagnostics on failure
         if: failure()
@@ -196,7 +225,7 @@ jobs:
         with:
           name: installer-diagnostics
           path: |
-            C:/out/*.log
-            C:/out/BUILD-INFO.json
+            C:/out/**/*.log
+            C:/out/**/BUILD-INFO.json
             C:/b/streaming-features.json
             C:/b/streaming-tests.json

@@ -1,4 +1,4 @@
-"""Build and test the official-style NVIDIA installer on a disposable Windows runner."""
+"""Build and test the official-style GPU installer on a disposable Windows runner."""
 import argparse
 import hashlib
 import importlib.util
@@ -12,15 +12,17 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = Path('C:/out')
+GPU = os.environ['GPU_PACKAGE']
+assert GPU in ('NVIDIA','AMD')
+OUT = Path('C:/out')/GPU
 BUILD = Path('C:/b')
 WORK = Path('C:/streaming')
 ABI = Path('C:/v/installed/x64-windows')
 VERSION = os.environ['VEYRA_FULL_VERSION']
 APP = OUT/'app-stage'
-GAMESUB = OUT/'gamesub-runtime'
-TARGET = OUT/f'Veyra-{VERSION}-NVIDIA-win64-setup.exe'
-HARDWARE = ('Remote Play', 'Moonlight', 'Xbox', 'NVIDIA hardware effects')
+GAMESUB = WORK/'gamesub-runtime'
+TARGET = OUT/f'Veyra-{VERSION}-{GPU}-win64-setup.exe'
+HARDWARE = ('Remote Play', 'Moonlight', 'Xbox', f'{GPU} hardware effects')
 INNO_FILE = 'innosetup-7.1.1-x64.exe'
 INNO_SHA = '8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0'
 RIFE = {
@@ -76,21 +78,27 @@ def unpack(z, prefix, dest, validate):
 def stage_app(installer):
     qml = installer.qml
     APP.mkdir()
-    official = WORK/f'Veyra-{VERSION}-NVIDIA-win64-portable.zip'
+    official = WORK/f'Veyra-{VERSION}-{GPU}-win64-portable.zip'
     with zipfile.ZipFile(official) as z:
         prefixes = [n.removesuffix('package-manifest.json') for n in z.namelist()
                     if n.endswith(('/app/package-manifest.json', f'/versions/{VERSION}/package-manifest.json'))]
         assert len(prefixes) == 1, prefixes
         unpack(z, prefixes[0], APP, qml.relative)
     manifest = read(APP/'package-manifest.json')
-    assert manifest['gpuPackage'] == 'NVIDIA' and manifest['version'] == VERSION
+    assert manifest['gpuPackage'] == GPU and manifest['version'] == VERSION
     preserved = {x['path']: x['sha256'].lower() for x in manifest['files']
                  if x['path'].startswith(('runtime/', 'runtime_local/'))}
     actual = {p.relative_to(APP).as_posix() for parent in ('runtime', 'runtime_local')
               for p in (APP/parent).rglob('*') if p.is_file()}
     assert actual == set(preserved), sorted(actual ^ preserved.keys())
-    assert any(p.lower().endswith('/nvvfxvideoframegeneration.dll') for p in preserved)
-    assert any(p.lower().endswith('/nvngx_dlssg.dll') for p in preserved)
+    if GPU == 'NVIDIA':
+        assert any(p.lower().endswith('/nvvfxvideoframegeneration.dll') for p in preserved)
+        assert any(p.lower().endswith('/nvngx_dlssg.dll') for p in preserved)
+    else:
+        assert any('fidelityfx' in p.lower() for p in preserved)
+        assert not any(p.lower().startswith('runtime/nvidia-vfg/') for p in preserved)
+        if hasattr(installer.portable, 'check_vendor_vfg_paths'):
+            installer.portable.check_vendor_vfg_paths(GPU, VERSION, (x['path'] for x in manifest['files']))
     for name, expected in preserved.items():
         assert digest(APP/name) == expected, name
     if not (APP/'runtime/rife').exists():
@@ -170,17 +178,19 @@ def stage_gamesub():
 
 
 def build():
-    OUT.mkdir()
+    OUT.mkdir(parents=True)
     spec = importlib.util.spec_from_file_location('installer', ROOT/'scripts/package-windows-installer.py')
     installer = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(installer)
     official, runtime, nfiles = stage_app(installer)
-    stage_gamesub()
-    run('gh','release','download','is-7_1_1','-R','jrsoftware/issrc','-p',INNO_FILE,'-D',WORK,timeout=180)
-    assert digest(WORK/INNO_FILE) == INNO_SHA
+    if not GAMESUB.exists():
+        stage_gamesub()
     compiler = WORK/'inno-7.1.1'
-    run(WORK/INNO_FILE, '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-',
-        '/DIR='+str(compiler), '/LOG='+str(OUT/'inno-install.log'), timeout=150)
+    if not (compiler/'ISCC.exe').is_file():
+        run('gh','release','download','is-7_1_1','-R','jrsoftware/issrc','-p',INNO_FILE,'-D',WORK,timeout=180)
+        assert digest(WORK/INNO_FILE) == INNO_SHA
+        run(WORK/INNO_FILE, '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-',
+            '/DIR='+str(compiler), '/LOG='+str(OUT/'inno-install.log'), timeout=150)
     scratch = OUT/'iscc-work'
     scratch.mkdir()
     installer.build_setup(argparse.Namespace(stage=APP.resolve(), build=BUILD.resolve(),
@@ -188,11 +198,11 @@ def build():
         sign_tool=None, log=OUT/'iscc.log', gamesub_runtime=GAMESUB.resolve(),
         extra_models={f'runtime/rife/{name}': identity
                       for name,identity in RIFE.items() if name.endswith('.onnx')}))
-    source = OUT/f'Veyra-{VERSION}-GameSub-source.zip'
+    source = OUT/f'Veyra-{VERSION}-GameSub-{GPU}-source.zip'
     run('git','archive','--format=zip','--prefix=Veyra-GameSub-source/','-o',source,'HEAD',timeout=90)
     (OUT/'SHA256SUMS.txt').write_text(''.join(digest(p)+'  '+p.name+'\n' for p in (TARGET,source)),
                                      encoding='ascii')
-    write(OUT/'BUILD-INFO.json',dict(version=VERSION, flavor='NVIDIA', commit=os.environ['GITHUB_SHA'],
+    write(OUT/'BUILD-INFO.json',dict(version=VERSION, flavor=GPU, commit=os.environ['GITHUB_SHA'],
         installer=TARGET.name, bytes=TARGET.stat().st_size, sha256=digest(TARGET), inno='7.1.1 x64',
         official_donor=official.name, official_donor_sha256=digest(official),
         official_runtime_files_verified=len(runtime), app_stage_files=nfiles,
@@ -209,7 +219,7 @@ def smoke():
     app = installed/('app' if VERSION=='2.2.4' else 'versions/'+VERSION)
     g = installed/'GameSub'
     assert (installed/'current-version.txt').read_text().splitlines()[0] == VERSION
-    assert (installed/'veyra-installation.txt').read_text() == 'Veyra.Win64.NVIDIA'
+    assert (installed/'veyra-installation.txt').read_text() == 'Veyra.Win64.'+GPU
     assert (installed/'unins000.exe').is_file()
     assert digest(TARGET)==read(OUT/'BUILD-INFO.json')['sha256']
     for path in ('veyra_qml_ui.exe','veyra_frame_analyzer.exe','veyra_update_worker.exe',

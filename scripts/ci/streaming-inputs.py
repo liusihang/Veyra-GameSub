@@ -37,6 +37,8 @@ def main():
     releases = [RELEASES[0], RELEASES[1], *RELEASES[2:],
                 ('Likely7/Veyra-NRVideo', 'v'+version,
                  f'Veyra-{version}-NVIDIA-win64-portable.zip', expected)]
+    releases.append(('Likely7/Veyra-NRVideo', 'v'+version,
+                     f'Veyra-{version}-AMD-win64-portable.zip', '782f71034a224b9b43ef9941cf0dd4455231c5feb5477a7d6d8a7c76dfcdfddd'))
     for repo, tag, name, expected in releases:
         print('Download verified donor:', name, flush=True)
         subprocess.run(['gh', 'release', 'download', tag, '-R', repo, '-p', name, '-D', str(WORK)],
