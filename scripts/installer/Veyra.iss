@@ -305,6 +305,10 @@ begin
   Result := DestinationError(WizardDirValue);
   if Result <> '' then
     Exit;
+  if not PlainPath(AddBackslash(WizardDirValue) + 'GameSub') then begin
+    Result := CustomMessage('UnsafeFolder');
+    Exit;
+  end;
   VersionText := PreviousInstalledVersion(WizardDirValue, PreviousVersion);
   if (VersionText <> '') and StrToVersion(VersionText + '.0', Current) and
      StrToVersion('{#AppVersion}.0', Incoming) and (ComparePackedVersion(Current, Incoming) > 0) then

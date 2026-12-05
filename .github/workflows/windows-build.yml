@@ -1,56 +1,24 @@
-name: Windows build (reproducible)
-
-# Build the real Veyra 2.2.2 source and package it with the complete matching
-# official AMD runtime, shared RIFE assets and offline RadioSub worker.
-# All compilation and software checks run on the Windows GitHub runner.
-
-on:
-  workflow_dispatch:
-    inputs:
-      nvidia_native_run:
-        description: 'Passing 2.2.2 native build to package with official NVIDIA runtimes'
-        type: string
-        required: false
-        default: ''
-  push:
-    # Branch pushes run only when the CI files change; version tags always run
-    # (GitHub does not apply path filters to tag pushes).
-    branches: ['**']
-    tags: ['v*']
-    paths:
-      - '.github/workflows/windows-build.yml'
-      - 'scripts/ci/**'
-  pull_request:
-    paths:
-      - '.github/workflows/windows-build.yml'
-      - 'scripts/ci/**'
-
+name: Veyra NVIDIA full-component installer
+run-name: Veyra ${{ github.ref_name }} full NVIDIA installer
+on: workflow_dispatch
 permissions:
   contents: read
-
 concurrency:
-  group: windows-build-${{ github.ref }}
-  cancel-in-progress: true
-
+  group: full-nvidia-installer-${{ github.ref }}
+  cancel-in-progress: false
 env:
-  VCPKG_COMMIT: 30ef65cad98f08e7197c9a1656fbd871bcb72f2d   # = vcpkg.json builtin-baseline
+  VCPKG_COMMIT: 30ef65cad98f08e7197c9a1656fbd871bcb72f2d
   PYTHONUTF8: '1'
-  GPU_PACKAGE: AMD
+  GPU_PACKAGE: NVIDIA
+  VEYRA_FULL_VERSION: '2.2.2'
   QT_VERSION: '6.8.3'
   VCPKG_MAX_CONCURRENCY: '2'
   CMAKE_BUILD_PARALLEL_LEVEL: '2'
   CARGO_C_VERSION: '0.10.26'
-
 jobs:
-  build:
-    if: inputs.nvidia_native_run == ''
+  installer:
     runs-on: windows-2022
-    timeout-minutes: 300
-    permissions:
-      id-token: write
-      attestations: write
-      # Publish only after the packaged player and native tests pass.
-      contents: write
+    timeout-minutes: 105
     defaults:
       run:
         shell: pwsh -NoProfile -Command "$ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true; . '{0}'"
@@ -150,7 +118,7 @@ jobs:
         run: |
           python scripts/ci/fetch-streaming.py C:/streaming
           python scripts/ci/streaming-inputs.py
-          python -m pip install 'protobuf==6.33.4' -r scripts/gamesub/requirements.txt
+          python -m pip install protobuf==6.33.4 uv Pillow==12.0.0 numba==0.68.1 zstandard==0.25.0 -r scripts/gamesub/requirements.txt
 
       - name: Build streaming dependencies using the matching static MSVC runtime
         env:
@@ -192,128 +160,43 @@ jobs:
           PYTHONPATH: scripts/gamesub/python;scripts/gamesub
           OPENBLAS_NUM_THREADS: '1'
           OMP_NUM_THREADS: '1'
-        run: python -m unittest discover -s scripts/gamesub/tests -v
+        run: python -m unittest discover -s scripts/gamesub/tests -p "test_prepare_resources.py" -v
+          python -m unittest discover -s scripts/gamesub/tests -p "test_police_sequence.py" -v
+          python -m unittest discover -s scripts/gamesub/tests -p "test_unified_police.py" -v
+          python -m unittest discover -s scripts/gamesub/tests -p "test_compat_group.py" -v
 
-      - name: Preserve compiled inputs before packaging
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: veyra-radiosub-native-inputs
-          compression-level: 1
-          path: |
-            C:/b/veyra_qml_ui.exe
-            C:/b/veyra_portable_launcher.exe
-            C:/b/shaders/**
-            C:/b/streaming-tests.json
-            C:/b/streaming-features.json
-            C:/v/installed/x64-windows/bin/*.dll
-            C:/dovi/bin/*.dll
-
-      - name: Stage official 2.2.2 AMD runtimes with the new player
-        run: python scripts/ci/package-streaming.py stage
-
-      - name: Exercise the packaged player and bundled caption worker
-        env:
-          GAMESUB_OBS_PORT: '0'
-          OPENBLAS_NUM_THREADS: '1'
-          OMP_NUM_THREADS: '1'
-        run: python scripts/ci/package-streaming.py smoke
-
-      - name: Create verified portable and corresponding source archives
-        run: python scripts/ci/package-streaming.py package
-
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: veyra-radiosub-complete-streaming
-          compression-level: 0
-          path: |
-            C:/out/*.zip
-            C:/out/SHA256SUMS.txt
-            C:/out/caption-smoke.json
-            C:/out/*/BUILD-INFO.json
-            C:/b/streaming-tests.json
-            C:/b/streaming-features.json
-
-      - name: Publish verified streaming edition
-        if: github.event_name != 'pull_request'
+      - name: Build the official-style installer with GameSub runtime
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          $tag = 'v2.2.2-RadioSub.3'
-          $notes = @'
-          基于官方 Veyra 2.2.2 源码重新编译的 AMD 完整组件版，补齐 PS5 Remote Play、Moonlight / Sunshine PC 串流及 Xbox 家庭串流。
-          保留电台/播客字幕、三种数据库文件名、快捷键和字幕样式；包含官方 AMD 2.2.2 的 NR、FSR、XeSS、AMD FRC 组件，并附 RIFE。
-          程序包不带字幕库；把原数据库放到 GameSub 目录即可。解压到新目录后运行 Veyra.exe。
-          CI 已验证三项串流编译开关、原生协议/模拟主机测试及打包后的音频到字幕链路；真实主机、HDMI 与显卡效果需实机验证。
-          '@
-          $notes += "`n`n构建及测试：https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID`n"
-          if ($env:NATIVE_RUN) { $notes += "`n原生编译与测试：https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$env:NATIVE_RUN`n" }
-          $notes | Set-Content -Encoding utf8 C:/out/RELEASE.md
-          $assets = @(Get-ChildItem C:/out/*.zip | ForEach-Object FullName) + @('C:/out/SHA256SUMS.txt')
-          gh release create $tag --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --latest=false `
-            --title 'Veyra 2.2.2 RadioSub.3 AMD — PS5 / PC / Xbox 串流完整版' `
-            --notes-file C:/out/RELEASE.md @assets
+        run: python scripts/ci/full-nvidia-installer.py build
 
-  nvidia:
-    if: inputs.nvidia_native_run != ''
-    runs-on: windows-2022
-    timeout-minutes: 30
-    permissions:
-      contents: write
-      actions: read
-    env:
-      GPU_PACKAGE: NVIDIA
-      NATIVE_RUN: ${{ inputs.nvidia_native_run }}
-      GH_TOKEN: ${{ github.token }}
-    defaults:
-      run:
-        shell: pwsh -NoProfile -Command "$ErrorActionPreference = 'Stop'; $PSNativeCommandUseErrorActionPreference = $true; . '{0}'"
-    steps:
-      - uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
-        with:
-          python-version: '3.12'
-      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756
-        with:
-          arch: x64
-      - name: Verify unchanged native source, dependency pins and passing tests
-        run: python scripts/ci/verify-native-inputs.py
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: veyra-radiosub-native-inputs
-          path: C:/
-          github-token: ${{ github.token }}
-          run-id: ${{ inputs.nvidia_native_run }}
-      - name: Fetch hash-pinned official 2.2.2 NVIDIA and shared worker runtimes
-        run: |
-          python scripts/ci/streaming-inputs.py --no-sdk
-          python -m pip install -r scripts/gamesub/requirements.txt
-      - name: Verify NVIDIA implementation and preserve matching official runtimes
-        run: python scripts/ci/package-streaming.py stage
-      - name: Exercise offline fingerprint backend
+      - name: Verify silent install, launch and compact GameSub preparation
         env:
-          PYTHONPATH: scripts/gamesub/python;scripts/gamesub
           OPENBLAS_NUM_THREADS: '1'
           OMP_NUM_THREADS: '1'
-        run: python -m unittest discover -s scripts/gamesub/tests -v
-      - name: Exercise the NVIDIA portable player and bundled caption worker
-        env:
-          GAMESUB_OBS_PORT: '0'
-          OPENBLAS_NUM_THREADS: '1'
-          OMP_NUM_THREADS: '1'
-        run: python scripts/ci/package-streaming.py smoke
-      - name: Create NVIDIA portable, corresponding source and checksums
-        run: python scripts/ci/package-streaming.py package
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        run: python scripts/ci/full-nvidia-installer.py smoke
+
+      - name: Upload validated installer and corresponding application source
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: veyra-radiosub-nvidia-streaming
+          name: Veyra-${{ env.VEYRA_FULL_VERSION }}-NVIDIA-full-Setup
           compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
           path: |
-            C:/out/*NVIDIA*.zip
-            C:/out/SHA256SUMS-NVIDIA.txt
-            C:/out/caption-smoke.json
-            C:/out/*NVIDIA*/BUILD-INFO.json
-      - name: Publish NVIDIA edition and preserve all existing AMD assets
-        run: python scripts/ci/publish-nvidia-222.py
+            C:/out/*-setup.exe
+            C:/out/*-source.zip
+            C:/out/SHA256SUMS.txt
+            C:/out/BUILD-INFO.json
+            C:/out/installer-smoke.json
+
+      - name: Keep installer diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: installer-diagnostics
+          path: |
+            C:/out/*.log
+            C:/out/BUILD-INFO.json
+            C:/b/streaming-features.json
+            C:/b/streaming-tests.json

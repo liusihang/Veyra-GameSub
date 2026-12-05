@@ -9,7 +9,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = Path('C:/b')
 PREFIX = Path('C:/v/installed/x64-windows-static')
-VERSION = '2.2.2-RadioSub.3'
+VERSION = os.environ['VEYRA_FULL_VERSION']
 # Nanopb invokes protoc again from Python, independently of CMake's PROTOC
 # cache entry. Keep the pinned executable discoverable by that child too.
 os.environ['PATH'] = 'C:/streaming/protoc/bin;' + os.environ['PATH']
@@ -63,11 +63,14 @@ def build():
     # Each bounded invocation builds a dependency layer, always with two jobs.
     for target in ('veyra_base', 'veyra_gfx', 'veyra_pipeline', 'veyra_media',
                    'veyra_sources', 'veyra_engine', 'veyra_qml_bridge', 'veyra_qml_ui',
-                   'veyra_portable_launcher', 'veyra_virtualcam_components', *TESTS):
+                   'veyra_portable_launcher', 'veyra_update_worker', 'veyra_virtualcam_components', *TESTS):
         run('cmake', '--build', BUILD, '--parallel', '2', '--target', target)
     targets = subprocess.check_output(['ninja', '-C', str(BUILD), '-t', 'targets', 'all'], text=True)
     shaders = sorted({line.split(':')[0] for line in targets.splitlines() if line.startswith('veyra_shader_')})
     run('cmake', '--build', BUILD, '--parallel', '2', '--target', *shaders)
+    run('cmake', '-S', ROOT/'scripts/gamesub/native', '-B', 'C:/gs-native', '-G', 'Ninja',
+        '-DCMAKE_BUILD_TYPE=Release', '-DBUILD_TESTING=OFF')
+    run('cmake', '--build', 'C:/gs-native', '--parallel', '2')
 
 
 def test():

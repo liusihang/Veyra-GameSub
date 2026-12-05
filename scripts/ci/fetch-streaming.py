@@ -1,5 +1,6 @@
 """Stage the reviewed PS5 and Moonlight sources without changing their pins."""
 import argparse
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -36,9 +37,12 @@ def main():
     checkout(rp['chiaki_repository'], rp['chiaki_commit'], clean)
     run('git', '-C', str(clean), 'worktree', 'add', '--detach', str(stage), rp['chiaki_commit'])
     run('git', '-C', str(stage), 'submodule', 'update', '--init', '--recursive', '--depth', '1')
-    for name in ('msvc_compatibility_patch', 'metadata_patch', 'feedback_history_patch',
-                 'trigger_effects_patch', 'udp_receive_buffer_patch'):
-        run('git', '-C', str(stage), 'apply', str(ROOT / 'scripts/remoteplay' / rp[name]))
+    verifier = ROOT / 'scripts/remoteplay/verify-chiaki-stage.py'
+    spec = importlib.util.spec_from_file_location('chiaki_verifier', verifier)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    for patch in module.PATCHES:
+        run('git', '-C', str(stage), 'apply', str(verifier.parent / 'patches' / patch))
     run('python', str(ROOT / 'scripts/remoteplay/verify-chiaki-stage.py'),
         '--stage', str(stage), '--clean', str(clean))
     checkout(ml['repository'], ml['commit'], moon)

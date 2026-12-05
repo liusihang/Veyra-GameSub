@@ -28,7 +28,7 @@ portable = load_packaging_module("portable_package", "package-portable-update.py
 qml = load_packaging_module("qml_package", "package-qml-release.py")
 
 
-def read_stage(stage, build, local_test):
+def read_stage(stage, build, local_test, extra_models=None):
     metadata_path = stage / "package-manifest.json"
     metadata = json.loads(metadata_path.read_bytes())
     version = portable.canonical_version(metadata["version"])
@@ -44,7 +44,11 @@ def read_stage(stage, build, local_test):
         name = row["path"]
         if not portable.safe_path(name) or name.casefold() in seen or name.casefold() == metadata_path.name:
             raise ValueError(f"Unsafe or duplicate manifest path: {name}")
-        qml.validate_payload(name)
+        expected_model = (extra_models or {}).get(name)
+        if expected_model is None:
+            qml.validate_payload(name)
+        elif row["sha256"].lower() != expected_model:
+            raise ValueError(f"Supplementary model checksum differs: {name}")
         seen.add(name.casefold())
         source = stage / name
         if (not source.is_file() or source.resolve() != stage / name
@@ -96,7 +100,7 @@ def installer_file(source, folder, name=None):
 
 
 def build_setup(args):
-    version, flavor, payload, metadata = read_stage(args.stage, args.build, args.local_test)
+    version, flavor, payload, metadata = read_stage(args.stage, args.build, args.local_test, getattr(args, "extra_models", None))
     output_name = f"Veyra-{version}-{flavor}-win64-setup.exe"
     destination = args.output / output_name
     args.output.mkdir(parents=True, exist_ok=True)
@@ -124,6 +128,22 @@ def build_setup(args):
             parent = name.rpartition("/")[0]
             folder = version_dir + ("\\" + parent.replace("/", "\\") if parent else "")
             files.append(installer_file(source, folder))
+        gamesub = getattr(args, "gamesub_runtime", None)
+        if gamesub:
+            # The portable launcher always prepares GameSub at the installation root.
+            # Only ship runtime files. The user's independent database pack stays in place.
+            for source in sorted(gamesub.rglob("*")):
+                if not source.is_file() or "__pycache__" in source.parts or source.suffix == ".pyc":
+                    continue
+                rel = source.relative_to(gamesub)
+                if rel.parts[0] not in {"app", "libs", "runtime", "licenses", "ui", "engine.json"}:
+                    raise ValueError(f"Unexpected GameSub install file: {rel}")
+                if source.resolve() != gamesub / rel or source.suffix.lower() in {".sqlite", ".wav", ".opus", ".flac"}:
+                    raise ValueError(f"Unsafe or non-runtime GameSub install file: {rel}")
+                folder = r"\GameSub"
+                if rel.parent != Path("."):
+                    folder += "\\" + str(rel.parent)
+                files.append(installer_file(source, folder))
         file_list = directory / "files.iss"
         file_list.write_text("\n".join(files) + "\n", encoding="utf-8-sig")
 
