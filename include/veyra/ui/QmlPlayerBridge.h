@@ -1522,6 +1522,7 @@ public:
     Q_INVOKABLE void refreshMicrophones();
     bool recording() const;
     QVariantMap recordingState() const;
+    Q_INVOKABLE void updateRecordingHud(const QVariantMap& state);
     QString recordingDirectory() const;
     int recordingBitrateMbps() const;
     int recordingFpsLimit() const;
